@@ -18,18 +18,20 @@ export const SITE = {
 
 export const AUTHOR = {
   name: "FelinLab",
+  // Firma visible en las fichas, guías y "Quiénes somos".
+  team: "Equipo FelinLab",
   editor: "Redacción",
   email: "micifu9@proton.me",
   authorPath: "/quienes-somos/#author",
 
   // ── Persona real que firma (E-E-A-T) ────────────────────────────────────────
-  // Cuando `person.name` tenga un nombre real, los artículos usarán un autor
-  // Person (más señal E-E-A-T que Organization). Vacío = firma como la marca.
+  // Vacío = firma el equipo (Organization en el schema). Rellénalo SOLO con una
+  // persona real que escriba y revise de verdad, con una foto suya real.
   person: {
-    name: "Carlos Herrero",
-    jobTitle: "Editor y evaluador de producto",
+    name: "",
+    jobTitle: "",
     url: "/quienes-somos/#author",
-    avatar: "/images/author/carlos-herrero.webp",
+    avatar: "",
     sameAs: [],
   },
 
@@ -45,13 +47,10 @@ export const AUTHOR = {
   },
 };
 
-// ── Afiliación Amazon ───────────────────────────────────────────────────────
-// Tu ID de asociado (tag). TODOS los enlaces se construyen con esto vía
-// utils/amazon.js, así que nunca lo escribas a mano en las fichas.
-export const AMAZON = {
-  tag: "micifu-21", // <-- CAMBIA por tu tag real de Asociado Amazon
-  domain: "amazon.es",
-};
+// ── Afiliación Amazon y precios ─────────────────────────────────────────────
+// Viven en config/commerce.js (sin dependencias, para que las islas React
+// puedan importarlos sin arrastrar la taxonomía). Se reexportan aquí.
+export { AMAZON, SHOW_PRICES } from "./commerce.js";
 
 export const AMAZON_AFFILIATE_DISCLOSURE =
   "Como Asociado de Amazon, obtenemos ingresos por las compras adscritas que cumplen los requisitos.";

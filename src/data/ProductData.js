@@ -104,6 +104,7 @@ export const getFountainsForFilter = (filter) => {
     .sort((a, b) => _reviews(b) - _reviews(a));
 };
 
-// Con descuento real (para banners de ofertas; el % se calcula de los datos).
+// Con descuento según el data file. Sin uso desde que se retiró /ofertas/ (los
+// precios eran estáticos); vuelve a servir si algún día hay precios de la API.
 export const getDiscounted = () =>
   productos.filter((p) => p.originalPrice && Number(String(p.originalPrice).replace(",", ".")) > Number(String(p.price).replace(",", ".")));

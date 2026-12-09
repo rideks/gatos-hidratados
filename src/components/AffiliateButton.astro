@@ -25,7 +25,9 @@ const {
     className="opacity-90 group-hover/cta:translate-x-0.5 group-hover/cta:-translate-y-0.5 transition-transform"
   />
 </a>
-<script is:inline>
+<script>
+  // Script procesado (no is:inline): Astro lo incluye UNA vez por página aunque
+  // haya varios botones; antes se repetía y cada clic se contaba varias veces.
   document.addEventListener("click", (e) => {
     const a = e.target.closest("a[data-affiliate-location]");
     if (!a || typeof window.gtag !== "function") return;

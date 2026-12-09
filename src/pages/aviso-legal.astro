@@ -3,21 +3,69 @@ import Layout from "../layouts/Layout.astro";
 import HeaderApp from "../components/HeaderApp.astro";
 import FooterApp from "../components/FooterApp.astro";
 import PageHeader from "../components/PageHeader.astro";
-import { SITE } from "../config/site.js";
+import { SITE, AUTHOR, SHOW_PRICES, AMAZON_AFFILIATE_DISCLOSURE } from "../config/site.js";
 ---
 <Layout title="Aviso legal" canonical="/aviso-legal/" noindex={true}>
   <HeaderApp />
   <PageHeader eyebrow="Legal" title="Aviso legal" />
   <main class="max-w-3xl mx-auto px-4 py-12 prose prose-slate">
-    <p>Este sitio, {SITE.name} ({SITE.domain}), es un proyecto editorial de recomendación de productos con enlaces de afiliado. Los contenidos tienen carácter informativo.</p>
-    <h2>Titularidad</h2>
-    <p>Sustituye este bloque por los datos del titular (nombre/razón social, NIF, dirección y contacto) exigidos por la LSSI-CE antes de publicar.</p>
+    <p>
+      Este sitio, {SITE.name} ({SITE.domain}), es un proyecto editorial de
+      análisis y recomendación de productos para gatos, con enlaces de afiliado.
+      Los contenidos tienen carácter informativo.
+    </p>
+
+    <h2>Titularidad y contacto</h2>
+    <p>
+      {SITE.name} es un sitio web gestionado por el {AUTHOR.team}. Para cualquier
+      consulta, comunicación o reclamación puedes escribirnos a{" "}
+      <a href={`mailto:${AUTHOR.email}`}>{AUTHOR.email}</a>.
+    </p>
+
+    <h2>Condiciones de uso</h2>
+    <p>
+      El acceso al sitio es libre y gratuito. Al usarlo te comprometes a hacerlo
+      de forma lícita y a no dañar su funcionamiento ni sus contenidos.
+    </p>
+
     <h2>Propiedad intelectual</h2>
-    <p>Los textos y análisis son originales de {SITE.name}. Las marcas y logotipos citados pertenecen a sus respectivos propietarios.</p>
+    <p>
+      Los textos, análisis y el diseño del sitio son originales de {SITE.name}.
+      Las marcas, logotipos y nombres de producto citados pertenecen a sus
+      respectivos propietarios y se mencionan solo para identificarlos.
+    </p>
+
     <h2>Responsabilidad</h2>
-    <p>La información sobre bienestar felino es general y no sustituye el consejo veterinario. Los precios mostrados son orientativos; el precio válido es el que aparece en Amazon en el momento de la compra.</p>
-    <h2>Afiliación</h2>
-    <p>Como Asociados de Amazon, obtenemos ingresos por las compras adscritas que cumplen los requisitos.</p>
+    <p>
+      La información sobre salud y bienestar felino es general y divulgativa: no
+      sustituye la consulta con un veterinario. Revisamos los contenidos con
+      cuidado, pero pueden contener errores o quedar desactualizados; si
+      encuentras alguno, escríbenos y lo corregimos.
+    </p>
+    <p>
+      {
+        SHOW_PRICES
+          ? "Los precios mostrados son orientativos; el precio válido es el que aparece en Amazon en el momento de la compra."
+          : "No mostramos precios: el precio y la disponibilidad válidos son los que aparecen en Amazon en el momento de la compra."
+      }
+      {" "}No somos responsables de los contenidos de los sitios externos
+      enlazados ni de las compras que hagas en ellos.
+    </p>
+
+    <h2>Enlaces de afiliado</h2>
+    <p>
+      {AMAZON_AFFILIATE_DISCLOSURE} Si compras a través de nuestros enlaces,
+      recibimos una pequeña comisión sin coste extra para ti. Ninguna marca paga
+      por aparecer en el sitio ni por su valoración.
+    </p>
+
+    <h2>Datos personales y cookies</h2>
+    <p>
+      Consulta la <a href="/politica-privacidad/">política de privacidad</a> y
+      la <a href="/politica-cookies/">política de cookies</a>.
+    </p>
+
+    <p class="text-sm text-slate-500">Última actualización: diciembre de 2026.</p>
   </main>
   <FooterApp />
 </Layout>

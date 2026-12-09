@@ -28,7 +28,7 @@ export const SILOS = {
     name: "Comederos",
     path: "/comederos-para-gatos/",
     icon: UtensilsCrossed,
-    active: true, // LANZADO: aparece en menús/sitemap y sus páginas se indexan
+    active: false, // APAGADO (dic 2026) para concentrar la web en hidratación. Reactivar con true, poco a poco.
   },
   higiene: {
     id: "higiene",

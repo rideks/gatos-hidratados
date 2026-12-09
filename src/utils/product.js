@@ -10,6 +10,7 @@
 // Una variante SIN foto hereda las del producto: solo añades imágenes a las
 // variantes que de verdad se ven distintas (colores).
 // ============================================================================
+import { AMAZON, SHOW_PRICES } from "../config/commerce.js";
 
 // ── Utilidades numéricas / formato ───────────────────────────────────────────
 // Número seguro desde "36,99" | "36.99" | 36.99 → 36.99 (o null si no aplica).
@@ -18,8 +19,10 @@ const num = (v) => {
   return Number.isNaN(n) ? null : n;
 };
 
-// "36,99 €" listo para pintar (o null si no hay número válido).
+// "36,99 €" listo para pintar (o null si no hay número válido, o si los precios
+// están apagados: ver SHOW_PRICES en config/commerce.js).
 export const formatEUR = (v) => {
+  if (!SHOW_PRICES) return null;
   const n = num(v);
   return n == null ? null : `${n.toFixed(2).replace(".", ",")} €`;
 };
@@ -75,8 +78,8 @@ export const hasProsCons = (p) => getPros(p).length > 0 || getCons(p).length > 0
 // ── Precio y descuento ───────────────────────────────────────────────────────
 // Descuento REAL de una entidad (producto o variante). null si no hay rebaja.
 // Devuelve { price, original, pct } — pct redondeado, listo para "−23 %".
-// (Sustituye al `pct` inline de ofertas.astro: getDiscount(p)?.pct ?? 0.)
 export const getDiscount = (x) => {
+  if (!SHOW_PRICES) return null;
   const price = num(x?.price);
   const original = num(x?.originalPrice);
   if (price == null || original == null || original <= price) return null;
@@ -85,6 +88,7 @@ export const getDiscount = (x) => {
 
 // Rango de precio: si hay variantes, min–max; si no, el del producto.
 export const getPriceRange = (p) => {
+  if (!SHOW_PRICES) return null;
   const prices = (hasVariants(p) ? getVariants(p).map((v) => v.price) : [p?.price])
     .map(num)
     .filter((n) => n !== null);
@@ -104,13 +108,21 @@ export const getPriceLabel = (p) => {
 // ── Compra activa (producto + variante seleccionada) ─────────────────────────
 // La variante MANDA si fija su propio `price` (usa entonces SU `originalPrice`,
 // o ninguno; no hereda el del producto para no pintar un tachado erróneo). Si
-// no fija precio, hereda precio y originalPrice del producto. El enlace/ASIN de
-// la variante tienen prioridad; si no, los del producto.
+// no fija precio, hereda precio y originalPrice del producto.
+// Enlace: el amazonUrl de la variante; si no lo tiene pero trae un ASIN PROPIO
+// (distinto del producto), uno construido desde ese ASIN con tu tag; si no, el
+// del producto. Así una variante con ASIN propio nunca manda al pack base, y la
+// variante base (mismo ASIN que el producto) sigue usando su enlace amzn.to.
+const dpUrl = (asin) => `https://www.${AMAZON.domain}/dp/${asin}?tag=${AMAZON.tag}`;
+const variantLink = (v, p) =>
+  v?.amazonUrl || (v?.asin && v.asin !== p?.asin ? dpUrl(v.asin) : "");
+const productLink = (p) => p?.amazonUrl || (p?.asin ? dpUrl(p.asin) : "");
+
 export const getBuyInfo = (product, variant = null) => {
   const ownPrice = variant && variant.price != null;
-  const price = ownPrice ? variant.price : product?.price;
-  const originalPrice = ownPrice ? variant.originalPrice : product?.originalPrice;
-  const amazonUrl = (variant && variant.amazonUrl) || product?.amazonUrl || "";
+  const price = SHOW_PRICES ? (ownPrice ? variant.price : product?.price) : null;
+  const originalPrice = SHOW_PRICES ? (ownPrice ? variant.originalPrice : product?.originalPrice) : null;
+  const amazonUrl = variantLink(variant, product) || productLink(product);
   const asin = (variant && variant.asin) || product?.asin || "";
   return { price, originalPrice, amazonUrl, asin, discount: getDiscount({ price, originalPrice }) };
 };

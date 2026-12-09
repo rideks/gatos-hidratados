@@ -118,22 +118,24 @@ export default function ProductMedia({ product }) {
           </div>
         )}
 
-        {/* Precio + descuento */}
-        <div className="flex items-baseline flex-wrap gap-x-2 gap-y-1">
-          <span className="text-3xl font-display font-extrabold text-ink">
-            {formatEUR(buy.price) ?? "—"}
-          </span>
-          {buy.discount && (
-            <>
-              <span className="text-lg text-ink-400 line-through">
-                {formatEUR(buy.discount.original)}
-              </span>
-              <span className="inline-flex items-center rounded-md bg-red-50 text-red-700 border border-red-200 text-xs font-bold px-2 py-0.5">
-                Ahorras {saving}
-              </span>
-            </>
-          )}
-        </div>
+        {/* Precio + descuento (solo con SHOW_PRICES: formatEUR devuelve null si no) */}
+        {formatEUR(buy.price) && (
+          <div className="flex items-baseline flex-wrap gap-x-2 gap-y-1">
+            <span className="text-3xl font-display font-extrabold text-ink">
+              {formatEUR(buy.price)}
+            </span>
+            {buy.discount && (
+              <>
+                <span className="text-lg text-ink-500 line-through">
+                  {formatEUR(buy.discount.original)}
+                </span>
+                <span className="inline-flex items-center rounded-md bg-red-50 text-red-700 border border-red-200 text-xs font-bold px-2 py-0.5">
+                  Ahorras {saving}
+                </span>
+              </>
+            )}
+          </div>
+        )}
 
         {/* CTA afiliado */}
         {/* CTA afiliado / Agotado */}
@@ -163,10 +165,12 @@ export default function ProductMedia({ product }) {
               className={`mt-4 w-full inline-flex items-center justify-center gap-2 rounded-full text-white font-bold px-5 py-3 motion-safe:transition ${buy.amazonUrl ? "btn-accent hover:bg-brand-700" : "bg-slate-300 pointer-events-none"
                 }`}
             >
-              Ver en Amazon <ExternalLink size={16} />
+              Ver precio en Amazon <ExternalLink size={16} />
             </a>
-            <p className="mt-2 text-xs text-ink-400 text-center">
-              Precio orientativo. El definitivo se ve en Amazon.
+            <p className="mt-2 text-xs text-ink-500 text-center">
+              {formatEUR(buy.price)
+                ? "Precio orientativo. El definitivo se ve en Amazon."
+                : "Precio y disponibilidad actualizados en Amazon."}
             </p>
           </>
         )}

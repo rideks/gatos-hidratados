@@ -3,10 +3,13 @@
 // compliant. Principios:
 //  - NUNCA aggregateRating con datos de Amazon (self-serving review abuse).
 //  - Review editorial PROPIA con reviewRating solo si hay nota en EditorialScores.
-//  - Offer con priceValidUntil a 28 días (Google penaliza ventanas largas).
+//  - Sin precios estáticos: el Offer (precio, rebaja, priceValidUntil) solo se
+//    emite con SHOW_PRICES (precios de la API de Amazon). Sin Offer, un Product
+//    solo se emite si tiene review editorial propia (si no, Google lo marca
+//    como no válido).
 //  - Todo referencia #website / #organization (definidos en SiteSchema.astro).
 // ============================================================================
-import { SITE, AUTHOR } from "../config/site.js";
+import { SITE, AUTHOR, SHOW_PRICES } from "../config/site.js";
 import { getEditorialScore } from "../data/EditorialScores.js";
 import { getImages } from "./product.js";
 
@@ -23,7 +26,9 @@ export function getPriceValidUntil(days = 28) {
 const money = (v) => parseFloat(String(v).replace(",", ".")).toFixed(2);
 
 // Offer rico: precio, rebaja (Sale/List), condición, disponibilidad, validez.
+// null con SHOW_PRICES = false: Amazon no permite precios que no vengan de su API.
 export function buildOffer(p, { url } = {}) {
+  if (!SHOW_PRICES) return null;
   const price = money(p.price);
   const orig = p.originalPrice ? money(p.originalPrice) : null;
   const discounted = orig && Number(orig) > Number(price);
@@ -63,10 +68,13 @@ export function buildEditorialReview(p) {
 }
 
 // Nodo Product completo (con @id, offer, review editorial, mainEntityOfPage).
+// Devuelve null si no tendría ni offer ni review (Product no válido para Google).
 export function buildProductNode(p, { pageUrl } = {}) {
   const url = pageUrl || abs(`/productos/${p.slug}/`);
   const images = getImages(p).map(abs);
   const review = buildEditorialReview(p);
+  const offer = buildOffer(p, { url });
+  if (!offer && !review) return null;
   return {
     "@type": "Product",
     "@id": `${url}#product`,
@@ -79,16 +87,29 @@ export function buildProductNode(p, { pageUrl } = {}) {
     ...(p.material && { material: p.material }),
     ...(p.color && { color: p.color }),
     ...(p.capacity && { additionalProperty: [{ "@type": "PropertyValue", name: "Capacidad", value: p.capacity }] }),
-    offers: buildOffer(p, { url }),
+    ...(offer && { offers: offer }),
     ...(review && { review }),
     mainEntityOfPage: { "@id": `${url}#webpage` },
   };
 }
 
 // ItemList con productos (para comparativas/categorías).
-// En schema.js
-
+// Con SHOW_PRICES: cada elemento es un Product con offer. Sin precios: lista
+// "resumen" (posición + URL + nombre), válida y sin Products a medias.
 export function buildItemListProducts(products, { id } = {}) {
+  if (!SHOW_PRICES) {
+    return {
+      "@type": "ItemList",
+      ...(id && { "@id": id }),
+      numberOfItems: products.length,
+      itemListElement: products.map((p, i) => ({
+        "@type": "ListItem",
+        position: i + 1,
+        url: abs(`/productos/${p.slug}/`),
+        name: p.name,
+      })),
+    };
+  }
   return {
     "@type": "ItemList",
     ...(id && { "@id": id }),
@@ -169,7 +190,7 @@ export function buildArticle({ url, headline, description, datePublished, dateMo
     inLanguage: "es-ES",
     datePublished,
     dateModified: dateModified || datePublished,
-    author: { "@type": "Organization", name: AUTHOR.name, url: abs(AUTHOR.authorPath) },
+    author: authorNode,
     publisher: orgRef,
     mainEntityOfPage: { "@id": `${url}#webpage` },
     ...(image && { image: abs(image) }),

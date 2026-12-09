@@ -1,6 +1,9 @@
 ---
 // Inserta un bloque JSON-LD ya construido (objeto) en la página.
 const { schema } = Astro.props;
+// "<" escapado como \u003c: un texto con "</script>" en los datos no puede
+// cerrar la etiqueta e inyectar HTML. El JSON resultante es idéntico para Google.
+const json = schema ? JSON.stringify(schema).replace(/</g, "\\u003c") : "";
 
 // 📊 PRUEBA DE SCHEMAS — imprime el JSON-LD de cada página en la terminal
 //    durante `npm run dev` o `npm run build`. Comenta este bloque para silenciar.
@@ -12,6 +15,6 @@ if (schema) {
 
 {
   schema && (
-    <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+    <script type="application/ld+json" set:html={json} />
   )
 }

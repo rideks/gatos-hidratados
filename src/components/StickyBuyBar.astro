@@ -1,6 +1,8 @@
 ---
 import AffiliateButton from "./AffiliateButton.astro";
+import { formatEUR } from "../utils/product.js";
 const { product } = Astro.props;
+const priceLabel = formatEUR(product.price); // null con SHOW_PRICES = false
 ---
 
 <div
@@ -14,9 +16,15 @@ const { product } = Astro.props;
         {product.brand}
         {product.name}
       </p>
-      <p class="u-data text-lg font-semibold text-brand-700 leading-none">
-        {product.price} €
-      </p>
+      {
+        priceLabel ? (
+          <p class="u-data text-lg font-semibold text-brand-700 leading-none">
+            {priceLabel}
+          </p>
+        ) : (
+          <p class="text-xs text-ink-500">Precio actual en Amazon</p>
+        )
+      }
     </div>
     {
       product.availability === "OutOfStock" ? (
@@ -27,7 +35,6 @@ const { product } = Astro.props;
         <AffiliateButton
           href={product.amazonUrl}
           productName={product.name}
-          price={product.price}
           location="sticky-bar"
           label="Ver en Amazon"
         />

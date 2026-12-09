@@ -5,7 +5,7 @@ import FooterApp from "../components/FooterApp.astro";
 import PageHeader from "../components/PageHeader.astro";
 import Breadcrumbs from "../components/Breadcrumbs.astro";
 import Schema from "../components/Schema.astro";
-import { SITE, AUTHOR } from "../config/site.js";
+import { SITE, AUTHOR, SHOW_PRICES } from "../config/site.js";
 import { buildWebPage, buildBreadcrumb, graph } from "../utils/schema.js";
 
 const canonical = "/quienes-somos/";
@@ -20,7 +20,8 @@ const breadcrumbs = [
 ];
 
 // Person (autor real) para E-E-A-T; los artículos lo referencian vía #author.
-// Si algún día AUTHOR.person.name queda vacío, no se emite y no pasa nada.
+// Hoy firma el equipo (AUTHOR.person.name vacío): no se emite Person y los
+// artículos usan la Organization. Si algún día firma una persona real, sale solo.
 const person = AUTHOR.person?.name
   ? {
       "@type": "Person",
@@ -76,7 +77,7 @@ const schema = graph(
         class="not-prose flex items-center gap-4 my-5 p-4 rounded-2xl bg-brand-50 border border-brand-100"
       >
         {
-          AUTHOR.person?.avatar ? (
+          person && AUTHOR.person.avatar ? (
             <img
               src={AUTHOR.person.avatar}
               alt={`Foto de ${AUTHOR.person.name}`}
@@ -86,42 +87,40 @@ const schema = graph(
               class="w-16 h-16 rounded-full object-cover border border-brand-200 shrink-0"
             />
           ) : (
-            <span class="inline-flex items-center justify-center w-16 h-16 rounded-full bg-brand-600 text-white shrink-0 font-display font-semibold text-2xl">
-              {(AUTHOR.person?.name || SITE.name).charAt(0)}
-            </span>
+            <img
+              src="/favicon.svg"
+              alt=""
+              width="64"
+              height="64"
+              loading="lazy"
+              class="w-16 h-16 rounded-2xl shrink-0"
+            />
           )
         }
         <div>
           <p class="font-display font-semibold text-ink text-lg leading-tight">
-            {AUTHOR.person?.name || SITE.name}
+            {person ? AUTHOR.person.name : AUTHOR.team}
           </p>
           <p class="text-sm text-brand-700 font-medium">
-            {AUTHOR.person?.jobTitle || "Redacción"}
+            {person ? AUTHOR.person.jobTitle : "Redacción y análisis de producto"}
           </p>
         </div>
       </div>
       <p>
-        Detrás de {SITE.name} está <strong
-          >{AUTHOR.person?.name || SITE.name}</strong
-        >, que escribe y revisa todas las guías y analiza cada producto del
-        catálogo. Cada ficha y cada guía las firma y revisa la misma persona, y
-        cada recomendación se puede rastrear hasta los criterios que explicamos
-        abajo.
+        Todas las guías y fichas de {SITE.name} las firma el <strong
+          >{AUTHOR.team}</strong
+        >: escribimos y revisamos cada guía y analizamos cada producto del
+        catálogo con los mismos criterios, que explicamos abajo, para que cada
+        recomendación se pueda rastrear hasta ellos.
       </p>
-      {
-        (
-          <p>
-            Tengo 2 gatos y vivo con ellos desde que tenía 25 años, así que con
-            el tiempo he aprendido a estar muy pendiente de su salud y
-            bienestar. Empecé a investigar más a fondo cuando uno de mis gatos
-            comenzó a tener problemas en las caderas y quería encontrar formas
-            de ayudarlo a sentirse mejor. Desde entonces, he probado en casa
-            distintos productos pensados para mejorar su comodidad y bienestar,
-            y he ido aprendiendo de primera mano qué cosas pueden funcionar
-            mejor para ellos.
-          </p>
-        )
-      }
+      <p>
+        {SITE.name} nació en casa, con gatos: quien lo fundó vive con gatos desde
+        los 25 años y hoy convive con dos. Empezamos a investigar más a fondo
+        cuando uno de ellos comenzó a tener problemas de cadera y buscábamos
+        formas de que estuviera más cómodo. Desde entonces hemos probado en casa
+        distintos productos pensados para su comodidad y bienestar, y hemos ido
+        aprendiendo de primera mano qué funciona mejor para ellos.
+      </p>
 
       <h2>Cómo analizamos un producto</h2>
       <p>
@@ -195,9 +194,21 @@ const schema = graph(
 
       <h2>Precios, disponibilidad y actualizaciones</h2>
       <p>
-        Los precios que mostramos son <strong>orientativos</strong>: cambian a
-        menudo en Amazon, y el definitivo es siempre el que ves allí. Revisamos
-        el catálogo periódicamente, marcamos como "agotado" lo que deja de estar
+        {
+          SHOW_PRICES ? (
+            <>
+              Los precios que mostramos son <strong>orientativos</strong>:
+              cambian a menudo en Amazon, y el definitivo es siempre el que ves
+              allí.
+            </>
+          ) : (
+            <>
+              <strong>No mostramos precios</strong>: en Amazon cambian casi a
+              diario, y el que cuenta es el que ves allí al comprar.
+            </>
+          )
+        }{" "}
+        Revisamos el catálogo periódicamente, marcamos como "agotado" lo que deja de estar
         disponible y actualizamos la fecha de cada guía cuando cambia su
         contenido. Si ves un dato desactualizado o un error, escríbenos y lo
         corregimos.

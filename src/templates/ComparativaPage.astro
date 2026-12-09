@@ -11,6 +11,7 @@ import FaqList from "../components/FaqList.astro";
 import { buildCategorySchemas } from "../utils/buildCategorySchemas.js";
 import { getMainImage } from "../utils/product.js";
 import { getEditorialScore } from "../data/EditorialScores.js";
+import { SHOW_PRICES } from "../config/commerce.js";
 
 // props: seo {title, description, canonical}, breadcrumbs[], products[], faqs[]
 const {
@@ -25,7 +26,7 @@ const {
 const rows = products.map((p) => ({
   slug: p.slug,
   name: p.name,
-  price: p.price,
+  price: SHOW_PRICES ? p.price : null, // sin precios: la isla ordena por nota
   image: getMainImage(p),
   material: p.specs?.material || p.material || "—",
   noise: p.specs?.noise || "—",
