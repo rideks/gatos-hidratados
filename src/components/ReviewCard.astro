@@ -5,12 +5,13 @@ import ProsCons from "./ProsCons.astro";
 import SpecTable from "./SpecTable.astro";
 import AffiliateButton from "./AffiliateButton.astro";
 import StarRating from "./StarRating.astro";
-import { getMainImage } from "../utils/product.js";
+import { getMainImage, formatEUR } from "../utils/product.js";
 import { getPros, getCons } from "../utils/product.js";
 import { Target } from "lucide-react";
 
 const { product: p, rank } = Astro.props;
 const img = getMainImage(p);
+const priceLabel = formatEUR(p.price); // null con SHOW_PRICES = false
 // Medallas para el podio; número neutro para el resto.
 const medalCls =
   rank === 1
@@ -66,9 +67,13 @@ const medalCls =
             <ProductBadges product={p} />
           </div>
         </div>
-        <span class="u-data text-lg font-semibold text-ink whitespace-nowrap"
-          >{p.price} €</span
-        >
+        {
+          priceLabel && (
+            <span class="u-data text-lg font-semibold text-ink whitespace-nowrap">
+              {priceLabel}
+            </span>
+          )
+        }
       </div>
       {
         p.bestFor && (
@@ -97,7 +102,6 @@ const medalCls =
       <AffiliateButton
         href={p.amazonUrl}
         productName={p.name}
-        price={p.price}
         location="ficha"
         full={true}
       />

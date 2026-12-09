@@ -48,5 +48,4 @@ export const megaMenus = Object.values(SILOS)
 export const primaryLinks = [
   { name: "Catálogo", href: "/catalogo/" },
   { name: "Comparativas", href: "/comparativas/" },
-  { name: "Ofertas", href: "/ofertas/" },
 ];

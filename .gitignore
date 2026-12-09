@@ -5,3 +5,7 @@ dist/
 .DS_Store
 *.log
 .env
+.env.*
+# Secretos locales de Wrangler (wrangler dev)
+.dev.vars
+.dev.vars.*

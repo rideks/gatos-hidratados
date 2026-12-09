@@ -3,7 +3,7 @@ import { Droplets, UtensilsCrossed, Clock } from "lucide-react";
 
 const CLAMP = (n, lo, hi) => Math.min(hi, Math.max(lo, n));
 
-export default function CatCalculator() {
+export default function CatCalculator({ linkTomas = true }) {
   const [peso, setPeso] = useState(4);
   const [dieta, setDieta] = useState("seco");
 
@@ -45,7 +45,7 @@ export default function CatCalculator() {
         onChange={(e) => setPeso(e.target.value)}
         className="w-full accent-brand-600"
       />
-      <div className="flex justify-between text-xs text-ink-400 u-data mt-1">
+      <div className="flex justify-between text-xs text-ink-500 u-data mt-1">
         <span>0,5 kg</span>
         <span>12 kg</span>
       </div>
@@ -99,11 +99,16 @@ export default function CatCalculator() {
           </span>
           <p className="u-data text-2xl font-semibold text-ink mt-1">2–4</p>
           <p className="text-xs text-ink-500 mt-1">
-            Reparte la ración en varias tomas.{" "}
-            <a href="/cuantas-veces-come-un-gato/" className="text-brand-700 underline underline-offset-2">
-              Cómo repartirlas
-            </a>
-            .
+            Reparte la ración en varias tomas.
+            {linkTomas && (
+              <>
+                {" "}
+                <a href="/cuantas-veces-come-un-gato/" className="text-brand-700 underline underline-offset-2">
+                  Cómo repartirlas
+                </a>
+                .
+              </>
+            )}
           </p>
         </div>
       </div>
@@ -112,7 +117,7 @@ export default function CatCalculator() {
         {notaDieta}
       </p>
 
-      <p className="text-xs text-ink-400 mt-3">
+      <p className="text-xs text-ink-500 mt-3">
         Cifras orientativas para un gato adulto sano. La edad, la actividad, la
         castración o cualquier enfermedad las cambian: úsalas como guía, no como
         norma, y consúltalo con tu veterinario.

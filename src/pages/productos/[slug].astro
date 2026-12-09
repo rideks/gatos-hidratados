@@ -20,6 +20,7 @@ import {
   getPros,
   getCons,
   hasProsCons,
+  formatEUR,
 } from "../../utils/product.js";
 import {
   getReadableTags,
@@ -123,7 +124,7 @@ const dedupedBreadcrumbs = breadcrumbs.filter(
 // para Google y repetía el texto del cuerpo. Nombre + "para quién es" + nota.
 const edScore = getEditorialScore(product.slug)?.rating;
 const metaDescription = (() => {
-  const nota = edScore ? ` Nota Felinlab: ${String(edScore).replace(".", ",")}/5.` : "";
+  const nota = edScore ? ` Nota FelinLab: ${String(edScore).replace(".", ",")}/5.` : "";
   const base = `${product.metaTitle || product.name}. ${product.bestFor || ""}`.trim();
   const max = 155 - nota.length;
   const cut = base.length <= max ? base : base.slice(0, max - 1).replace(/[\s,;:]+\S*$/, "") + "…";
@@ -145,14 +146,16 @@ const reviewsFmt = product.reviews
   ? Number(product.reviews).toLocaleString("es-ES")
   : null;
 
+// null si el producto no tiene review editorial y los precios están apagados.
+const productNode = buildProductNode(product, { pageUrl: absoluteUrl });
 const schema = graph(
-  buildProductNode(product, { pageUrl: absoluteUrl }),
+  productNode,
   buildWebPage({
     url: absoluteUrl,
     name: product.name,
     description: product.dynamicReview || product.name,
     breadcrumbId: `${absoluteUrl}#breadcrumb`,
-    mainEntityId: `${absoluteUrl}#product`,
+    ...(productNode && { mainEntityId: `${absoluteUrl}#product` }),
     datePublished: product.datePublished,
     dateModified: product.updatedAt?.split("T")[0] || product.datePublished,
   }),
@@ -245,8 +248,8 @@ const schema = graph(
                     ? ` — ${product.newerModel.note}`
                     : ""}
                   .
-                  {product.newerModel.price
-                    ? ` Desde ${product.newerModel.price} €.`
+                  {formatEUR(product.newerModel.price)
+                    ? ` Desde ${formatEUR(product.newerModel.price)}.`
                     : ""}
                 </p>
                 {newerInternal ? (
@@ -402,7 +405,6 @@ const schema = graph(
         <AffiliateButton
           href={product.amazonUrl}
           productName={product.name}
-          price={product.price}
           location="ficha-final"
           full={true}
         />

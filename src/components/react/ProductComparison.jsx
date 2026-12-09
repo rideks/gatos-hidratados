@@ -24,8 +24,11 @@ function Thumb({ src, alt }) {
 const short = (v) => String(v ?? "—").split(/[(/]/)[0].trim();
 
 export default function ProductComparison({ products = [] }) {
+  // `asc`: con precios, de más barato a más caro; sin precios (SHOW_PRICES =
+  // false, no llegan en los datos), de mejor a peor nota.
   const [asc, setAsc] = useState(true);
   const toNum = (v) => Number(String(v).replace(",", "."));
+  const hasPrices = products.some((p) => p.price != null && p.price !== "");
 
   const topSlug = useMemo(() => {
     let best = null;
@@ -35,9 +38,14 @@ export default function ProductComparison({ products = [] }) {
 
   const sorted = useMemo(() => {
     const copy = [...products];
-    copy.sort((a, b) => (asc ? toNum(a.price) - toNum(b.price) : toNum(b.price) - toNum(a.price)));
+    if (hasPrices) {
+      copy.sort((a, b) => (asc ? toNum(a.price) - toNum(b.price) : toNum(b.price) - toNum(a.price)));
+    } else {
+      const nota = (p) => p.nota ?? -1;
+      copy.sort((a, b) => (asc ? nota(b) - nota(a) : nota(a) - nota(b)));
+    }
     return copy;
-  }, [products, asc]);
+  }, [products, asc, hasPrices]);
 
   const Chip = ({ children }) => (
     <span
@@ -56,7 +64,10 @@ export default function ProductComparison({ products = [] }) {
           onClick={() => setAsc((v) => !v)}
           className="inline-flex items-center gap-1.5 text-sm font-semibold text-brand-700 hover:text-brand-800"
         >
-          <ArrowUpDown size={15} /> Precio {asc ? "ascendente" : "descendente"}
+          <ArrowUpDown size={15} />{" "}
+          {hasPrices
+            ? `Precio ${asc ? "ascendente" : "descendente"}`
+            : `Nota: ${asc ? "mejor primero" : "peor primero"}`}
         </button>
       </div>
 
@@ -94,9 +105,11 @@ export default function ProductComparison({ products = [] }) {
                 </div>
               </div>
 
-              {/* Precio + CTA */}
+              {/* Precio (si hay) + CTA */}
               <div className="flex items-center justify-between sm:justify-end gap-3 sm:gap-4 shrink-0 pl-[3.75rem] sm:pl-0">
-                <span className={"u-data text-lg font-semibold whitespace-nowrap " + (p.availability === "OutOfStock" ? "text-ink-400" : "text-ink")}>{p.price} €</span>
+                {hasPrices && (
+                  <span className={"u-data text-lg font-semibold whitespace-nowrap " + (p.availability === "OutOfStock" ? "text-ink-500" : "text-ink")}>{p.price} €</span>
+                )}
                 {p.availability === "OutOfStock" ? (
                   <span className="u-data text-xs font-semibold text-ink-500 bg-blush rounded-full px-4 py-2 whitespace-nowrap">Agotado</span>
                 ) : (
@@ -104,7 +117,7 @@ export default function ProductComparison({ products = [] }) {
                     href={p.affiliateUrl}
                     target="_blank"
                     rel="sponsored nofollow noopener"
-                    onClick={() => trackAffiliateClick({ location: "comparison", productName: p.name, price: p.price })}
+                    onClick={() => trackAffiliateClick({ location: "comparison", productName: p.name, price: p.price ?? null })}
                     className="btn-honey inline-flex items-center gap-1 text-sm font-semibold px-4 py-2 rounded-full whitespace-nowrap"
                   >
                     Ver <ExternalLink size={14} />

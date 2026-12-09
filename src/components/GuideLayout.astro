@@ -103,7 +103,8 @@ const schema = graph(
       <span
         >Por <a
           href={AUTHOR.authorPath}
-          class="font-semibold text-ink hover:text-brand-700">{SITE.name}</a
+          class="font-semibold text-ink hover:text-brand-700"
+          >{AUTHOR.person?.name || `el ${AUTHOR.team}`}</a
         ></span
       >
       <span class="inline-flex items-center gap-1.5"

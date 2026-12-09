@@ -1,4 +1,4 @@
-import { AMAZON } from "../config/site.js";
+import { AMAZON } from "../config/commerce.js";
 
 /**
  * Construye un enlace de afiliado limpio y siempre con tu tag.

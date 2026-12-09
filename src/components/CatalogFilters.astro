@@ -16,6 +16,7 @@ import ProductCard from "./ProductCard.astro";
 import { CATEGORIES } from "../data/taxonomy.js";
 import { PRODUCT_TAGS as T, TAG_LABELS } from "../data/productTags.js";
 import { getEditorialScore } from "../data/EditorialScores.js";
+import { SHOW_PRICES } from "../config/commerce.js";
 
 const { products = [] } = Astro.props;
 
@@ -104,7 +105,7 @@ const items = products.map((p) => ({
   cap: capBucket(p),
   marca: slugify(p.brand),
   tags: (p.tags || []).join(" "),
-  price: num(p.price),
+  price: SHOW_PRICES ? num(p.price) : null, // sin precios no se ordena por precio
   score: getEditorialScore(p.slug)?.rating ?? 0,
 }));
 
@@ -152,8 +153,14 @@ const row =
         class="rounded-lg border border-line bg-surface px-2.5 py-2 text-sm font-semibold text-ink focus:border-brand-400 focus:outline-none"
       >
         <option value="destacados">Destacados</option>
-        <option value="precio-asc">Precio ↑</option>
-        <option value="precio-desc">Precio ↓</option>
+        {
+          SHOW_PRICES && (
+            <>
+              <option value="precio-asc">Precio ↑</option>
+              <option value="precio-desc">Precio ↓</option>
+            </>
+          )
+        }
         <option value="nota-desc">Nuestra nota</option>
       </select>
     </label>
@@ -402,7 +409,8 @@ const row =
         });
       });
       const s = params.get("sort");
-      if (s && sortEl) sortEl.value = s;
+      // Solo si esa opción existe (sin precios no hay "precio-asc"/"precio-desc").
+      if (s && sortEl && [...sortEl.options].some((o) => o.value === s)) sortEl.value = s;
     })();
 
     chips.forEach((c) =>

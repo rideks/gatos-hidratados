@@ -25,7 +25,7 @@ import {
   getFountainsForFilter,
 } from "../data/ProductData.js";
 import { getMainImage } from "../utils/product.js";
-import { AMAZON } from "../config/site.js";
+import { AMAZON, SHOW_PRICES } from "../config/site.js";
 
 const {
   main,
@@ -67,8 +67,9 @@ const items = wanted
     slug: p.slug,
     name: p.name,
     brand: p.brand ?? "",
-    price: p.price ?? "",
-    originalPrice: p.originalPrice ?? "",
+    // Sin precios (SHOW_PRICES = false) ni siquiera viajan a la isla.
+    price: SHOW_PRICES ? (p.price ?? "") : "",
+    originalPrice: SHOW_PRICES ? (p.originalPrice ?? "") : "",
     image: getMainImage(p) ?? "",
     asin: p.asin ?? "",
     amazonUrl: p.amazonUrl ?? "",
@@ -78,6 +79,12 @@ const items = wanted
 
 {
   items.length >= 2 && (
-    <BundleBox client:visible items={items} tag={tag} title={title} />
+    <BundleBox
+      client:visible
+      items={items}
+      tag={tag}
+      title={title}
+      showPrices={SHOW_PRICES}
+    />
   )
 }

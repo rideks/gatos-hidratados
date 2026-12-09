@@ -64,11 +64,12 @@ export default function BundleBox({
   tag = "micifu-21",
   title = "Comprados juntos habitualmente",
   cartBase = "https://www.amazon.es/gp/aws/cart/add.html",
+  showPrices = false,
 }) {
   if (!items.length) return null;
 
   // El primero (la fuente/producto principal) va marcado y bloqueado.
-  // Todo marcado por defecto (muestra el precio combinado); todo desmarcable.
+  // Todo marcado por defecto; todo desmarcable.
   // ¿Prefieres el recambio APAGADO por defecto? Cambia `() => true` por
   // `(_, i) => i === 0` (solo el principal marcado de salida).
   const [checked, setChecked] = useState(() => items.map(() => true));
@@ -99,7 +100,7 @@ export default function BundleBox({
       window.gtag("event", "affiliate_click", {
         affiliate_location: "bundle",
         product_name: selected.map((it) => it.name).join(" + "),
-        price: total.toFixed(2),
+        ...(showPrices && { price: total.toFixed(2) }),
       });
     }
   };
@@ -148,12 +149,14 @@ export default function BundleBox({
                     it.name
                   )}
                 </p>
-                <p className="u-data text-sm font-semibold text-ink mt-1">
-                  {eur(toNum(it.price))}
-                  {toNum(it.originalPrice) > toNum(it.price) && (
-                    <span className="u-data text-xs text-ink-500 line-through ml-1.5">{eur(toNum(it.originalPrice))}</span>
-                  )}
-                </p>
+                {showPrices && (
+                  <p className="u-data text-sm font-semibold text-ink mt-1">
+                    {eur(toNum(it.price))}
+                    {toNum(it.originalPrice) > toNum(it.price) && (
+                      <span className="u-data text-xs text-ink-500 line-through ml-1.5">{eur(toNum(it.originalPrice))}</span>
+                    )}
+                  </p>
+                )}
               </div>
             </label>
 
@@ -166,13 +169,24 @@ export default function BundleBox({
 
       {/* Total + CTA */}
       <div className="mt-5 pt-5 border-t border-line flex flex-col sm:flex-row sm:items-center gap-4 sm:justify-between">
-        <p className="text-ink">
-          Precio total{" "}
-          <span className="u-data text-2xl font-bold text-ink ml-1">{eur(total)}</span>
-          <span className="block text-xs text-ink-500 mt-0.5">
-            {n} artículo{n === 1 ? "" : "s"} · precios de Amazon, pueden variar
-          </span>
-        </p>
+        {showPrices ? (
+          <p className="text-ink">
+            Precio total{" "}
+            <span className="u-data text-2xl font-bold text-ink ml-1">{eur(total)}</span>
+            <span className="block text-xs text-ink-500 mt-0.5">
+              {n} artículo{n === 1 ? "" : "s"} · precios de Amazon, pueden variar
+            </span>
+          </p>
+        ) : (
+          <p className="text-ink">
+            <span className="font-semibold">
+              {n} artículo{n === 1 ? "" : "s"} seleccionado{n === 1 ? "" : "s"}
+            </span>
+            <span className="block text-xs text-ink-500 mt-0.5">
+              Verás el precio total en tu cesta de Amazon.
+            </span>
+          </p>
+        )}
 
         {canCart ? (
           <a
@@ -212,7 +226,7 @@ export default function BundleBox({
       </div>
 
       <p className="mt-4 text-[11px] text-ink-500">
-        Enlaces de afiliado: si compras a través de ellos, Felinlab se lleva una pequeña comisión sin coste para ti.
+        Enlaces de afiliado: si compras a través de ellos, FelinLab se lleva una pequeña comisión sin coste para ti.
       </p>
     </section>
   );

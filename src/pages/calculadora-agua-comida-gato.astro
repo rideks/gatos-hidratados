@@ -1,6 +1,7 @@
 ---
 import GuideLayout from "../components/GuideLayout.astro";
 import CatCalculator from "../components/react/CatCalculator.jsx";
+import { SILOS } from "../data/taxonomy.js";
 
 const seo = {
   title: "Calculadora de agua y comida para gatos (por peso)",
@@ -49,7 +50,7 @@ const faqs = [
   </p>
 
   <div class="not-prose my-6">
-    <CatCalculator client:load />
+    <CatCalculator client:load linkTomas={SILOS.comederos.active} />
   </div>
 
   <h2>Cómo se calcula</h2>
@@ -58,12 +59,9 @@ const faqs = [
     <strong>50-60 ml de líquido por kilo y día</strong>, contando el agua de la
     comida. Para la <strong>comida</strong>, una horquilla orientativa de{" "}
     <strong>12-14 g de pienso seco por kilo y día</strong>. Lo explicamos a
-    fondo en <a href="/cuanta-agua-debe-beber-un-gato/"
-      >cuánta agua debe beber un gato</a
-    >{" "}
-    y en <a href="/cuanta-comida-darle-a-un-gato/"
-      >cuánta comida darle a un gato</a
-    >.
+    fondo en <a href="/cuanta-agua-debe-beber-un-gato/">cuánta agua debe beber un gato</a>{SILOS.comederos.active && (
+      <>{" y en "}<a href="/cuanta-comida-darle-a-un-gato/">cuánta comida darle a un gato</a></>
+    )}.
   </p>
 
   <h2>Qué cambia el resultado</h2>

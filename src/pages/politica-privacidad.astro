@@ -3,19 +3,86 @@ import Layout from "../layouts/Layout.astro";
 import HeaderApp from "../components/HeaderApp.astro";
 import FooterApp from "../components/FooterApp.astro";
 import PageHeader from "../components/PageHeader.astro";
-import { SITE } from "../config/site.js";
+import { SITE, AUTHOR, ANALYTICS } from "../config/site.js";
 ---
 <Layout title="Política de privacidad" canonical="/politica-privacidad/" noindex={true}>
   <HeaderApp />
   <PageHeader eyebrow="Legal" title="Política de privacidad" />
   <main class="max-w-3xl mx-auto px-4 py-12 prose prose-slate">
-    <p>En {SITE.name} respetamos tu privacidad. Esta página resume cómo tratamos los datos; complétala con tus datos de responsable antes de publicar.</p>
-    <h2>Datos que tratamos</h2>
-    <p>No recopilamos datos personales salvo que nos escribas por email. Usamos analítica web (Google Analytics) <strong>solo si aceptas cookies</strong>, con IP anonimizada, para medir el tráfico de forma agregada.</p>
-    <h2>Terceros</h2>
-    <p>Al hacer clic en un enlace de afiliado, se te redirige a Amazon, que aplica su propia política de privacidad y cookies.</p>
+    <p>
+      En {SITE.name} tratamos los mínimos datos posibles. Aquí te explicamos
+      cuáles, para qué y qué derechos tienes, conforme al Reglamento General de
+      Protección de Datos (RGPD) y a la Ley Orgánica 3/2018 (LOPDGDD).
+    </p>
+
+    <h2>Responsable</h2>
+    <p>
+      El responsable del tratamiento es el titular de {SITE.name} ({SITE.domain}).
+      Contacto: <a href={`mailto:${AUTHOR.email}`}>{AUTHOR.email}</a>.
+    </p>
+
+    <h2>Qué datos tratamos y para qué</h2>
+    <ul>
+      <li>
+        <strong>Si nos escribes por email:</strong> tu dirección de correo y lo
+        que nos cuentes, solo para responderte. La base legal es tu
+        consentimiento al escribirnos. Conservamos el mensaje el tiempo necesario
+        para atender tu consulta y después lo borramos.
+      </li>
+      <li>
+        <strong>Al navegar por el sitio:</strong> la web se aloja en Cloudflare,
+        que, como proveedor de alojamiento, procesa datos técnicos de la conexión
+        (como la dirección IP y el tipo de navegador) para servir las páginas y
+        protegerlas de ataques. La base legal es nuestro interés legítimo en que
+        el sitio funcione y sea seguro. No usamos esos datos para identificarte.
+      </li>
+      {
+        ANALYTICS.gaId ? (
+          <li>
+            <strong>Analítica (solo si la aceptas):</strong> usamos Google
+            Analytics, con IP anonimizada, para medir el tráfico de forma
+            agregada. Solo se activa si aceptas las cookies de análisis en el
+            aviso del sitio, y puedes retirar ese consentimiento en cualquier
+            momento.
+          </li>
+        ) : (
+          <li>
+            <strong>Analítica y publicidad:</strong> no usamos herramientas de
+            analítica, publicidad ni seguimiento.
+          </li>
+        )
+      }
+    </ul>
+
+    <h2>Con quién se comparten</h2>
+    <p>
+      No vendemos ni cedemos tus datos. Solo los trata, por cuenta nuestra, el
+      proveedor de alojamiento (Cloudflare, Inc.), que puede hacerlo fuera del
+      Espacio Económico Europeo con las garantías que exige el RGPD (Marco de
+      Privacidad de Datos UE-EE. UU. y cláusulas contractuales tipo).
+      {ANALYTICS.gaId && " Si aceptas la analítica, también Google."}
+    </p>
+    <p>
+      Al hacer clic en un enlace de afiliado sales de {SITE.name} y entras en
+      Amazon, que aplica su propia política de privacidad y de cookies.
+    </p>
+
     <h2>Tus derechos</h2>
-    <p>Puedes ejercer tus derechos de acceso, rectificación y supresión escribiéndonos. Revisa también nuestra <a href="/politica-cookies/">política de cookies</a>.</p>
+    <p>
+      Puedes pedir el acceso, la rectificación o la supresión de tus datos,
+      oponerte a su tratamiento o pedir su limitación o portabilidad
+      escribiéndonos a <a href={`mailto:${AUTHOR.email}`}>{AUTHOR.email}</a>.
+      Si crees que no hemos atendido bien tu solicitud, puedes reclamar ante la
+      Agencia Española de Protección de Datos (<a
+        href="https://www.aepd.es/"
+        rel="noopener">aepd.es</a
+      >).
+    </p>
+    <p>
+      Revisa también nuestra <a href="/politica-cookies/">política de cookies</a>.
+    </p>
+
+    <p class="text-sm text-slate-500">Última actualización: diciembre de 2026.</p>
   </main>
   <FooterApp />
 </Layout>
