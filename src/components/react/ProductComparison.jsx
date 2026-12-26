@@ -1,8 +1,9 @@
 import { useState, useMemo } from "react";
 import { ArrowUpDown, ExternalLink } from "lucide-react";
 import { trackAffiliateClick } from "../../utils/trackAffiliateClick.js";
+import ProductDrawing from "./ProductDrawing.jsx";
 
-function Thumb({ src, alt }) {
+function Thumb({ src, slug, alt }) {
   if (src) {
     return (
       <img src={src} alt={alt} width={48} height={48} loading="lazy"
@@ -10,13 +11,8 @@ function Thumb({ src, alt }) {
     );
   }
   return (
-    <div className="w-12 h-12 rounded-lg border border-line bg-paper-200 shrink-0 flex items-center justify-center" aria-hidden="true">
-      <svg viewBox="0 0 100 120" className="w-6 h-7 text-brand-300" fill="currentColor">
-        <path d="M71 113c17-2 27-16 24-33-2-13-12-20-20-16 8 1 13 8 14 17 2 15-8 26-24 28 3 2 5 3 6 4z" />
-        <path d="M50 47c-18 0-25 27-23 51 1 12 10 16 23 16s22-4 23-16c2-24-5-51-23-51z" />
-        <circle cx="50" cy="38" r="19" />
-        <path d="M33 27 29 7l18 12z" /><path d="M67 27 71 7 53 19z" />
-      </svg>
+    <div className="w-12 h-12 rounded-lg border border-line bg-paper-200 shrink-0 p-0.5">
+      <ProductDrawing slug={slug} />
     </div>
   );
 }
@@ -84,14 +80,14 @@ export default function ProductComparison({ products = [] }) {
             >
               {/* Bloque producto */}
               <div className="flex items-start gap-3 min-w-0 flex-1">
-                <Thumb src={p.image} alt={p.name} />
+                <Thumb src={p.image} slug={p.slug} alt={p.name} />
                 <div className="min-w-0">
                   <div className="flex items-center gap-2">
                     {isTop && (
                       <span className="u-data text-[10px] font-semibold bg-honey-500 text-[#2b1c08] rounded-full px-2 py-0.5">TOP</span>
                     )}
                     {p.nota != null && (
-                      <span className="u-data text-[11px] font-semibold text-brand-700">{p.nota}/5</span>
+                      <span className="u-data text-[11px] font-semibold text-brand-700">{p.nota.toFixed(1).replace(".", ",")}/5</span>
                     )}
                   </div>
                   <a href={`/productos/${p.slug}/`} className="block font-semibold text-ink leading-snug hover:text-brand-700 mt-0.5">

@@ -92,10 +92,13 @@ body {
   text-rendering: optimizeLegibility;
 }
 
-img,
-svg {
-  max-width: 100%;
-  display: block;
+/* En capa base, para que utilidades como «hidden» puedan con ella. */
+@layer base {
+  img,
+  svg {
+    max-width: 100%;
+    display: block;
+  }
 }
 
 /* Titulares: display técnica, tracking ceñido, peso medio-alto */
@@ -217,8 +220,12 @@ h3,
   background: var(--color-line);
 }
 
-a {
-  color: inherit;
+/* En capa base: fuera de capa ganaba a las utilidades y ningún enlace con
+   text-brand-700 (o hover:text-*) salía de su color. */
+@layer base {
+  a {
+    color: inherit;
+  }
 }
 
 ::selection {
@@ -324,5 +331,16 @@ a {
     text-transform: uppercase;
     color: var(--color-brand-700);
     margin-bottom: 0.1rem;
+  }
+  /* .tabla-compacta: datos cortos (una cifra, un sí/no). Etiqueta a la izquierda y
+     dato a la derecha, para que la tarjeta ocupe la mitad de alto. */
+  .prose table.tabla-tarjetas.tabla-compacta td[data-label] {
+    display: grid;
+    grid-template-columns: minmax(7rem, 42%) 1fr;
+    gap: 0.75rem;
+    align-items: baseline;
+  }
+  .prose table.tabla-tarjetas.tabla-compacta td[data-label]::before {
+    margin-bottom: 0;
   }
 }

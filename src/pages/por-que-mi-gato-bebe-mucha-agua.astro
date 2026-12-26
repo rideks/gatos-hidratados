@@ -8,7 +8,7 @@ const seo = {
   title:
     "¿Por qué mi gato bebe mucha agua? Cuándo preocuparse",
   description:
-    "Tu gato bebe mucha agua (polidipsia): cuánto es demasiado, causas normales y las señales de alarma (riñón, diabetes, tiroides) que sí exigen ir al veterinario.",
+    "Cuánto es demasiado según el peso de tu gato, causas normales, enfermedades que hay que descartar y qué datos llevar al veterinario.",
   canonical: "/por-que-mi-gato-bebe-mucha-agua/",
 };
 
@@ -21,15 +21,21 @@ const breadcrumbs = [
 const fuentes = [
   {
     authors: "International Cat Care (ISFM)",
-    title: "Consejos de salud y comportamiento del gato",
+    title: "Increased thirst and drinking",
     source: "icatcare.org",
-    url: "https://icatcare.org/advice/",
+    url: "https://icatcare.org/articles/increased-thirst-and-drinking",
   },
   {
-    authors: "Cornell Feline Health Center",
-    title: "Chronic kidney disease / feline health topics",
-    source: "vet.cornell.edu",
-    url: "https://www.vet.cornell.edu/departments-centers-and-institutes/cornell-feline-health-center",
+    authors: "VCA Animal Hospitals",
+    title: "Testing for increased thirst and urination",
+    source: "vcahospitals.com",
+    url: "https://vcahospitals.com/know-your-pet/testing-for-increased-thirst-and-urination",
+  },
+  {
+    authors: "dvm360",
+    title: "The ins and outs of polyuria and polydipsia",
+    source: "dvm360.com",
+    url: "https://www.dvm360.com/view/ins-and-outs-polyuria-and-polydipsia",
   },
   {
     authors: "Royal Canin Academy",
@@ -42,7 +48,7 @@ const fuentes = [
 const faqs = [
   {
     q: "¿Cuánta agua es 'demasiada' para un gato?",
-    a: "Como referencia, un gato suele necesitar unos 50-60 ml por kilo al día contando la comida. Beber de forma sostenida por encima de ~100 ml/kg al día se considera excesivo (polidipsia) y merece consulta veterinaria. Más importante que la cifra exacta es el cambio: si de repente bebe mucho más que antes, es una señal a vigilar.",
+    a: "No hay una cifra única. Algunas referencias veterinarias ponen el límite para gatos en unos 45 ml por kilo al día bebidos del cuenco (180 ml para uno de 4 kg) y otras lo suben a 80-100. Lo prudente es usar la más baja como aviso para consultar y fijarse sobre todo en el cambio: si bebe claramente más que antes durante varios días, pide cita.",
   },
   {
     q: "¿Beber mucha agua es señal de enfermedad?",
@@ -63,6 +69,7 @@ const faqs = [
   seo={seo}
   breadcrumbs={breadcrumbs}
   datePublished="2026-09-17"
+  dateModified="2026-12-26"
   faqs={faqs}
   fuentes={fuentes}
   section="Hidratación"
@@ -72,16 +79,14 @@ const faqs = [
     Solemos preocuparnos porque el gato <strong>no</strong> bebe, pero lo contrario
     también importa: un gato que <strong>bebe mucha agua</strong> de repente puede
     estar mandándote una señal. A esto se le llama <strong>polidipsia</strong>,
-    y aunque a veces es totalmente normal, otras veces es de los primeros avisos
-    de una enfermedad. Vamos a distinguir cuándo es una cosa y cuándo la otra,
-    sin alarmismo.
+    y a veces tiene una explicación sencilla y otras es de los primeros avisos de una enfermedad. Aquí tienes cómo distinguirlo, a partir de qué cantidad consultar y qué datos llevar apuntados.
   </p>
 
   <KeyFacts
     title="En resumen"
     items={[
-      "Referencia: <strong>50-60 ml/kg al día</strong> (contando la comida). Por encima de <strong>~100 ml/kg/día</strong> es excesivo.",
-      "Lo que más manda es el <strong>cambio</strong>: si de golpe bebe mucho más que antes, vigílalo.",
+      "Aviso para consultar: más de unos <strong>45 ml por kilo al día</strong> bebidos del cuenco (180 ml para un gato de 4 kg).",
+      "Pesa más el <strong>cambio</strong> que la cifra: si lleva varios días bebiendo claramente más, pide cita.",
       "Causas médicas frecuentes: <strong>riñón</strong>, <strong>diabetes</strong> e <strong>hipertiroidismo</strong> (sobre todo en gatos mayores).",
       "<strong>Nunca le quites el agua</strong>: si bebe mucho por enfermedad, la necesita. Al veterinario a buscar la causa.",
     ]}
@@ -89,21 +94,38 @@ const faqs = [
 
   <h2>¿Cuánto es "beber mucho"?</h2>
   <p>
-    Un gato adulto suele necesitar en torno a <strong
-      >50-60 ml de agua por kilo y día</strong
-    >, incluyendo la humedad de la comida (por eso los que comen pienso seco
-    beben más del cuenco que los de comida húmeda). Se habla de <strong
-      >polidipsia</strong
-    > cuando bebe de forma sostenida por encima de unos <strong
-      >100 ml/kg al día</strong
-    >. Si quieres una referencia por peso, la tienes en <a
-      href="/cuanta-agua-debe-beber-un-gato/">cuánta agua debe beber un gato</a
-    >. Pero no te obsesiones con el número exacto: lo revelador es un <strong
-      >cambio claro respecto a lo habitual</strong
-    >.
+    Verás cifras muy distintas según dónde mires, y tiene explicación. El límite de <strong
+      >100 ml por kilo al día</strong
+    > que se repite en internet es el que suele usarse en perros. Para gatos, las referencias
+    veterinarias no se ponen de acuerdo: unas hablan de 80-100 y otras, más prudentes,
+    de unos <strong>45 ml por kilo</strong> bebidos del cuenco. Como un gato sano que
+    come pienso bebe de media 23-27 ml por kilo, esperar a que llegue a 100 significa
+    esperar a que beba cuatro veces más de lo normal.
+  </p>
+  <table class="tabla-tarjetas tabla-compacta">
+    <thead>
+      <tr>
+        <th>Peso</th>
+        <th>Media de un gato sano que come pienso</th>
+        <th>Consulta si pasa de</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td><strong>3 kg</strong></td><td data-label="Media (come pienso)">70-80 ml al día</td><td data-label="Consulta si pasa de">135 ml</td></tr>
+      <tr><td><strong>4 kg</strong></td><td data-label="Media (come pienso)">90-110 ml al día</td><td data-label="Consulta si pasa de">180 ml</td></tr>
+      <tr><td><strong>5 kg</strong></td><td data-label="Media (come pienso)">115-135 ml al día</td><td data-label="Consulta si pasa de">225 ml</td></tr>
+      <tr><td><strong>6 kg</strong></td><td data-label="Media (come pienso)">140-160 ml al día</td><td data-label="Consulta si pasa de">270 ml</td></tr>
+    </tbody>
+  </table>
+  <p>
+    Si tu gato come húmedo, su cantidad normal es mucho más baja y la tabla se te
+    queda grande: en su caso cuenta solo el <strong
+      >cambio respecto a lo habitual</strong
+    >. Que un gato de latas empiece a visitar el cuenco varias veces al día ya es
+    motivo para preguntar.
   </p>
 
-  <h2>Causas normales (sin drama)</h2>
+  <h2>Causas normales</h2>
   <ul>
     <li><strong>Calor</strong> o ambiente seco: bebe más para regularse.</li>
     <li>
@@ -148,14 +170,15 @@ const faqs = [
     </li>
   </ul>
   <p>
-    También pueden influir infecciones urinarias, problemas hepáticos o algunos
-    medicamentos. La lista es larga a propósito: por eso <strong
-      >el diagnóstico es del veterinario</strong
-    >, no de internet.
+    Menos frecuentes, pero también en la lista: el <strong
+      >calcio alto en sangre</strong
+    >, infecciones de riñón, problemas hepáticos y algunos medicamentos, como los
+    corticoides o los diuréticos. Muchas dan los mismos síntomas en casa, así que solo se
+    distinguen con <strong>análisis de sangre y de orina</strong>.
   </p>
 
   <h2>Cuándo ir al veterinario</h2>
-  <p>Pide cita —sin urgencia extrema, pero sin dejarlo pasar— si notas que:</p>
+  <p>Pide cita para esta semana si notas que:</p>
   <ul>
     <li>Bebe <strong>bastante más que antes</strong> de forma mantenida.</li>
     <li>Orina <strong>más cantidad</strong> o moja más el arenero.</li>
@@ -163,10 +186,32 @@ const faqs = [
     <li>Está <strong>apático</strong>, vomita, o le cambia el apetito.</li>
   </ul>
   <p>
-    Cuanto antes se identifique la causa (riñón, diabetes, tiroides), mejor se
-    maneja. Un buen truco para el veterinario: <strong
-      >mide durante un par de días</strong
-    > cuánta agua le pones y cuánta queda, para dar una cifra real.
+    Si además no come, vomita varias veces o está muy decaído, no esperes a la cita:
+    es urgente.
+  </p>
+
+  <h2>Qué llevar apuntado a la consulta</h2>
+  <p>Con estos cinco datos la consulta cunde mucho más:</p>
+  <ul>
+    <li>
+      <strong>Cuánto bebe</strong>, en ml al día. Se mide con una báscula de cocina en
+      tres días: aquí está <a href="/cuanta-agua-debe-beber-un-gato/#como-medirlo"
+        >el método paso a paso</a
+      >.
+    </li>
+    <li><strong>Desde cuándo</strong> lo notas y si empezó de golpe o poco a poco.</li>
+    <li>
+      <strong>Qué come</strong> y si ha cambiado: marca, seco o húmedo, y cantidad.
+    </li>
+    <li>
+      <strong>Cómo está el arenero:</strong> número de bolas de arena al día y si son
+      más grandes que antes.
+    </li>
+    <li><strong>Su peso</strong> actual y el de hace unos meses, y qué medicación toma.</li>
+  </ul>
+  <p>
+    Si puedes, guarda también una muestra de orina reciente en un bote limpio y
+    pregunta en la clínica si les sirve.
   </p>
 
   <h2>Qué NO hacer</h2>
@@ -174,12 +219,11 @@ const faqs = [
     Lo más importante: <strong>no le restrinjas el agua</strong> para que "beba menos".
     Si bebe mucho por una enfermedad, esa agua le está compensando; quitársela puede
     deshidratarlo y empeorar el cuadro. Deja siempre agua limpia y accesible —varios
-    puntos, e incluso una <a href="/fuentes-de-agua-para-gatos/">fuente</a> si le
-    anima a beber— y centra tu energía en <strong>averiguar la causa</strong>{" "}
+    puntos— y céntrate en <strong>averiguar la causa</strong>{" "}
     con el veterinario.
   </p>
 
   <VetDisclaimer />
 
-  <Sources items={fuentes} reviewed="septiembre de 2026" />
+  <Sources items={fuentes} reviewed="diciembre de 2026" />
 </GuideLayout>

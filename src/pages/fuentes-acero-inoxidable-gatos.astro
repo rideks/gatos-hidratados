@@ -2,21 +2,29 @@
 import ComparativaPage from "../templates/ComparativaPage.astro";
 import ReviewCard from "../components/ReviewCard.astro";
 import BadgeLegend from "../components/BadgeLegend.astro";
-import ProsCons from "../components/ProsCons.astro";
-import AffiliateButton from "../components/AffiliateButton.astro";
-import ProductBadges from "../components/ProductBadges.astro";
 import { PRODUCT_TAGS, getByTag } from "../data/ProductData.js";
+import { sortByScore } from "../utils/ranking.js";
+import { shortName } from "../utils/names.js";
 
-const products = getByTag(PRODUCT_TAGS.STAINLESS_STEEL).sort(
-  (a, b) =>
-    Number(String(a.price).replace(",", ".")) -
-    Number(String(b.price).replace(",", ".")),
+// Solo fuentes: la etiqueta de acero también la llevan comederos del silo apagado.
+const products = sortByScore(
+  getByTag(PRODUCT_TAGS.STAINLESS_STEEL).filter((p) => p.subcategory === "fuentes-agua"),
 );
+// Qué parte es de acero, según lo que detalla cada ficha.
+const parteAcero = (p) =>
+  p.specs?.steel
+    ? p.specs.steel
+    : /bandeja/i.test(p.specs?.material)
+    ? "Solo la bandeja"
+    : /cuenco/i.test(p.specs?.material)
+      ? "Solo el cuenco"
+      : "La marca no lo detalla";
+const lavavajillas = (p) => p.tags?.includes(PRODUCT_TAGS.DISHWASHER_SAFE);
 
 const seo = {
   title: "Fuentes de agua de acero inoxidable para gatos",
   description:
-    "Las mejores fuentes de acero inoxidable para gatos: más higiénicas, sin biofilm y aliadas contra el acné felino. Comparadas por capacidad, ruido y limpieza.",
+    "Fuentes de acero inoxidable para gatos comparadas: qué parte es de acero de verdad, cuáles van al lavavajillas, capacidad, ruido y filtros.",
   canonical: "/fuentes-acero-inoxidable-gatos/",
 };
 
@@ -30,7 +38,7 @@ const breadcrumbs = [
 const faqs = [
   {
     q: "¿Por qué elegir acero frente a plástico?",
-    a: "El acero inoxidable no es poroso, así que no acumula el biofilm (esa película viscosa) que sí forma el plástico y que se asocia al acné felino y a que el gato deje de beber. Además se limpia mejor y dura más.",
+    a: "Porque no se raya con el lavado. El biofilm, esa película resbaladiza, aparece en todos los materiales, pero en el acero sale con agua caliente y jabón, y en el plástico rayado cuesta más. También dura más y muchas piezas van al lavavajillas.",
   },
   {
     q: "¿El depósito también es de acero?",
@@ -48,15 +56,39 @@ const faqs = [
   breadcrumbs={breadcrumbs}
   products={products}
   faqs={faqs}
+  showPick={false}
 >
   <Fragment slot="intro">
     <p>
-      Si tu prioridad es la <strong>higiene</strong>, el acero inoxidable es la
-      mejor apuesta. A diferencia del plástico, no es poroso: no acumula esa
-      película viscosa (biofilm) que se relaciona con el <strong
-        >acné felino</strong
-      > en la barbilla y con que muchos gatos dejen de beber. Comparamos las opciones
-      de acero por capacidad, ruido y facilidad de limpieza.
+      El acero inoxidable no se raya como el plástico, así que se deja limpio con menos
+      esfuerzo durante más años. No hace milagros: si no lo lavas, también se pone
+      resbaladizo. Y ojo con el anuncio, porque <strong
+        >«de acero» casi nunca significa toda la fuente</strong
+      >. Las ordenamos por nuestra nota.
+    </p>
+
+    <h2>Qué parte es de acero en cada una</h2>
+    <table class="tabla-tarjetas tabla-compacta">
+      <thead>
+        <tr><th>Fuente</th><th>Acero</th><th>Lavavajillas</th><th>Capacidad</th><th>Alimentación</th></tr>
+      </thead>
+      <tbody>
+        {products.map((p) => (
+          <tr>
+            <td><a href={`/productos/${p.slug}/`}><strong>{shortName(p)}</strong></a></td>
+            <td data-label="Acero">{parteAcero(p)}</td>
+            <td data-label="Lavavajillas">{lavavajillas(p) ? "Sí, las piezas de acero" : "No consta"}</td>
+            <td data-label="Capacidad">{String(p.specs?.capacity).split(/ [(/]/)[0]}</td>
+            <td data-label="Alimentación">{p.tags?.includes(PRODUCT_TAGS.WIRELESS) ? "Batería y USB" : "Cable USB"}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+    <p>
+      Donde pone «no lo detalla», la ficha dice «acero inoxidable» sin aclarar qué piezas lo son.
+      Da por hecho que el depósito es de plástico y fíjate en que lo sea el plato, que es
+      lo que toca tu gato. En la APAUK no hace falta suponerlo: las
+      imágenes de su anuncio señalan como acero el depósito y la tapa.
     </p>
 
     <h2>Cuál elegir según tu caso</h2>
@@ -65,12 +97,12 @@ const faqs = [
         <strong>Mejor relación calidad/precio:</strong>{" "}
         la <a href="/productos/giotohun-acero-inoxidable-22l/"
           >GIOTOHUN de acero 2,2 L</a
-        >, con ventana de nivel y bomba &lt; 25 dB.
+        >, con ventana de nivel y menos de 25 dB declarados.
       </li>
       <li>
-        <strong>Más capacidad:</strong>{" "}
+        <strong>Más capacidad, con cable:</strong>{" "}
         la <a href="/productos/apauk-acero-inoxidable-32l/">APAUK de 3,2 L</a>,
-        con recambios garantizados en la UE durante 2 años.
+        con el compromiso de la marca de tener recambios en la UE durante 2 años.
       </li>
       <li>
         <strong>Sin cable:</strong>{" "}
@@ -79,22 +111,18 @@ const faqs = [
         >, acero con sensor y filtro transparente para ver cuándo cambiarlo.
       </li>
       <li>
-        <strong>Premium con app:</strong>{" "}
+        <strong>Con app y batería larga:</strong>{" "}
         la <a href="/productos/petkit-eversweet-max-2-3l/"
           >PETKIT Eversweet Max 2</a
-        >, bandeja de acero 304 y seguimiento del consumo.
+        >, con la bandeja de acero 304. Es la más cara.
       </li>
     </ul>
 
     <h2>Qué mirar antes de comprar</h2>
     <p>
-      Confirma que sea <strong>acero inoxidable 304</strong> (el estándar alimentario),
-      ten en cuenta que el <strong
-        >depósito interno suele seguir siendo de plástico</strong
-      > (lo importante es el plato con el que bebe el gato), y valora una <strong
-        >ventana de nivel</strong
-      > y que las piezas de acero sean{" "}
-      <strong>aptas para lavavajillas</strong>. Ojo al consumible: cada fuente
+      Confirma que sea <strong>acero inoxidable 304</strong> (el habitual en utensilios de cocina) y valora
+      que tenga <strong>ventana de nivel</strong>, porque el acero no es transparente y no ves
+      cuánta agua queda. Ojo al consumible: cada fuente
       usa su{" "}
       <a href="/filtros-recambio-fuentes-gatos/">filtro de recambio</a> específico.
       Si además la quieres callada, mira las <a

@@ -126,36 +126,33 @@ const schema = graph(
       <p>
         Hoy, todas las fichas del catálogo son <strong
           >análisis por criterios</strong
-        >: estudiamos cada producto a partir de su ficha técnica real, sus
-        manuales, las medidas de sus piezas y recambios, y los problemas que se
-        repiten en las opiniones verificadas de compradores. No partimos del
-        texto de marketing, y no copiamos la valoración de Amazon.
+        >: estudiamos cada producto a partir de la ficha técnica y los
+        datos que publica el fabricante, y lo comparamos con el resto del catálogo. Eso tiene un
+        límite claro: no hemos medido el ruido ni comprobado cuánto dura la batería. Cuando
+        damos una de esas cifras, decimos que es del fabricante. Tampoco enseñamos ni
+        usamos las estrellas de Amazon. Y como aún no tenemos fotos propias, cada producto
+        lleva un dibujo nuestro, orientativo, en lugar de fotos del vendedor.
       </p>
       <p>Para las <strong>fuentes de agua</strong> miramos siempre lo mismo:</p>
       <ul>
         <li>
           <strong>Material e higiene:</strong> acero inoxidable 304, cerámica o plástico,
-          y cuánto facilita cada uno la formación de biofilm (la capa viscosa donde
-          se acumulan bacterias).
+          si se raya, si va al lavavajillas y cuánto cuesta
+          quitarle el biofilm (la capa resbaladiza donde crecen bacterias).
         </li>
         <li>
-          <strong>Filtrado y coste de mantenimiento:</strong> etapas de filtro, precio
-          de los recambios y si son fáciles de encontrar o solo sirven los de la marca.
+          <strong>Filtrado y coste de mantenimiento:</strong> qué capas lleva, cuántos recambios gasta
+          al año y si solo sirven los de la marca.
         </li>
         <li>
-          <strong>Ruido:</strong> los decibelios que declara el fabricante y lo que
-          dicen los compradores sobre la bomba con el tiempo.
+          <strong>Ruido:</strong> los decibelios que declara el fabricante y si tiene modo nocturno o sensor.
         </li>
         <li>
           <strong>Fiabilidad:</strong> corte por nivel bajo de agua, calidad de la
           bomba, garantía y disponibilidad de repuestos.
         </li>
       </ul>
-      <p>
-        Para los <strong>comederos automáticos</strong>: precisión de las
-        raciones, material del cuenco, respaldo a pilas si se va la luz,
-        capacidad real en días, facilidad de limpieza y sistema antiatasco.
-      </p>
+
 
       <h2>Cómo puntuamos</h2>
       <ul>
@@ -181,10 +178,10 @@ const schema = graph(
 
       <h2>De dónde sale la información de salud</h2>
       <p>
-        Las guías sobre hidratación, problemas urinarios o alimentación se basan
-        en fuentes veterinarias reconocidas (International Cat Care, la AVMA, el
-        Manual Veterinario Merck) y en estudios publicados. Marcamos con
-        claridad cuándo un síntoma es una urgencia.
+        Las guías sobre hidratación y problemas urinarios se basan en fuentes veterinarias
+        (International Cat Care, VCA, el Manual Veterinario Merck) y en estudios publicados, que
+        enlazamos al final de cada una. Si los estudios se contradicen o no dan la razón a las
+        fuentes de agua, también lo contamos. Marcamos cuándo un síntoma es una urgencia.
         {
           reviewer
             ? ` Las guías de salud las revisa ${reviewer.name}${reviewer.jobTitle ? `, ${reviewer.jobTitle.toLowerCase()}` : ""}.`
@@ -219,9 +216,9 @@ const schema = graph(
         {SITE.name} se financia con enlaces de afiliado de Amazon: si compras a través
         de ellos, recibimos una pequeña comisión <strong
           >sin coste extra para ti</strong
-        >. No aceptamos patrocinios ni productos a cambio de reseñas: ninguna
-        marca paga por aparecer ni por su nota. Si algo no nos convence, lo
-        decimos.
+        >. No aceptamos patrocinios ni productos a cambio de reseñas: ninguna marca paga por aparecer ni por su
+        nota. Eso crea un interés evidente: ganamos si compras. Por eso explicamos también
+        cuándo no te hace falta una fuente.
       </p>
 
       <h2>Contacto</h2>

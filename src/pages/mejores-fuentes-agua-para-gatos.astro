@@ -9,41 +9,16 @@
 // ============================================================================
 import ComparativaPage from "../templates/ComparativaPage.astro";
 import { getBySubcategory, getRecommendedFilter } from "../data/ProductData.js";
+import { PACK_UNITS } from "../data/filterPacks.js";
 import { SHOW_PRICES } from "../config/commerce.js";
+import { shortName } from "../utils/names.js";
 
 // Todas las fuentes de agua (orden curado en el data file: destacados primero).
 const products = getBySubcategory("fuentes-agua");
 
 // Mantenimiento anual de filtros: 12 cambios al año ÷ unidades del pack = packs
-// al año. Con SHOW_PRICES (precios de la API) se añade el coste: precio del pack
-// ÷ unidades × 12. Las unidades no están en el data file como número, por eso
-// van aquí. Si cambias de pack, actualiza la cifra.
-const PACK_UNITS = {
-  "filtros-petkit-30": 5,
-  "filtros-petkit-max": 5,
-  "filtros-giotohun-acero": 6,
-  "filtros-giotohun-2l": 6,
-  "filtros-feelneedy-w22": 6,
-  "filtros-feelneedy-w17": 6,
-  "filtros-feelneedy-ypd-c004": 6,
-  "filtros-nenozi": 6,
-  "filtros-apauk": 8,
-  "filtros-balimopet": 6,
-  "filtros-pawpoll": 6,
-};
-const SHORT = {
-  "petkit-eversweet-solo-2": "PETKIT Eversweet Solo 2",
-  "giotohun-acero-inoxidable-22l": "GIOTOHUN acero 2,2 L",
-  "feelneedy-acero-inoxidable-28l": "FEELNEEDY acero 2,8 L",
-  "feelneedy-sin-cable-32l": "FEELNEEDY sin cable 3,2 L",
-  "nenozi-plastico-22l": "Nenozi 2,2 L",
-  "giotohun-plastico-2l": "GIOTOHUN plástico 2 L",
-  "apauk-acero-inoxidable-32l": "APAUK acero 3,2 L",
-  "balimopet-acero-inoxidable-26l": "BalimoPet acero 2,6 L",
-  "pawpoll-plastico-22l": "PawPoll 2,2 L",
-  "feelneedy-sin-cable-4l": "FEELNEEDY sin cable 4 L",
-  "petkit-eversweet-max-2-3l": "PETKIT Eversweet Max 2",
-};
+// al año (unidades en data/filterPacks.js). Con SHOW_PRICES (precios de la API)
+// se añade el coste: precio del pack ÷ unidades × 12.
 const num = (v) => Number(String(v ?? "").replace(",", "."));
 const eur = (n) => n.toFixed(2).replace(".", ",");
 const filterCosts = products
@@ -55,8 +30,7 @@ const filterCosts = products
     const perUnit = SHOW_PRICES ? num(filter.price) / units : null;
     return {
       fountain: f,
-      // Espacio no separable antes de la última palabra: evita «3,2 / L» en móvil.
-      label: (SHORT[f.slug] || f.name).replace(/ (?=\S+$)/, "\u00a0"),
+      label: shortName(f),
       filter,
       units,
       packsYear: Math.ceil(12 / units),
@@ -75,14 +49,14 @@ const link = (slug) => `/productos/${slug}/`;
 
 // Tablas de apoyo (en móvil se ven como tarjetas: clase .tabla-tarjetas).
 const TIPOS = [
-  { tipo: "Acero inoxidable 304", pro: "No es poroso: acumula menos biofilm, no se raya fácilmente y suele ir al lavavajillas.", contra: "Algo más cara que el plástico; no ves el nivel salvo que tenga ventana.", quien: "Quien la va a usar años, gatos con acné en la barbilla." },
+  { tipo: "Acero inoxidable 304", pro: "No se raya fácilmente, se limpia bien y suele ir al lavavajillas.", contra: "Algo más cara que el plástico; no ves el nivel salvo que tenga ventana.", quien: "Quien la va a usar años; también si tu gato tiene acné en la barbilla." },
   { tipo: "Plástico", pro: "La más barata y ligera; suele ser transparente y se ve el nivel.", contra: "Se raya y el biofilm se refugia en los arañazos: pide más limpieza.", quien: "Probar si tu gato adopta una fuente gastando poco." },
-  { tipo: "Cerámica", pro: "Higiénica, pesada (no la vuelca) y bonita.", contra: "Frágil y cara; los repuestos son más difíciles de encontrar.", quien: "Quien prioriza diseño y estabilidad (no incluimos ninguna aún)." },
+  { tipo: "Cerámica", pro: "Fácil de limpiar, pesada (no la vuelca) y bonita.", contra: "Frágil y cara; los repuestos son más difíciles de encontrar.", quien: "Quien prioriza diseño y estabilidad (no incluimos ninguna aún)." },
   { tipo: "Sin cable (batería)", pro: "La colocas donde quieras, sin cable que morder; muchas tienen sensor de presencia.", contra: "Hay que recargarla; más cara y con más electrónica que puede fallar.", quien: "Sin enchufe cerca, gatos que muerden cables." },
-  { tipo: "Por gravedad", pro: "Sin bomba, sin ruido, sin filtros ni electricidad.", contra: "El agua no circula ni se filtra: menos atractiva y se ensucia antes.", quien: "Gatos que ya beben bien y solo necesitan más reserva." },
+  { tipo: "Por gravedad", pro: "Sin bomba, sin ruido, sin filtros ni electricidad.", contra: "El agua no circula ni se filtra: hay que lavarla más a menudo.", quien: "Gatos que ya beben bien y solo necesitan más reserva." },
 ];
 const CAPACIDAD = [
-  { gatos: "1 gato", litros: "1,8-2,5 L", ejemplos: [["petkit-eversweet-solo-2", "Solo 2"], ["giotohun-acero-inoxidable-22l", "GIOTOHUN acero 2,2 L"], ["nenozi-plastico-22l", "Nenozi 2,2 L"]] },
+  { gatos: "1 gato", litros: "2-2,5 L", ejemplos: [["giotohun-acero-inoxidable-22l", "GIOTOHUN acero 2,2 L"], ["petkit-eversweet-solo-2", "Eversweet Solo 2"], ["nenozi-plastico-22l", "Nenozi 2,2 L"]] },
   { gatos: "2 gatos", litros: "2,5-3,2 L", ejemplos: [["balimopet-acero-inoxidable-26l", "BalimoPet 2,6 L"], ["feelneedy-acero-inoxidable-28l", "FEELNEEDY 2,8 L"], ["apauk-acero-inoxidable-32l", "APAUK 3,2 L"]] },
   { gatos: "3 o más", litros: "3-4 L, o dos puntos de agua", ejemplos: [["petkit-eversweet-max-2-3l", "Eversweet Max 2"], ["feelneedy-sin-cable-4l", "FEELNEEDY sin cable 4 L"]] },
 ];
@@ -103,11 +77,11 @@ const breadcrumbs = [
 const faqs = [
   {
     q: "¿Cuál es la mejor fuente de agua para gatos en 2026?",
-    a: "No hay una única 'mejor': depende de tu caso. Para un hogar con un gato, nuestra elección es la PETKIT Eversweet Solo 2 (silenciosa y con app de consumo). Si priorizas higiene, cualquiera de acero inoxidable 304; si buscas gastar poco para probar, una plástica superventas; si tienes varios gatos, una de 3 L o más; y si no tienes enchufe cerca, una sin cable con sensor.",
+    a: "No hay una única 'mejor': depende de tu caso. La nota más alta es la de la PETKIT Eversweet Max 2 (4,6), pero cuesta mucho más que el resto y solo compensa si quieres batería y app. Para un gato con un enchufe cerca elegiríamos la GIOTOHUN de acero de 2,2 L; para dos, la APAUK de acero de 3,2 L; sin enchufe, la FEELNEEDY sin cable de 3,2 L; y para probar gastando poco, una de plástico.",
   },
   {
     q: "¿Mejor de acero, plástico o cerámica?",
-    a: "El acero inoxidable 304 es el más higiénico (no es poroso, acumula menos biofilm y ayuda contra el acné felino) y el que recomendamos si vas a tenerla años. El plástico es la puerta de entrada barata para ver si tu gato adopta la fuente, pero pide más limpieza y conviene renovarlo cuando se raya. La cerámica es estable y elegante, pero más frágil y cara.",
+    a: "El acero inoxidable es el que recomendamos si vas a tenerla años: no se raya y se limpia mejor. Si tu gato tiene acné en la barbilla, también conviene evitar el plástico. El plástico es la puerta de entrada barata para ver si tu gato adopta la fuente, pero pide más limpieza y conviene renovarlo cuando se raya. La cerámica es estable y elegante, pero más frágil y cara.",
   },
   {
     q: "¿Qué capacidad necesito si tengo dos gatos?",
@@ -115,21 +89,21 @@ const faqs = [
   },
   {
     q: "¿Cuánto ruido hace una fuente de agua para gatos?",
-    a: "Las mejores de acero declaran menos de 25 dB (inaudibles de noche). El ruido casi nunca es de fábrica: aparece cuando el nivel de agua baja del mínimo y la bomba trabaja medio seca, o cuando el pelo la atasca. Mantén el depósito lleno y limpia la bomba a menudo.",
+    a: "Según los fabricantes, entre 20 y 40 dB en los modelos que hemos fichado. No los hemos medido. En casa, el zumbido suele aparecer cuando el nivel de agua baja del mínimo y la bomba trabaja medio seca, o cuando el pelo la atasca. Mantén el depósito lleno y limpia la bomba a menudo.",
   },
   {
     q: "¿Cuánto cuesta mantener una fuente al año?",
     a: SHOW_PRICES
       ? `Lo que más pesa es el filtro: cambiándolo cada mes, entre unos ${minYear} y ${maxYear} € al año según la marca, a veces más que la propia fuente. La electricidad es casi despreciable: una bomba de 1,5 W gasta en torno a 13 kWh al año, unos 2-3 €.`
-      : "Lo que más pesa es el filtro: cambiándolo cada mes necesitas 12 al año, es decir, 2 o 3 packs según la marca, y en las fuentes baratas eso puede costar más que la propia fuente. La electricidad es casi despreciable: una bomba de 1,5 W gasta en torno a 13 kWh al año, unos 2-3 €.",
+      : "Lo que más pesa es el filtro: cambiándolo cada mes necesitas 12 al año, es decir, 2 o 3 packs según la marca, y en las fuentes baratas eso puede superar lo que pagaste por ella. La electricidad es casi despreciable: una bomba de 1,5 W gasta en torno a 13 kWh al año, unos 2-3 €.",
   },
   {
     q: "¿Cada cuánto hay que cambiar el filtro?",
-    a: "Como norma, cada 2 a 4 semanas, y antes con varios gatos o agua muy dura. Un filtro saturado empeora el sabor del agua y es justo cuando el gato pierde interés por beber. Cada fuente usa su filtro específico: compra el recambio compatible con tu modelo.",
+    a: "Como norma, cada 2 a 4 semanas, y antes con varios gatos o agua muy dura. Cada fuente usa su filtro específico: compra el recambio compatible con tu modelo.",
   },
   {
     q: "¿Merece la pena una fuente o basta con un cuenco?",
-    a: "Si tu gato ya bebe bien de un cuenco limpio, no es imprescindible. Merece la pena si bebe poco, si prefiere el grifo, si es mayor o tiene antecedentes urinarios o renales: el agua en movimiento anima a muchos gatos a beber más. Lo importante es que el agua esté siempre fresca y limpia, sea cual sea el recipiente.",
+    a: "Si tu gato ya bebe bien de un cuenco limpio, no es imprescindible. Compensa si busca el grifo, si quieres más reserva de agua o si te cuesta cambiarla a diario. No la compres esperando que beba más: en los estudios, de media, los gatos beben parecido con fuente y con cuenco limpio. Para que tome más líquido, empieza por la comida húmeda.",
   },
 ];
 ---
@@ -142,48 +116,43 @@ const faqs = [
 >
   <Fragment slot="intro">
     <p>
-      Una <strong>fuente de agua</strong> ayuda a que muchos gatos beban más porque
-      prefieren el agua en movimiento por instinto, y beber más protege el <strong
-        >riñón y las vías urinarias</strong
-      >. Pero no todas valen lo mismo: aquí comparamos {products.length} fuentes de
-      acero, plástico, sin cable y por gravedad, con sus defectos, lo que cuesta mantenerlas
-      y para quién es cada una.
+      Hemos comparado {products.length} fuentes de acero, de plástico, sin cable y por gravedad
+      con los mismos criterios: qué material toca tu gato, qué ruido declara la bomba,
+      cuánta agua cabe y <strong>cuántos filtros te tocará comprar al año</strong>. Si tienes
+      prisa, ve a «cuál elegir según tu caso». Y si aún no sabes si la necesitas,
+      lee antes <a href="/fuente-de-agua-vs-cuenco-gatos/">fuente o cuenco</a>: a muchos gatos
+      no les hace falta.
     </p>
 
     <h2>Cuál elegir según tu caso</h2>
     <ul>
       <li>
-        <strong>Un gato, quiero acertar sin pensar:</strong> la <a
-          href={link("petkit-eversweet-solo-2")}>PETKIT Eversweet Solo 2</a
-        >, silenciosa y con app que te dice cuánto bebe (útil si es mayor o
-        renal).
+        <strong>Un gato y un enchufe cerca:</strong> la <a
+          href={link("giotohun-acero-inoxidable-22l")}>GIOTOHUN de acero 2,2 L</a
+        >. Plato de acero y ventana de nivel, por mucho menos que las de marca grande.
       </li>
       <li>
-        <strong>Máxima higiene (acero) a buen precio:</strong> la <a
-          href={link("giotohun-acero-inoxidable-22l")}
-          >GIOTOHUN de acero 2,2 L</a
-        > con ventana de nivel, o mira todas las <a
-          href="/fuentes-acero-inoxidable-gatos/">fuentes de acero inoxidable</a
-        >.
+        <strong>Quieres programarla y recibir avisos en el móvil:</strong> la <a
+          href={link("petkit-eversweet-solo-2")}>PETKIT Eversweet Solo 2</a
+        >. Es de plástico y necesita enchufe.
       </li>
       <li>
         <strong>Dos o más gatos:</strong> la <a
           href={link("apauk-acero-inoxidable-32l")}>APAUK de acero 3,2 L</a
-        > si tienes enchufe cerca; si buscas lo más completo, la <a
+        > si tienes enchufe cerca; si no, la <a
           href={link("petkit-eversweet-max-2-3l")}>PETKIT Eversweet Max 2</a
-        > (sin cable, con sensor y app).
+        > (sin cable, con sensor y app), que es la más cara.
       </li>
       <li>
-        <strong>Gastar poco para probar si la adopta:</strong> una plástica superventas
-        como la <a href={link("giotohun-plastico-2l")}>GIOTOHUN de 2 L</a>; más
-        opciones en <a href="/mejores-fuentes-agua-baratas-gatos/"
-          >fuentes baratas</a
+        <strong>Gastar poco para probar si la adopta:</strong> una de plástico. Las comparamos en <a
+          href="/mejores-fuentes-agua-baratas-gatos/">fuentes baratas</a
         >.
       </li>
       <li>
-        <strong>Sin enchufe cerca o gato que muerde cables:</strong> una <a
-          href="/mejores-fuentes-agua-sin-cable-gatos/"
-          >fuente sin cable con sensor</a
+        <strong>Sin enchufe cerca o gato que muerde cables:</strong> la <a
+          href={link("feelneedy-sin-cable-32l")}>FEELNEEDY sin cable de 3,2 L</a
+        >, o cualquiera de las <a href="/mejores-fuentes-agua-sin-cable-gatos/"
+          >fuentes sin cable</a
         >.
       </li>
       <li>
@@ -198,10 +167,9 @@ const faqs = [
     <p>
       Cada fuente tiene una <strong>nota editorial propia de 1 a 5</strong> que sale
       de los mismos criterios: material e higiene, filtrado y precio de los recambios,
-      ruido declarado frente a lo que cuentan los compradores con el tiempo, y fiabilidad
-      (corte por nivel bajo, bomba, garantía). No copiamos las estrellas de Amazon.
-      Hoy son análisis por criterios, sin unidad probada en casa, así que ninguna
-      pasa de 4,7. Lo explicamos con detalle en <a href="/quienes-somos/"
+      ruido declarado y fiabilidad (corte por nivel bajo, bomba, garantía). No copiamos las
+      estrellas de Amazon. <strong>Todavía no hemos tenido ninguna en casa</strong>: comparamos lo
+      que publican los fabricantes, y por eso ninguna puede pasar de 4,7. Lo explicamos con detalle en <a href="/quienes-somos/"
         >cómo analizamos</a
       >.
     </p>
@@ -299,9 +267,8 @@ const faqs = [
         el territorio de otro para beber.
       </p>
 
-      <h2>Lo que cuesta mantenerla: el filtro</h2>
-      <p>
-        Es el gasto que casi nadie mira al comprar. Cada fuente usa su <strong
+      <h2>Cuántos filtros gasta cada una al año</h2>
+      <p> Cada fuente usa su <strong
           >filtro específico</strong
         >, y cambiándolo cada mes (lo habitual con un gato) necesitas 12 al año.
         {
@@ -365,9 +332,8 @@ const faqs = [
       <h2>Errores frecuentes al comprar una fuente</h2>
       <ul>
         <li>
-          <strong>Mirar solo el precio de la fuente.</strong> En dos o tres años,
-          los filtros cuestan más que la fuente: compara también lo que vale el recambio
-          en la tabla de arriba.
+          <strong>Mirar solo el precio de la fuente.</strong> En las más baratas, los filtros de
+          uno o dos años pueden sumar más que ella. Mira lo que vale el pack antes de decidir.
         </li>
         <li>
           <strong>No comprobar el enchufe.</strong> Muchas funcionan por USB y algunas
@@ -377,14 +343,11 @@ const faqs = [
         <li>
           <strong
             >Elegir plástico para un gato con granitos en la barbilla.</strong
-          > Es la señal típica del <a href="/acne-felino-cuencos-plastico/"
-            >acné felino</a
-          >, que se asocia a cuencos de plástico rayado: mejor acero.
+          > Puede ser <a href="/acne-felino-cuencos-plastico/">acné felino</a>. No
+          está demostrado que el plástico lo cause, pero algunos gatos mejoran sin él.
         </li>
         <li>
-          <strong>Ponerla junto a la comida o el arenero.</strong> Por instinto, muchos
-          gatos rechazan el agua cerca de donde comen o hacen sus necesidades. Si
-          no se acerca, repasa <a href="/mi-gato-no-bebe-de-la-fuente/"
+          <strong>Ponerla junto a la comida o el arenero.</strong> Mejor en otra habitación o, al menos, en la pared de enfrente. Si no se acerca, repasa <a href="/mi-gato-no-bebe-de-la-fuente/"
             >por qué tu gato no bebe de la fuente</a
           >.
         </li>
@@ -393,30 +356,29 @@ const faqs = [
           semanas, hasta que veas que bebe de la fuente.
         </li>
         <li>
-          <strong>Dejar que baje el nivel.</strong> Con poca agua la bomba chupa aire
-          y zumba: es la causa más habitual de ruido. Si ya suena, mira <a
+          <strong>Dejar que baje el nivel.</strong> Con poca agua la bomba chupa aire y zumba. Si ya suena, mira <a
             href="/como-silenciar-fuente-agua-gatos/"
             >cómo silenciar la fuente</a
           >.
         </li>
       </ul>
 
-      <h2>Mantenimiento: lo que de verdad hace que siga bebiendo</h2>
+      <h2>Cuánto trabajo da</h2>
       <p>
         Una fuente sucia es peor que un cuenco limpio. Cambia el agua y
         enjuágala cada 1-2 días, desmóntala y limpia la bomba cada 1-2 semanas,
-        y cambia el filtro antes de que el agua sepa a estancada. Te lo contamos
+        y cambia el filtro cuando toque según tu modelo. Te lo contamos
         paso a paso en <a href="/como-limpiar-fuente-agua-gatos/"
           >cómo limpiar la fuente</a
         >, y si no sabes qué recambio lleva la tuya, en <a
-          href="/que-filtro-necesita-mi-fuente-gato/"
+          href="/filtros-recambio-fuentes-gatos/#que-filtro-necesito"
           >qué filtro necesita mi fuente</a
         >.
       </p>
 
       <h2>Cuándo la fuente no es la solución</h2>
       <p>
-        Una fuente anima a beber, pero no arregla un problema de salud. Si tu
+        Una fuente no arregla un problema de salud. Si tu
         gato <a href="/por-que-mi-gato-bebe-mucha-agua/"
           >bebe mucho más de lo normal</a
         > de repente, o <a href="/por-que-mi-gato-no-bebe-agua/">casi no bebe</a

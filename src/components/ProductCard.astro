@@ -51,7 +51,7 @@ const medalCls =
     <div
       class="w-full h-full group-hover:scale-[1.03] transition-transform duration-500"
     >
-      <ProductImage src={img} alt={product.name} pawSize="w-12 h-12" />
+      <ProductImage src={img} slug={product.slug} alt={product.name} />
     </div>
     {
       soldOut && (

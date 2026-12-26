@@ -12,7 +12,6 @@ import SpecTable from "../../components/SpecTable.astro";
 import ProductBadges from "../../components/ProductBadges.astro";
 import ProductMedia from "../../components/react/ProductMedia.jsx";
 import BundleBox from "../../components/BundleBox.astro";
-import BenefitIcons from "../../components/BenefitIcons.astro";
 import AuthorByline from "../../components/AuthorByline.astro";
 import StickyBuyBar from "../../components/StickyBuyBar.astro";
 import {
@@ -26,7 +25,13 @@ import {
   getReadableTags,
   productos,
   getRelated,
+  getBySubcategory,
+  getRecommendedFilter,
+  getFountainsForFilter,
 } from "../../data/ProductData.js";
+import { getPackInfo } from "../../data/filterPacks.js";
+import { shortName, notaTxt } from "../../utils/names.js";
+import { SHOW_AMAZON_RATINGS } from "../../config/commerce.js";
 import { getProductFaqs } from "../../utils/productFaqs.js";
 import { getEditorialScore } from "../../data/EditorialScores.js";
 import {
@@ -39,6 +44,7 @@ import {
 import { getBySlug, getProductSilo } from "../../data/ProductData.js";
 import { COMPARISONS } from "../../data/ComparativaData.js";
 import { getActiveGuides } from "../../data/taxonomy.js";
+import { PRODUCT_TAGS as T } from "../../data/productTags.js";
 import { buildAmazonUrl } from "../../utils/amazon.js";
 import {
   buildProductNode,
@@ -50,10 +56,10 @@ import {
 import {
   ArrowRight,
   Star,
-  ShieldCheck,
   Target,
   Sparkles,
   RefreshCw,
+  FlaskConical,
 } from "lucide-react";
 
 export function getStaticPaths() {
@@ -140,9 +146,54 @@ const newerAmazon = !newerInternal && (product.newerModel?.url || product.newerM
   ? buildAmazonUrl(product.newerModel.url || product.newerModel.asin)
   : null;
 const faqs = getProductFaqs(product);
-const related = getRelated(product, 3);
+const esFiltro = product.subcategory === "filtros-fuente";
+
+// Alternativas de una fuente: las del mismo tipo (con cable / sin cable) con la
+// nota más parecida. Se muestran en tabla, con esta ficha como primera fila.
+const inalambrica = (p) => Boolean(p.tags?.includes(T.WIRELESS));
+const porGravedad = (p) => /gravedad/i.test(p.specs?.flow || "");
+const nota = (p) => getEditorialScore(p.slug)?.rating ?? null;
+
+const corto = (v) => String(v ?? "—").split(/ \(| \/ | \+ /)[0].trim();
+const alternativas =
+  product.subcategory === "fuentes-agua" && !porGravedad(product)
+    ? getBySubcategory("fuentes-agua")
+        .filter((p) => p.slug !== product.slug && !porGravedad(p))
+        .map((p) => ({
+          p,
+          d:
+            (inalambrica(p) === inalambrica(product) ? 0 : 10) +
+            Math.abs((nota(p) ?? 0) - (nota(product) ?? 0)),
+        }))
+        .sort((x, y) => x.d - y.d || (nota(y.p) ?? 0) - (nota(x.p) ?? 0))
+        .slice(0, 3)
+        .map((x) => x.p)
+    : [];
+const filaTabla = (p) => {
+  const pack = getPackInfo(getRecommendedFilter(p)?.slug);
+  return {
+    slug: p.slug,
+    nombre: shortName(p),
+    nota: notaTxt(nota(p)),
+    material: corto(p.specs?.material || p.material),
+    capacidad: corto(p.specs?.capacity || p.capacity),
+    ruido: p.specs?.noise?.match(/[<≤]\s?\d+\s?dB/)?.[0] || "No declarado",
+    alimentacion: inalambrica(p) ? "Batería y USB" : "Cable USB",
+    packs: pack ? `${pack.packsYear} packs de ${pack.units}` : "—",
+  };
+};
+const tabla = alternativas.length ? [product, ...alternativas].map(filaTabla) : [];
+
+// Tarjetas del final. En un filtro, las fuentes con las que ENCAJA (antes salían
+// filtros de otras marcas, que no le sirven a quien está en esta ficha).
+const related = esFiltro
+  ? getFountainsForFilter(product).slice(0, 2)
+  : tabla.length
+    ? []
+    : getRelated(product, 2);
 const tags = getReadableTags(product.tags, 4);
-const reviewsFmt = product.reviews
+// Valoraciones de Amazon: apagadas (ver SHOW_AMAZON_RATINGS en config/commerce.js).
+const reviewsFmt = SHOW_AMAZON_RATINGS && product.reviews
   ? Number(product.reviews).toLocaleString("es-ES")
   : null;
 
@@ -168,7 +219,7 @@ const schema = graph(
   title={product.metaTitle || product.name}
   description={metaDescription}
   canonical={canonical}
-  ogImage={getMainImage(product)}
+  ogImage={getMainImage(product) ?? undefined}
   type="article"
   noindex={noindex}
   datePublished={product.datePublished}
@@ -177,7 +228,7 @@ const schema = graph(
   <Schema schema={schema} />
   <HeaderApp />
 
-  <main class="max-w-3xl mx-auto px-4 pt-24 pb-28 lg:pb-16">
+  <main class="max-w-3xl mx-auto px-4 pt-8 sm:pt-12 pb-28 lg:pb-16">
     <Breadcrumbs items={dedupedBreadcrumbs} />
 
     <article>
@@ -217,7 +268,7 @@ const schema = graph(
             </ul>
           )
         }
-        <BenefitIcons product={product} class="mt-4" />
+
       </header>
 
       <!-- Bloque interactivo: galería + variante + precio + descuento + CTA.
@@ -282,7 +333,7 @@ const schema = graph(
         <BundleBox
           main={product.slug}
           auto
-          title="Complétalo con su recambio"
+          title={esFiltro ? "Junto con su fuente" : "Complétalo con su recambio"}
         />
       </div>
 
@@ -299,8 +350,8 @@ const schema = graph(
                   Mantenimiento
                 </p>
                 <p class="text-slate-800 mt-0.5">
-                  Cámbialo <strong>cada 2-4 semanas</strong> (cada 1-2 con
-                  varios gatos). Todo el detalle en{" "}
+                  <strong>{product.specs?.cats?.split(" · ")[0] || "Cada 2-4 semanas"}</strong>, según la marca. Con
+                  varios gatos, quédate con el plazo corto. Más en{" "}
                   <a
                     href={guia.path}
                     class="font-semibold text-brand-700 underline underline-offset-2"
@@ -320,7 +371,16 @@ const schema = graph(
         <h2 class="font-display font-extrabold text-ink text-2xl mb-3">
           Nuestra opinión
         </h2>
-        <p class="text-slate-700 leading-relaxed">{product.dynamicReview}</p>
+        <p class="text-ink-700 leading-relaxed">{product.dynamicReview}</p>
+        <p class="mt-4 flex items-start gap-2 text-sm text-ink-500">
+          <FlaskConical className="w-4 h-4 mt-0.5 shrink-0 text-brand-600" />
+          <span>
+            Aún no hemos tenido {esFiltro ? "este recambio" : "esta unidad"} en casa:
+            es un análisis a partir de los datos que publica el fabricante,
+            comparados con los del resto del catálogo.{" "}
+            <a href="/quienes-somos/" class="font-semibold text-brand-700 underline underline-offset-2">Cómo analizamos</a>.
+          </span>
+        </p>
       </section>
 
       <!-- Ideal para -->
@@ -346,7 +406,7 @@ const schema = graph(
       {
         product.specs && (
           <section class="mt-8">
-            <SpecTable specs={product.specs} />
+            <SpecTable specs={product.specs} tipo={esFiltro ? "filtro" : "fuente"} />
           </section>
         )
       }
@@ -360,21 +420,53 @@ const schema = graph(
         )
       }
 
-      <!-- Características -->
+      <!-- Frente a sus alternativas: datos del catálogo, misma vara para todas -->
       {
-        product.features?.length > 0 && (
-          <section class="mt-8">
-            <h2 class="font-display font-extrabold text-ink text-2xl mb-3">
-              Características
+        tabla.length > 1 && (
+          <section class="mt-10">
+            <h2 class="font-display font-extrabold text-ink text-2xl mb-2">
+              Frente a sus alternativas
             </h2>
-            <ul class="space-y-2 text-slate-700">
-              {product.features.map((f) => (
-                <li class="flex gap-2">
-                  <ShieldCheck className="w-4 h-4 text-brand-600 mt-1 shrink-0" />
-                  {f}
-                </li>
-              ))}
-            </ul>
+            <p class="text-ink-700 mb-4">
+              Las más parecidas de las que tenemos analizadas, por tipo ({
+                inalambrica(product) ? "sin cable" : "con cable"
+              }) y por nota. El ruido es el que declara cada fabricante. Los filtros al
+              año, contando un cambio al mes.
+            </p>
+            <div class="prose prose-slate max-w-none overflow-x-auto">
+              <table class="tabla-tarjetas tabla-compacta !my-0">
+                <thead>
+                  <tr>
+                    <th>Fuente</th>
+                    <th>Nota</th>
+                    <th>Material</th>
+                    <th>Capacidad</th>
+                    <th>Ruido</th>
+                    <th>Alimentación</th>
+                    <th>Filtros al año</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {tabla.map((f, i) => (
+                    <tr>
+                      <td>
+                        {i === 0 ? (
+                          <strong>{f.nombre} (esta)</strong>
+                        ) : (
+                          <a href={`/productos/${f.slug}/`}>{f.nombre}</a>
+                        )}
+                      </td>
+                      <td data-label="Nota">{f.nota}</td>
+                      <td data-label="Material">{f.material}</td>
+                      <td data-label="Capacidad" class="whitespace-nowrap">{f.capacidad}</td>
+                      <td data-label="Ruido declarado" class="whitespace-nowrap">{f.ruido}</td>
+                      <td data-label="Alimentación">{f.alimentacion}</td>
+                      <td data-label="Filtros al año (packs)">{f.packs}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
           </section>
         )
       }
@@ -440,7 +532,11 @@ const schema = graph(
         related.length > 0 && (
           <section class="mt-12">
             <h2 class="font-display font-extrabold text-ink text-2xl mb-5">
-              Alternativas que hemos analizado
+              {esFiltro
+                ? related.length > 1
+                  ? "Las fuentes con las que encaja"
+                  : "La fuente con la que encaja"
+                : "Alternativas que hemos analizado"}
             </h2>
             <div class="grid gap-6 sm:grid-cols-2">
               {related.map((p) => (

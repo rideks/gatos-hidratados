@@ -6,7 +6,7 @@ import VetDisclaimer from "../components/VetDisclaimer.astro";
 const seo = {
   title: "Mi gato no bebe de la fuente: causas y soluciones",
   description:
-    "Tu gato no usa la fuente de agua? Causas más comunes (ruido, ubicación, filtro sucio, desconfianza) y soluciones paso a paso para que empiece a beber.",
+    "¿Tu gato no usa la fuente? Un plan de dos semanas para que se acostumbre, las causas más comunes (ruido, sitio, olor) y cuándo dejar de insistir.",
   canonical: "/mi-gato-no-bebe-de-la-fuente/",
 };
 const breadcrumbs = [
@@ -18,7 +18,7 @@ const breadcrumbs = [
 const faqs = [
   {
     q: "¿Cuánto tardan en acostumbrarse?",
-    a: "La mayoría, entre unos días y dos semanas. Deja el bebedero de siempre junto a la fuente los primeros días y retíralo poco a poco cuando veas que se acerca a beber del chorro.",
+    a: "Muchos se acercan en unos días y otros necesitan un par de semanas. No retires el cuenco de siempre: tiene que poder beber mientras se acostumbra.",
   },
   {
     q: "¿Y si sigue sin beber tras dos semanas?",
@@ -26,7 +26,7 @@ const faqs = [
   },
   {
     q: "¿Le pongo la fuente cerca de la comida?",
-    a: "Mejor no. Por instinto, el gato asocia el agua cercana a la comida (o al arenero) con contaminación y la rechaza. Sepáralas y colócala en un sitio tranquilo y de paso.",
+    a: "Mejor no. International Cat Care aconseja separar el agua de la comida y del arenero. Ponla en un sitio tranquilo por donde ya pase a menudo.",
   },
 ];
 
@@ -49,8 +49,15 @@ const fuentes = [
     authors: "Grant DC",
     year: 2010,
     title: "Effect of water source on intake and urine concentration in healthy cats",
-    source: "J Feline Med Surg",
-    url: "https://journals.sagepub.com/doi/10.1016/j.jfms.2009.10.008",
+    source: "J Feline Med Surg 12(6):431-434",
+    url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC10822276/",
+  },
+  {
+    authors: "Revisión de 32 estudios",
+    year: 2025,
+    title: "Diet format, protein, amino acids, salt, and osmolytes, as well as water viscosity, affect water consumption in domestic cats: a scoping review of 32 publications",
+    source: "PubMed Central, PMC12893781",
+    url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC12893781/",
   },
 ];
 ---
@@ -59,25 +66,51 @@ const fuentes = [
   seo={seo}
   breadcrumbs={breadcrumbs}
   datePublished="2026-08-05"
-  dateModified="2026-10-01T00:00:00.000Z"
+  dateModified="2026-12-26T00:00:00.000Z"
   faqs={faqs}
   fuentes={fuentes}
 >
   <p>
     Has comprado la fuente, la has montado… y tu gato la mira con desconfianza.
-    Es más común de lo que crees y casi siempre tiene solución. Estas son las
-    causas por orden de frecuencia.
+    Lo primero: no pasa nada mientras siga bebiendo de su cuenco. Aquí tienes un plan de dos
+    semanas para que se acostumbre, las causas que más se repiten y cuándo dejar de insistir.
   </p>
 
   <KeyFacts
     title="Lo esencial"
     items={[
-      "La mayoría se acostumbran entre <strong>unos días y dos semanas</strong>.",
-      "Truco que más funciona: deja el <strong>cuenco de siempre al lado</strong> los primeros días y retíralo poco a poco.",
-      "Si tu gato ya <strong>bebe del grifo</strong>, es muy probable que adopte la fuente: es la señal más fiable.",
+      "Dale <strong>dos semanas</strong> antes de decidir.",
+      "Deja el <strong>cuenco de siempre</strong> todo ese tiempo: nunca lo obligues a elegir entre la fuente y la sed.",
+      "Si ya <strong>bebe del grifo</strong>, tienes mucho ganado.",
       "Colócala <strong>lejos de la comida y del arenero</strong>, en un sitio tranquilo.",
     ]}
   />
+
+  <h2>Plan de dos semanas</h2>
+  <ol>
+    <li>
+      <strong>Días 1 a 3: apagada.</strong> Lávala bien para que no huela a fábrica, llénala y
+      déjala parada junto a su cuenco. Que la huela sin que se mueva nada.
+    </li>
+    <li>
+      <strong>Días 4 a 7: encendida al mínimo.</strong> Ponla en marcha cuando el gato esté
+      en otra habitación, con el caudal más bajo. Que se la encuentre ya funcionando.
+    </li>
+    <li>
+      <strong>Días 8 a 14: que investigue.</strong> Deja algún premio cerca, mueve el agua con el
+      dedo delante de él y aleja su cuenco un palmo cada día, sin quitarlo.
+    </li>
+    <li>
+      <strong>Día 14: decide.</strong> Si bebe de la fuente, deja aun así un cuenco en otra
+      habitación. Si ni se acerca, prueba otro sitio una semana más y, si sigue igual, déjalo.
+    </li>
+  </ol>
+  <p>
+    Que no le guste es una respuesta válida. En los estudios que han comparado fuente y cuenco,
+    de media, los gatos beben parecido de los dos. Un <a
+      href="/fuente-de-agua-vs-cuenco-gatos/">cuenco bien cuidado</a
+    > le sirve igual.
+  </p>
 
   <h2>1. Le da miedo el ruido o el movimiento</h2>
   <p>
@@ -90,8 +123,9 @@ const fuentes = [
 
   <h2>2. Mala ubicación</h2>
   <p>
-    Junto al comedor o al arenero, muchos gatos no beben por instinto. Colócala
-    en un sitio tranquilo, de paso, y lejos de la comida.
+    Junto al comedero o al arenero, muchos gatos no beben. Tampoco ayuda una esquina
+    sin salida o un pasillo con la lavadora al lado: mientras bebe, está de espaldas a la habitación.
+    Busca un sitio tranquilo, por donde ya pase, con vistas a la puerta.
   </p>
 
   <h2>3. El filtro está sucio (o es nueva y huele a plástico)</h2>
@@ -101,20 +135,21 @@ const fuentes = [
       href="/filtros-recambio-fuentes-gatos/">filtro al día</a
     > y comprueba <a href="/cada-cuanto-cambiar-filtro-fuente-gato/"
       >cada cuánto cambiarlo</a
-    > (muchos se saturan en 2-4 semanas).
+    > (lo habitual es entre 2 y 4 semanas).
   </p>
 
   <h2>4. Simple desconfianza a lo nuevo</h2>
   <p>
-    Deja el bebedero de siempre <strong>al lado</strong> de la fuente los primeros
-    días. Cuando veas que se acerca al chorro, retira el antiguo poco a poco.
+    Un objeto grande, con olor nuevo y que se mueve solo puede impresionar a cualquier gato.
+    Para eso está el plan de arriba. Un truco que ayuda: pasa por la base un paño que haya
+    estado en su cama, para que huela a algo conocido.
   </p>
 
-  <h2>Truco que funciona</h2>
+  <h2>5. Tienes otro gato que la vigila</h2>
   <p>
-    Muchos gatos se interesan por el agua en movimiento si juegas con el chorro
-    con el dedo delante de ellos, o si al principio dejas caer alguna golosina
-    cerca de la base. La curiosidad hace el resto.
+    En casas con varios gatos, a veces uno se tumba cerca y el otro no se atreve a pasar.
+    No verás peleas, solo a un gato que da media vuelta. Se arregla con dos puntos de agua en
+    habitaciones distintas, no con una fuente más grande.
   </p>
 
   <div
@@ -131,5 +166,5 @@ const fuentes = [
 
   <VetDisclaimer />
 
-  <Sources items={fuentes} reviewed="octubre de 2026" />
+  <Sources items={fuentes} reviewed="diciembre de 2026" />
 </GuideLayout>

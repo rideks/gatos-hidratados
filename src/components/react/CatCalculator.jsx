@@ -13,9 +13,14 @@ export default function CatCalculator({ linkTomas = true }) {
   const comidaLow = Math.round(p * 12);
   const comidaHigh = Math.round(p * 14);
 
+  // Mismas cifras que la tabla de /cuanta-agua-debe-beber-un-gato/.
+  const cuencoLow = Math.round(p * 23);
+  const cuencoHigh = Math.round(p * 27);
+  const aviso = Math.round(p * 45);
+
   const notaDieta = {
-    seco: "Con pienso seco, casi toda esa agua tiene que beberla tu gato. Facilítale el acceso: varios puntos de agua y, si le cuesta, una fuente.",
-    mixta: "Con dieta mixta, parte del agua llega con la comida húmeda; el resto tendrá que beberla. Un punto de agua atractivo ayuda.",
+    seco: `Con pienso seco, casi todo el líquido sale del cuenco. En los estudios con gatos sanos, uno de este peso bebía de media unos ${cuencoLow}-${cuencoHigh} ml al día, menos que la referencia: es habitual. Para subirlo, lo que mejor funciona es añadir comida húmeda.`,
+    mixta: `Con dieta mixta, parte del agua llega con la comida (un sobre de 85 g aporta unos 68 ml). Del cuenco beberá menos de los ${cuencoLow}-${cuencoHigh} ml que toma de media un gato de este peso que solo come pienso.`,
     humeda: "Con comida húmeda, cubre gran parte del agua con la propia dieta (la lata es ~80 % agua), así que beberá poco del cuenco. Es normal.",
   }[dieta];
 
@@ -115,6 +120,11 @@ export default function CatCalculator({ linkTomas = true }) {
 
       <p className="text-sm text-ink-700 bg-surface border border-line rounded-lg px-3.5 py-3 mt-4">
         {notaDieta}
+      </p>
+      <p className="text-sm text-ink-700 bg-surface border border-line rounded-lg px-3.5 py-3 mt-2">
+        <strong>Cuándo consultar:</strong> si bebe del cuenco más de unos{" "}
+        <span className="u-data">{aviso} ml</span> al día durante varios días, o
+        claramente más que antes, coméntalo con tu veterinario.
       </p>
 
       <p className="text-xs text-ink-500 mt-3">

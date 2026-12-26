@@ -1,31 +1,21 @@
 ---
-// Sellos de producto: distinguen CALIDAD analizada (Selección FelinLab) de
-// POPULARIDAD (Superventas). Un producto puede tener uno, otro, ambos o ninguno.
-import { BadgeCheck, Flame } from "lucide-react";
+// Sello propio: «Selección FelinLab» = entre las mejores notas de NUESTRO
+// análisis. El antiguo «Superventas» se retiró: era un dato de Amazon del día en
+// que se fichó el producto, no se puede mantener al día y no dice nada de su
+// calidad. (El campo `bestseller` sigue en los datos, pero no se pinta.)
+import { BadgeCheck } from "lucide-react";
 const { product, class: cls = "" } = Astro.props;
-const pick = product?.editorsPick;
-const seller = product?.bestseller;
 ---
 
 {
-  (pick || seller) && (
+  product?.editorsPick && (
     <span class:list={["inline-flex flex-wrap items-center gap-1.5", cls]}>
-      {pick && (
-        <span
-          class="inline-flex items-center gap-1 rounded-md btn-accent text-white text-[11px] font-semibold px-2 py-0.5 leading-none"
-          title="Analizada y recomendada por calidad"
-        >
-          <BadgeCheck className="w-3 h-3" /> Selección FelinLab
-        </span>
-      )}
-      {seller && (
-        <span
-          class="inline-flex items-center gap-1 rounded-md bg-amber-100 text-amber-800 border border-amber-200 text-[11px] font-semibold px-2 py-0.5 leading-none"
-          title="De las más vendidas (popularidad)"
-        >
-          <Flame className="w-3 h-3" /> Superventas
-        </span>
-      )}
+      <span
+        class="inline-flex items-center gap-1 rounded-md btn-accent text-white text-[11px] font-semibold px-2 py-0.5 leading-none"
+        title="Entre las mejores notas de nuestro análisis"
+      >
+        <BadgeCheck className="w-3 h-3" /> Selección FelinLab
+      </span>
     </span>
   )
 }

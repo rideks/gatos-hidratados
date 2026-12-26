@@ -118,9 +118,10 @@ import { ArrowRight } from "lucide-react";
     <div class="flex items-center gap-2">
       <a
         href="/mejores-fuentes-agua-para-gatos/"
-        class="hidden sm:inline-flex btn btn-accent !py-2.5 !px-4 !text-sm"
+        class="btn btn-accent !py-2.5 !px-4 !text-sm whitespace-nowrap"
       >
-        Ver mejores fuentes <ArrowRight className="w-4 h-4" />
+        <span>Ver mejores<span class="max-[379px]:sr-only"> fuentes</span></span>{" "}
+        <ArrowRight className="w-4 h-4 shrink-0 max-sm:hidden" />
       </a>
       <div class="lg:hidden">
         <MobileDrawer client:load menus={megaMenus} links={primaryLinks} />

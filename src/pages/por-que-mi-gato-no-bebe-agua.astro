@@ -11,7 +11,7 @@ import Sources from "../components/Sources.astro";
 const seo = {
   title: "¿Por qué mi gato no bebe agua? Causas y cómo animarle a beber",
   description:
-    "Por qué los gatos beben poca agua, cuánta es normal, señales de deshidratación y trucos que funcionan para que tu gato beba más. Cuándo acudir al veterinario.",
+    "Cuánta agua es normal, por qué tu gato ignora el cuenco, qué probar primero para que tome más líquido y cuándo es motivo de veterinario.",
   canonical: "/por-que-mi-gato-no-bebe-agua/",
 };
 
@@ -22,12 +22,12 @@ const breadcrumbs = [
 ];
 
 const datePublished = "2026-08-15";
-const dateModified = "2026-10-01T00:00:00.000Z";
+const dateModified = "2026-12-26T00:00:00.000Z";
 
 const faqs = [
   {
     q: "¿Cuánta agua debe beber un gato al día?",
-    a: "Como referencia, un gato necesita en torno a 50-60 ml de agua por kilo de peso al día, contando la que obtiene de la comida. Un gato de 4 kg necesita unos 200-240 ml diarios en total. Si come pienso húmedo, beberá bastante menos del cuenco porque la comida ya aporta agua; si come solo pienso seco, dependerá casi por completo de lo que beba.",
+    a: "Como referencia, un gato necesita en torno a 50-60 ml de agua por kilo de peso al día, contando la que obtiene de la comida. Un gato de 4 kg necesita unos 200-240 ml diarios en total. Del cuenco beben mucho menos: en los estudios, unos 90-110 ml de media para ese peso. Si come húmedo, todavía menos, porque la comida ya aporta agua.",
   },
   {
     q: "¿Es normal que mi gato apenas beba agua?",
@@ -35,7 +35,7 @@ const faqs = [
   },
   {
     q: "¿Beben más los gatos con una fuente de agua?",
-    a: "Muchos sí: el agua en movimiento les resulta más apetecible por instinto, y una fuente la mantiene fresca y filtrada todo el día. La evidencia científica es mixta (no todos los estudios ven un aumento claro), pero en la práctica es de las mejores herramientas para animar a beber a un gato reacio, sobre todo si ya le gusta beber del grifo.",
+    a: "Algunos sí, pero de media no: dos de los tres estudios que hemos encontrado no vieron diferencia con un cuenco limpio. Merece la pena probarla si tu gato ya busca el grifo. Si lo que quieres es que tome más líquido, empieza por la comida húmeda.",
   },
   {
     q: "¿Cómo sé si mi gato está deshidratado?",
@@ -43,7 +43,7 @@ const faqs = [
   },
   {
     q: "Mi gato huele el agua pero no bebe, ¿por qué?",
-    a: "Es muy común y casi siempre es cuestión de presentación, no de salud: el gato se acerca, comprueba el agua y la rechaza porque está estancada, lleva horas ahí, el cuenco es de plástico (le da olor o sabor) o está demasiado cerca de la comida o del arenero. Prueba con agua fresca en un cuenco ancho de acero o cerámica, lejos de la comida, o con una fuente con agua en movimiento. Si además está apático o come menos, consúltalo con el veterinario.",
+    a: "Si por lo demás está bien, suele ser cosa de cómo se la ofreces: el agua lleva horas ahí, el cuenco huele a plástico o a detergente, o está pegado a la comida o al arenero. Aclara bien el cuenco, cámbialo de sitio y ofrécele agua recién puesta. Cambia una sola cosa cada vez, para saber cuál era. Si además está apático o come menos, consúltalo con el veterinario.",
   },
   {
     q: "Mi gato está enfermo y no bebe nada, ¿qué hago?",
@@ -76,8 +76,22 @@ const fuentes = [
     authors: "Grant DC",
     year: 2010,
     title: "Effect of water source on intake and urine concentration in healthy cats",
-    source: "J Feline Med Surg",
-    url: "https://journals.sagepub.com/doi/10.1016/j.jfms.2009.10.008",
+    source: "J Feline Med Surg 12(6):431-434",
+    url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC10822276/",
+  },
+  {
+    authors: "Revisión de 32 estudios",
+    year: 2025,
+    title: "Diet format, protein, amino acids, salt, and osmolytes, as well as water viscosity, affect water consumption in domestic cats: a scoping review of 32 publications",
+    source: "PubMed Central, PMC12893781",
+    url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC12893781/",
+  },
+  {
+    authors: "Slovak JE, Foster TE",
+    year: 2021,
+    title: "Evaluation of whisker stress in cats",
+    source: "J Feline Med Surg 23(4)",
+    url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC10812207/",
   },
   {
     authors: "Pachel C, Neilson J",
@@ -107,9 +121,9 @@ const fuentes = [
       Los gatos beben poco por naturaleza: descienden de felinos del desierto y
       tienen poca sed. No suele ser un problema en sí. Lo que hay que vigilar es
       un <strong>cambio brusco</strong> en cuánto bebe (hacia arriba o hacia abajo)
-      y las señales de deshidratación. Para animarle a beber, lo que mejor funciona
-      es agua siempre fresca, varios puntos de bebida lejos de la comida y el arenero,
-      cuencos anchos y, sobre todo, una fuente con agua en movimiento.
+      y las señales de deshidratación. Si quieres que tome más líquido, empieza por la comida húmeda; después, agua limpia en varios puntos,
+      lejos de la comida y del arenero. Una fuente es la última opción de la lista, salvo que tu gato
+      ya beba del grifo.
     </p>
   </div>
 
@@ -124,20 +138,21 @@ const fuentes = [
   <p>
     El problema aparece con la vida moderna: un gato que come <strong
       >solo pienso seco</strong
-    > (con un 8-10&nbsp;% de humedad) tendría que compensar bebiendo mucha más agua
-    del cuenco… y su instinto no le empuja a hacerlo. De ahí que muchos gatos de interior
-    vivan crónicamente algo justos de agua, un factor asociado a problemas urinarios
-    —como los <a href="/cristales-orina-gato/">cristales en la orina</a>— y
-    renales a largo plazo.
+    > (con un 8-10&nbsp;% de humedad) bebe más del cuenco que uno que come latas, pero no lo suficiente
+    para igualarlo: en total acaba tomando menos agua y su orina sale más concentrada.
+    A un gato sano no tiene por qué pasarle nada. En uno con historial urinario, como <a
+      href="/cristales-orina-gato/">cristales en la orina</a
+    >, es de lo primero que el veterinario querrá cambiar.
   </p>
 
   <h2>¿Cuánta agua es "lo normal"?</h2>
   <p>
     Una referencia útil: alrededor de <strong
       >50-60 ml por kilo de peso al día</strong
-    >,
+    >,{" "}
     <em>contando el agua de la comida</em>. Un gato de 4 kg necesita unos
-    200-240 ml diarios en total. La clave está en ese "contando la comida":
+    200-240 ml diarios en total. Del cuenco, en los estudios con gatos
+    sanos, sale más o menos la mitad de eso. Según lo que coma:
   </p>
   <ul>
     <li>
@@ -145,10 +160,15 @@ const fuentes = [
       a tu gato beber muy poco del cuenco. Es normal.
     </li>
     <li>
-      <strong>Dieta seca:</strong> casi toda el agua tiene que venir de beber, así
-      que aquí sí importa mucho facilitarle el acceso.
+      <strong>Dieta seca:</strong> casi toda el agua tiene que venir de beber, así que aquí sí importa facilitarle el acceso.
     </li>
   </ul>
+  <p>
+    ¿No sabes cuánto bebe el tuyo? Con una báscula de cocina lo averiguas en tres
+    días: te explicamos <a href="/cuanta-agua-debe-beber-un-gato/#como-medirlo"
+      >cómo medirlo paso a paso</a
+    >.
+  </p>
 
   <h2>Por qué tu gato ignora el cuenco (causas de comportamiento)</h2>
   <p>
@@ -157,70 +177,65 @@ const fuentes = [
   </p>
   <ul>
     <li>
-      <strong>Agua estancada:</strong> por instinto, el agua quieta les parece menos
-      segura que la que se mueve.
+      <strong>Agua que lleva horas puesta:</strong> polvo, pelos y restos de comida. A muchos gatos les basta con que esté recién cambiada.
     </li>
     <li>
-      <strong>Cuenco junto a la comida o al arenero:</strong> en la naturaleza no
-      beben donde comen ni donde hacen sus necesidades.
+      <strong>Cuenco junto a la comida o al arenero:</strong> International Cat Care aconseja separar las tres cosas.
     </li>
     <li>
-      <strong>Cuenco estrecho y profundo:</strong> les roza los bigotes ("fatiga de
-      bigotes"); prefieren recipientes anchos y poco profundos.
+      <strong>Cuenco estrecho:</strong> es incómodo si tiene que meter la cabeza. La
+      famosa «fatiga de bigotes», en cambio, no está demostrada: en un estudio con 40 gatos,
+      usar un plato ancho no cambió cuánto comían ni cuánto tardaban.
     </li>
     <li>
-      <strong>Plástico:</strong> puede dar sabor y olor al agua y acumula biofilm;
-      muchos gatos beben mejor en acero o cerámica.
+      <strong>Plástico:</strong> coge olores y se raya, así que cuesta más dejarlo limpio. Prueba con acero, cerámica o vidrio.
     </li>
-    <li>
-      <strong>Agua no fresca:</strong> si lleva horas ahí, con polvo o pelos, no les
-      apetece.
-    </li>
+
     <li>
       <strong>Un solo punto de agua:</strong> en casas grandes o con varios gatos,
       se necesita más de uno.
     </li>
   </ul>
 
-  <h2>Cómo conseguir que tu gato beba más (lo que de verdad funciona)</h2>
+  <h2>Qué probar, por orden</h2>
+  <p>
+    Haz un cambio cada vez y dale cuatro o cinco días. Si lo cambias todo de golpe,
+    no sabrás qué ha funcionado.
+  </p>
   <ol>
     <li>
-      <strong>Ofrece agua en movimiento.</strong> Es el cambio con más impacto en
-      gatos reacios. Una <a href="/mejores-fuentes-agua-para-gatos/"
-        >fuente de agua para gatos</a
-      > mantiene el agua en circulación, fresca y filtrada todo el día. Si tu gato
-      es de morder o de mordisquear cables, existen <a
-        href="/mejores-fuentes-agua-sin-cable-gatos/">modelos sin cable</a
-      >.
+      <strong>Más humedad en la dieta.</strong> Pasar, del todo o en parte, a comida húmeda
+      es lo que más sube el agua total que toma un gato. Un sobre de 85 g lleva unos 68 ml.
+      También puedes añadir una cucharada de agua templada a lo que ya come; el caldo, solo
+      si es casero, sin sal, cebolla ni ajo.
     </li>
     <li>
-      <strong>Elige el material adecuado.</strong> El <a
-        href="/fuentes-acero-inoxidable-gatos/">acero inoxidable</a
-      > y la cerámica son más higiénicos que el plástico y muchos gatos beben mejor
-      en ellos.
+      <strong>Agua recién cambiada y cuenco lavado a diario.</strong> Con agua caliente, jabón
+      y un buen aclarado: el olor a detergente también echa para atrás.
     </li>
     <li>
       <strong>Multiplica y reubica los puntos de agua.</strong> Varios recipientes
       por la casa, siempre lejos de la comida y del arenero.
     </li>
     <li>
-      <strong>Usa recipientes anchos.</strong> Para que no le rocen los bigotes.
+      <strong>Otro recipiente.</strong> Ancho y de acero, cerámica o vidrio en lugar de
+      plástico.
     </li>
     <li>
-      <strong>Cambia el agua a diario</strong> y limpia el recipiente a menudo para
-      evitar biofilm.
-    </li>
-    <li>
-      <strong>Añade humedad a la dieta.</strong> Pasar (total o parcialmente) a comida
-      húmeda, o añadir un poco de agua templada o caldo sin sal ni cebolla al pienso,
-      sube mucho la ingesta total.
+      <strong>Una fuente, si le gusta el grifo.</strong> De media <a
+        href="/fuente-de-agua-vs-cuenco-gatos/"
+        >los estudios no ven que beban más con ella</a
+      >, pero algunos gatos tienen una preferencia clara. Si el tuyo se planta en el
+      lavabo cuando abres el agua, mira <a href="/mejores-fuentes-agua-para-gatos/"
+        >las fuentes que hemos analizado</a
+      >.
     </li>
   </ol>
   <p>
     Si el problema es específicamente que <strong
       >no se acerca a la fuente</strong
     >{" "}
-    que ya le has puesto, tenemos una guía aparte:
+    que ya le has puesto, tenemos una guía aparte:{" "}
     <a href="/mi-gato-no-bebe-de-la-fuente/">mi gato no bebe de la fuente</a>.
   </p>
 
@@ -260,7 +275,7 @@ const fuentes = [
       acude a tu veterinario: solo un profesional puede valorar a tu animal.
     </p>
   </div>
-  <!-- Si prefieres tu componente, sustituye el bloque anterior por <VetDisclaimer /> -->
 
-  <Sources items={fuentes} reviewed="octubre de 2026" />
+
+  <Sources items={fuentes} reviewed="diciembre de 2026" />
 </GuideLayout>

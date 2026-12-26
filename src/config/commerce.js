@@ -17,3 +17,10 @@ export const AMAZON = {
 // se muestran (ni en la web ni en el schema). Ponlo a `true` solo cuando los
 // precios vengan de la API con su fecha y hora.
 export const SHOW_PRICES = false;
+
+// ── Estrellas y número de reseñas de Amazon ─────────────────────────────────
+// Misma regla que los precios: las políticas de Afiliados no permiten mostrar
+// valoraciones de Amazon copiadas a mano, solo las que llegan por su API. Los
+// campos `rating` y `reviews` de las fichas se conservan como referencia
+// interna, pero no se pintan. La nota que ve el lector es la nuestra.
+export const SHOW_AMAZON_RATINGS = false;

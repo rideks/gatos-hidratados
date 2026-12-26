@@ -1,22 +1,16 @@
 ---
-import { BadgeCheck, Flame } from "lucide-react";
+import { BadgeCheck } from "lucide-react";
 ---
 
-<div
-  class="flex flex-wrap items-center gap-x-4 gap-y-2 rounded-xl border border-brand-200 bg-brand-50/60 px-4 py-3 text-sm"
+<p
+  class="flex flex-wrap items-center gap-x-2 gap-y-1.5 rounded-xl border border-brand-200 bg-brand-50/60 px-4 py-3 text-sm text-ink-700"
 >
-  <span class="inline-flex items-center gap-1.5 text-ink-700">
-    <span
-      class="inline-flex items-center gap-1 rounded-md btn-accent text-white text-[11px] font-semibold px-2 py-0.5 leading-none"
-      ><BadgeCheck className="w-3 h-3" /> Selección FelinLab</span
-    >
-    = analizada y recomendada por calidad
+  <span
+    class="inline-flex items-center gap-1 rounded-md btn-accent text-white text-[11px] font-semibold px-2 py-0.5 leading-none"
+    ><BadgeCheck className="w-3 h-3" /> Selección FelinLab</span
+  >
+  <span>
+    Las de mejor nota en nuestro análisis. Las notas van de 1 a 5 y salen de los datos
+    publicados, sin haber tenido la fuente en casa.
   </span>
-  <span class="inline-flex items-center gap-1.5 text-ink-700">
-    <span
-      class="inline-flex items-center gap-1 rounded-md bg-amber-100 text-amber-800 border border-amber-200 text-[11px] font-semibold px-2 py-0.5 leading-none"
-      ><Flame className="w-3 h-3" /> Superventas</span
-    >
-    = de las más vendidas (popularidad)
-  </span>
-</div>
+</p>

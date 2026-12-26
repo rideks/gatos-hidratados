@@ -1,6 +1,20 @@
 ---
 import GuideLayout from "../components/GuideLayout.astro";
 import KeyFacts from "../components/KeyFacts.astro";
+import { getBySubcategory } from "../data/ProductData.js";
+import { getPackInfo } from "../data/filterPacks.js";
+import { shortName } from "../utils/names.js";
+
+// Lo que indica cada marca para su propio recambio: sale de nuestras fichas, así
+// que si cambia el dato de un filtro, cambia también esta tabla.
+const porMarca = getBySubcategory("filtros-fuente")
+  .map((p) => ({
+    slug: p.slug,
+    nombre: shortName(p),
+    cada: String(p.specs?.cats || "—").split(" · ")[0].replace(/^Carbón /, ""),
+    pack: getPackInfo(p.slug)?.units,
+  }))
+  .sort((a, b) => a.nombre.localeCompare(b.nombre, "es"));
 const seo = {
   title: "¿Cada cuánto hay que cambiar el filtro de la fuente del gato?",
   description:
@@ -16,7 +30,7 @@ const breadcrumbs = [
 const faqs = [
   {
     q: "¿Y si tengo varios gatos?",
-    a: "Acorta el plazo: con 2-3 gatos, cambia el filtro de carbón cada 1-2 semanas en lugar de cada 3-4. Más bocas significa más pelo y saliva en el agua, y el filtro se satura antes.",
+    a: "Acorta el plazo: con 2-3 gatos, cuenta con cambiarlo cada 2 semanas en lugar de cada 4. Más gatos significa más pelo y saliva en el agua, y el filtro se satura antes.",
   },
   {
     q: "¿Puedo lavar el filtro de carbón para reutilizarlo?",
@@ -24,7 +38,7 @@ const faqs = [
   },
   {
     q: "¿Qué pasa si no lo cambio nunca?",
-    a: "El agua sabe peor, se acumulan impurezas y, sobre todo, el gato tiende a dejar de beber de la fuente, que es justo lo que querías evitar. Un filtro saturado convierte una buena fuente en un adorno.",
+    a: "El pelo acumulado frena el paso del agua, la bomba trabaja más y el propio filtro se convierte en un sitio húmedo donde crecen bacterias. El agua puede oler y tu gato, dejar de acercarse. Si no vas a cambiarlo a tiempo, es mejor un cuenco lavado a diario.",
   },
   {
     q: "¿Por qué el filtro nuevo tiñe el agua de gris o negro?",
@@ -37,22 +51,22 @@ const faqs = [
   seo={seo}
   breadcrumbs={breadcrumbs}
   datePublished="2026-08-06"
-  dateModified="2026-09-29"
+  dateModified="2026-12-26"
   faqs={faqs}
 >
   <p>
     Respuesta corta: el <strong
       >filtro de carbón activo, cada 2 a 4 semanas</strong
     >; el <strong>prefiltro de espuma</strong>, enjuágalo cada semana y cámbialo
-    cuando se deshaga. Pero conviene entender por qué, porque de esto depende
-    que tu gato siga bebiendo.
+    cuando se deshaga. El plazo exacto depende de cuántos gatos beban, de lo dura que sea tu agua
+    y del modelo: más abajo tienes lo que indica cada marca.
   </p>
 
   <KeyFacts
     title="Frecuencia de un vistazo"
     items={[
       "<strong>1 gato:</strong> filtro de carbón cada 3-4 semanas.",
-      "<strong>2-3 gatos:</strong> filtro de carbón cada 1-2 semanas.",
+      "<strong>2-3 gatos:</strong> filtro de carbón cada 2 semanas.",
       "<strong>Prefiltro de espuma:</strong> enjuague semanal, cambio cada 1-2 meses.",
       "El de carbón <strong>no se lava para reutilizar</strong> (se satura); la espuma sí se enjuaga.",
     ]}
@@ -61,8 +75,9 @@ const faqs = [
   <h2>Los dos filtros hacen cosas distintas</h2>
   <ul>
     <li>
-      <strong>Filtro de carbón activo:</strong> mejora el sabor y retiene impurezas
-      químicas (cloro, cal, restos). Es un consumible: cuando se satura, deja de funcionar.
+      <strong>Filtro de carbón activo:</strong> quita olores y sabor a cloro. No retiene la cal: de
+      eso se encarga la <strong>resina de intercambio iónico</strong>, que muchos cartuchos llevan junto al
+      carbón (y otros no). Los dos se agotan y no se pueden regenerar en casa.
     </li>
     <li>
       <strong>Prefiltro de espuma:</strong> atrapa pelo y restos para proteger la
@@ -81,7 +96,7 @@ const faqs = [
     </thead>
     <tbody>
       <tr><td>1 gato</td><td>Cada 3-4 semanas</td></tr>
-      <tr><td>2-3 gatos</td><td>Cada 1-2 semanas</td></tr>
+      <tr><td>2-3 gatos</td><td>Cada 2 semanas</td></tr>
       <tr><td>Agua muy dura (mucha cal)</td><td>Cada 2 semanas</td></tr>
       <tr
         ><td>Prefiltro de espuma (todos los casos)</td><td
@@ -96,24 +111,34 @@ const faqs = [
     >. El prefiltro de espuma se enjuaga, no se tira cada vez.
   </p>
 
-  <h2>¿Cambia según la marca (PETKIT, Catit…)?</h2>
+  <h2>Lo que indica cada marca</h2>
   <p>
-    Menos de lo que parece. La mayoría de fabricantes —<strong>PETKIT</strong>,
-    <strong>Catit</strong>, <strong>Cat Mate</strong> y las marcas de Amazon— recomiendan
-    cambiar el <strong>filtro de carbón cada 2-4 semanas</strong>
-    (aproximadamente una vez al mes). No es marketing para venderte recambios: el
-    carbón activo se satura por uso, no por marca. Lo que de verdad mueve el plazo
-    no es el logo, sino <strong>cuántos gatos beben</strong> y la <strong
-      >dureza de tu agua</strong
-    >. Si tu fuente tiene app (como las PETKIT), te avisará; si no, apúntalo en
-    el calendario cada 3-4 semanas.
+    Hemos juntado el plazo que recomienda cada fabricante para los recambios que tenemos
+    fichados. Hay más diferencia de la que parece: el mismo pack de seis filtros dura el doble en una
+    marca que en otra.
+  </p>
+  <table class="tabla-tarjetas tabla-compacta">
+    <thead><tr><th>Recambio</th><th>Cambio según la marca</th><th>Filtros por pack</th></tr></thead>
+    <tbody>
+      {porMarca.map((f) => (
+        <tr>
+          <td><a href={`/productos/${f.slug}/`}>{f.nombre}</a></td>
+          <td data-label="Cambio según la marca">{f.cada.replace(/^./, (c) => c.toUpperCase())}</td>
+          <td data-label="Filtros por pack">{f.pack}</td>
+        </tr>
+      ))}
+    </tbody>
+  </table>
+  <p>
+    El fabricante gana dinero con los recambios, así que tómate el plazo corto como
+    prudente y el largo como máximo. Con un gato y agua blanda, cuatro semanas suelen
+    bastar. Si tu fuente tiene app te avisará; si no, apunta la fecha en el propio filtro con un
+    rotulador permanente, por la parte de plástico.
   </p>
 
   <h2>Señales de que está saturado</h2>
   <p>
-    El agua se enturbia o huele raro, aparece una película en la superficie, o
-    —la señal más clara— tu gato empieza a beber menos y vuelve al vaso o al
-    grifo. Antes de pensar que la fuente falla, <strong>cambia el filtro</strong
+    El agua se enturbia o huele raro, aparece una película en la superficie, el chorro pierde fuerza o tu gato vuelve al vaso o al grifo. Antes de pensar que la fuente falla, <strong>cambia el filtro</strong
     >. Si además hace ruido, mira <a href="/como-limpiar-fuente-agua-gatos/"
       >cómo limpiar la bomba</a
     >: pelo y filtro saturado suelen ir juntos.
@@ -141,13 +166,11 @@ const faqs = [
 
   <h2>Cuánto cuesta (y packs que salen a cuenta)</h2>
   <p>
-    Es tu <strong>gasto recurrente</strong>, así que conviene calcularlo: a
-    razón de un filtro cada 3-4 semanas son ~12-15 recambios al año. El <strong
+    Es tu <strong>gasto recurrente</strong>, así que conviene calcularlo: a razón de un filtro cada 3-4 semanas son entre 13 y 17 al año. El <strong
       >pack grande</strong
-    > del filtro de tu modelo sale bastante más barato por unidad que comprarlos de
-    uno en uno. Elige el recambio compatible con tu fuente en la <a
+    > del filtro de tu modelo suele salir más barato por unidad. Antes de comprarlo, asegúrate de que tu gato usa la fuente. Elige el recambio compatible con tu fuente en la <a
       href="/filtros-recambio-fuentes-gatos/">guía de filtros de recambio</a
-    > (mide el diámetro del que ya usas) y, si dudas entre el oficial y un genérico,
+    > y, si dudas entre el oficial y un genérico,
     mira <a href="/filtro-original-vs-generico-fuente-gatos/"
       >filtro original vs genérico</a
     >.
@@ -156,6 +179,6 @@ const faqs = [
   <p>
     Y si tu gato ya <a href="/mi-gato-no-bebe-de-la-fuente/"
       >ha dejado de beber de la fuente</a
-    >, un filtro saturado es la primera sospecha: cámbialo antes de nada.
+    >, cambia el filtro y lava la fuente antes de probar otra cosa.
   </p>
 </GuideLayout>

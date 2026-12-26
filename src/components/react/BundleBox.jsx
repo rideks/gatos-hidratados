@@ -12,6 +12,7 @@
 // Uso (vía wrapper): <BundleBox client:visible ... />
 // ============================================================================
 import { useMemo, useState } from "react";
+import ProductDrawing from "./ProductDrawing.jsx";
 
 // "19,99" | 19.99 -> 19.99 (Number). Devuelve 0 si no se puede parsear.
 const toNum = (v) => {
@@ -41,20 +42,13 @@ const shortLabel = (it) => {
   return words || it.brand || "este";
 };
 
-// Placeholder de imagen (huella) cuando el producto aún no tiene foto.
-const Paw = () => (
-  <svg viewBox="0 0 24 24" className="w-8 h-8 text-brand-300" fill="currentColor" aria-hidden="true">
-    <path d="M12 14.5c-2.4 0-4.5 1.7-4.5 3.8 0 1.5 1.3 2.2 2.7 2.2.9 0 1.2-.3 1.8-.3s.9.3 1.8.3c1.4 0 2.7-.7 2.7-2.2 0-2.1-2.1-3.8-4.5-3.8zM6.2 12.6c1 0 1.7-1.1 1.5-2.5C7.5 8.7 6.6 7.8 5.6 8c-1 .2-1.5 1.4-1.3 2.7.2 1.1 1 1.9 1.9 1.9zm11.6 0c.9 0 1.7-.8 1.9-1.9.2-1.3-.3-2.5-1.3-2.7-1-.2-1.9.7-2.1 2.1-.2 1.4.5 2.5 1.5 2.5zM9.6 9.2c1 0 1.7-1.1 1.5-2.5C10.9 5.4 10 4.5 9 4.7c-1 .2-1.5 1.4-1.3 2.7.2 1.1 1 1.8 1.9 1.8zm4.8 0c.9 0 1.7-.7 1.9-1.8.2-1.3-.3-2.5-1.3-2.7-1-.2-1.9.7-2.1 2.1-.2 1.4.6 2.4 1.5 2.4z" />
-  </svg>
-);
-
 const Thumb = ({ it }) => (
   <div className="w-full aspect-square rounded-xl bg-paper-200 border border-line overflow-hidden flex items-center justify-center">
     {it.image ? (
       // eslint-disable-next-line
       <img src={it.image} alt={it.name} loading="lazy" className="w-full h-full object-contain p-2" />
     ) : (
-      <Paw />
+      <ProductDrawing slug={it.slug} className="w-full h-full p-1" />
     )}
   </div>
 );
@@ -220,7 +214,7 @@ export default function BundleBox({
             data-product-name={it.name}
             className="text-xs font-semibold text-brand-700 hover:text-brand-800 hover:underline"
           >
-            Ver {shortLabel(it)} suelto{it.brand ? ` (${it.brand})` : ""} ↗
+            Ver solo {shortLabel(it)}{it.brand ? ` (${it.brand})` : ""} ↗
           </a>
         ))}
       </div>

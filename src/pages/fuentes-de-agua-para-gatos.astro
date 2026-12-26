@@ -4,12 +4,13 @@ import HeaderApp from "../components/HeaderApp.astro";
 import FooterApp from "../components/FooterApp.astro";
 import PageHeader from "../components/PageHeader.astro";
 import Breadcrumbs from "../components/Breadcrumbs.astro";
-import BestPick from "../components/BestPick.astro";
+
 import ProductCard from "../components/ProductCard.astro";
 import TrustBanner from "../components/TrustBanner.astro";
 import BadgeLegend from "../components/BadgeLegend.astro";
 import Schema from "../components/Schema.astro";
 import { getBySubcategory } from "../data/ProductData.js";
+import { sortByScore } from "../utils/ranking.js";
 import { SITE } from "../config/site.js";
 import {
   buildWebPage,
@@ -26,7 +27,7 @@ import {
   ArrowRight,
 } from "lucide-react";
 
-const products = getBySubcategory("fuentes-agua");
+const products = sortByScore(getBySubcategory("fuentes-agua"));
 const canonical = "/fuentes-de-agua-para-gatos/";
 const url = new URL(canonical, SITE.url).href;
 
@@ -40,31 +41,31 @@ const rutas = [
   {
     icon: Sparkles,
     title: "Mejores fuentes 2026",
-    desc: "El ranking completo, de la que recomendamos a la más barata.",
+    desc: "Todas las que hemos analizado, con su nota y cuál elegir en cada caso.",
     href: "/mejores-fuentes-agua-para-gatos/",
   },
   {
     icon: Droplets,
     title: "De acero inoxidable",
-    desc: "Las más higiénicas y aliadas contra el acné felino.",
+    desc: "Qué parte es de acero en cada una y cuáles van al lavavajillas.",
     href: "/fuentes-acero-inoxidable-gatos/",
   },
   {
     icon: VolumeX,
     title: "Silenciosas",
-    desc: "Las que menos molestan de noche y por qué zumban.",
+    desc: "Ordenadas por los decibelios que declara cada fabricante.",
     href: "/fuentes-agua-silenciosas-gatos/",
   },
   {
     icon: Filter,
     title: "Filtros de recambio",
-    desc: "El consumible que decide si tu gato sigue bebiendo.",
+    desc: "Tabla para saber qué filtro lleva tu fuente.",
     href: "/filtros-recambio-fuentes-gatos/",
   },
   {
     icon: BatteryCharging,
     title: "Sin cable / con batería",
-    desc: "Las inalámbricas con sensor: cuándo compensan.",
+    desc: "Cuánto promete durar la batería y cuándo compensan.",
     href: "/mejores-fuentes-agua-sin-cable-gatos/",
   },
 ];
@@ -72,20 +73,21 @@ const rutas = [
 const faqs = [
   {
     q: "¿Merece la pena una fuente de agua para gatos?",
-    a: "En la mayoría de casos, sí. El agua en movimiento resulta más apetecible para el gato y muchos aumentan la ingesta, lo que ayuda a prevenir problemas urinarios y renales.",
+    a: "Si tu gato busca el agua del grifo o quieres más reserva de agua en casa, sí. Si ya bebe bien de un cuenco limpio, no la necesita. En los estudios publicados, de media, los gatos no beben claramente más con fuente, y no hay pruebas de que prevenga problemas urinarios o renales.",
   },
   {
     q: "¿Cómo elijo la fuente adecuada?",
-    a: "Decide primero por material (acero para higiene, cerámica para estabilidad, plástico para empezar barato), luego por capacidad según el número de gatos y por último por extras como el sensor de movimiento o el funcionamiento sin cable.",
+    a: "Por este orden: dónde la vas a poner (si hay enchufe y si es un dormitorio), cuántos gatos van a beber, qué material prefieres lavar y cuánto cuestan sus filtros al año. La app y las luces, lo último.",
   },
 ];
 
 const schema = graph(
   buildWebPage({
     url,
-    name: "Fuentes de agua para gatos",
+    name: "Fuentes de agua para gatos: cómo elegir la tuya",
     description:
-      "Guía y rutas para elegir la mejor fuente de agua para tu gato.",
+      "Cinco preguntas para elegir una fuente de agua para tu gato, y cuándo no te hace falta.",
+    dateModified: "2026-12-26",
     breadcrumbId: `${url}#breadcrumb`,
     mainEntityId: `${url}#faq`,
   }),
@@ -95,78 +97,105 @@ const schema = graph(
 ---
 
 <Layout
-  title="Fuentes de agua para gatos"
-  description="Cómo elegir la mejor fuente de agua para tu gato: material, ruido, capacidad y filtros. Rutas a nuestras comparativas y guías."
+  title="Fuentes de agua para gatos: cómo elegir la tuya"
+  description="Cinco preguntas para elegir fuente de agua para tu gato: sitio, número de gatos, material, filtros y extras. Y cuándo es mejor seguir con el cuenco."
   canonical={canonical}
+  dateModified="2026-12-26"
 >
   <Schema schema={schema} />
   <HeaderApp />
 
   <PageHeader
     eyebrow="Categoría · Hidratación"
-    title="Fuentes de agua para gatos"
-    description="Aquí empieza todo lo de fuentes: material, ruido, capacidad y filtros. Elige por dónde entrar según lo que necesites."
+    title="Fuentes de agua para gatos: cómo elegir la tuya"
+    description="Cinco preguntas, por orden. Con las dos primeras ya habrás descartado la mitad de los modelos."
   >
     <Breadcrumbs slot="breadcrumbs" items={breadcrumbs} />
   </PageHeader>
 
   <main class="max-w-6xl mx-auto px-4 py-12">
-    <div class="max-w-3xl">
-      <BestPick products={products} />
-    </div>
+
 
     <!-- Cómo elegir (contenido editorial del hub) -->
-    <section class="mt-14 max-w-3xl">
-      <p class="eyebrow">La guía rápida</p>
-      <h2 class="font-display font-extrabold text-ink text-2xl mt-2 mb-4">
-        Cómo elegir la fuente de tu gato
-      </h2>
+    <section class="max-w-3xl">
       <div class="prose prose-slate max-w-none">
+        <h2 class="!mt-0">Antes de nada: ¿la necesitas?</h2>
         <p>
-          No hay una "mejor fuente" universal: la buena para ti depende de
-          cuatro decisiones, por orden de importancia.
+          Si tu gato bebe de un cuenco limpio y no tiene problemas de salud, puedes
+          ahorrártela. Los estudios que han comparado fuente y cuenco no ven, de
+          media, que beban claramente más (<a href="/fuente-de-agua-vs-cuenco-gatos/"
+            >aquí tienes las cifras</a
+          >). Tiene sentido si busca el agua del grifo, si pasas muchas horas fuera y
+          quieres más reserva, o si en casa hay varios gatos y te falta un punto de agua.
         </p>
 
-        <h3>1. Material: acero, cerámica o plástico</h3>
+        <h2>1. ¿Dónde la vas a poner?</h2>
         <p>
-          Es lo que más afecta a la salud del gato. El{" "}
-          <a href="/fuentes-acero-inoxidable-gatos/">acero inoxidable</a> y la cerámica
-          no son porosos, así que apenas acumulan biofilm y se asocian a menos <strong
-            >acné felino</strong
-          >. El plástico es la puerta de entrada barata, pero pide más limpieza.
-          Si dudas, míralo{" "}
-          <a href="/comparativas/fuente-acero-vs-plastico-gatos/"
+          Empieza por aquí, porque descarta más modelos que ninguna otra pregunta. Lejos de la
+          comida y del arenero, en un sitio tranquilo por el que tu gato ya pase.
+        </p>
+        <ul>
+          <li>
+            <strong>Hay un enchufe a menos de metro y medio:</strong> con cable. Son más
+            baratas y no hay que recargar nada.
+          </li>
+          <li>
+            <strong>No hay enchufe, o tu gato muerde cables:</strong>{" "}
+            <a href="/mejores-fuentes-agua-sin-cable-gatos/">sin cable</a>, con batería y sensor.
+          </li>
+          <li>
+            <strong>Va en un dormitorio:</strong> que declare 25 dB o menos, o que tenga modo
+            nocturno. Las tienes ordenadas en{" "}
+            <a href="/fuentes-agua-silenciosas-gatos/">fuentes silenciosas</a>.
+          </li>
+        </ul>
+
+        <h2>2. ¿Cuántos gatos van a beber?</h2>
+        <p>
+          Un gato que come pienso bebe unos 100 ml al día, así que casi cualquier fuente le sobra. La
+          capacidad te da margen para que la bomba no se quede con poca agua, que es
+          cuando empieza a zumbar.
+        </p>
+        <ul>
+          <li><strong>Un gato:</strong> de 2 a 2,5 litros.</li>
+          <li><strong>Dos gatos:</strong> de 2,5 a 3,2 litros.</li>
+          <li>
+            <strong>Tres o más:</strong> de 3 a 4 litros, o mejor dos puntos de agua en
+            habitaciones distintas.
+          </li>
+        </ul>
+        <p>
+          Tener 4 litros no significa rellenar cada dos semanas: el agua se cambia
+          cada uno o dos días, quepa la que quepa.
+        </p>
+
+        <h2>3. ¿Qué material vas a lavar?</h2>
+        <p>
+          La vas a desmontar cada semana o cada dos, así que elige pensando en el fregadero.
+          El <a href="/fuentes-acero-inoxidable-gatos/">acero inoxidable</a> no se raya y suele
+          ir al lavavajillas. El plástico es más barato, pero hay que lavarlo con esponja suave
+          y cambiarlo cuando se raye. La cerámica se limpia muy bien y se rompe si se cae. Los
+          comparamos en <a href="/comparativas/fuente-acero-vs-plastico-gatos/"
             >acero vs plástico</a
-          > o{" "}
-          <a href="/comparativas/fuente-acero-vs-ceramica-gatos/"
-            >acero vs cerámica</a
-          >.
+          > y <a href="/comparativas/fuente-acero-vs-ceramica-gatos/">acero vs cerámica</a>.
         </p>
 
-        <h3>2. Ruido: dónde va a estar</h3>
+        <h2>4. ¿Cuánto cuestan sus filtros?</h2>
         <p>
-          Si va en un dormitorio, prioriza una bomba por debajo de 25 dB:
-          nuestras{" "}
-          <a href="/fuentes-agua-silenciosas-gatos/">fuentes silenciosas</a>. Y
-          si la tuya ya zumba, casi siempre se arregla sin cambiarla — mira{" "}
-          <a href="/como-silenciar-fuente-agua-gatos/">cómo silenciarla</a>.
+          Cada fuente usa el suyo y se cambia cada dos o cuatro semanas. Antes de comprar, busca
+          el pack de recambio, mira cuántos trae y calcula 12 al año. En una fuente
+          barata, esa cuenta puede superar lo que pagas por ella. En la{" "}
+          <a href="/filtros-recambio-fuentes-gatos/">tabla de filtros</a> tienes cuál lleva cada
+          una.
         </p>
 
-        <h3>3. Capacidad: cuántos gatos y cada cuánto rellenas</h3>
+        <h2>5. ¿Necesitas algún extra?</h2>
         <p>
-          Para un gato, 1,5-2 L bastan; con varios gatos o ausencias, tira a 3 L
-          o más. Cuanta más capacidad, menos veces rellenas — pero también más
-          agua parada si no la renuevas a menudo.
-        </p>
-
-        <h3>4. Extras: sin cable y filtro</h3>
-        <p>
-          Si no tienes enchufe cerca o tu gato muerde cables, valora una{" "}
-          <a href="/mejores-fuentes-agua-sin-cable-gatos/"
-            >fuente sin cable con sensor</a
-          >. Y no olvides el consumible: cada fuente usa su{" "}
-          <a href="/filtros-recambio-fuentes-gatos/">filtro de recambio</a> específico,
-          que es lo que decide si tu gato sigue bebiendo mes a mes.
+          Una <strong>ventana de nivel</strong> sí merece la pena: te avisa antes de que la
+          bomba trabaje en seco. El <strong>sensor</strong> alarga la batería y reduce el
+          ruido. La <strong>app</strong> es prescindible: avisa del agua y del filtro, y en algún
+          modelo registra las visitas, pero ninguna de las que hemos visto mide los
+          mililitros que bebe tu gato. Las luces LED son un gusto personal.
         </p>
 
         <p>
@@ -212,11 +241,11 @@ const schema = graph(
     <section class="mt-14">
       <p class="eyebrow">Todas las fuentes</p>
       <h2 class="font-display font-extrabold text-ink text-2xl mt-2 mb-4">
-        Modelos que hemos analizado
+        Los modelos que hemos analizado, por nota
       </h2>
       <div class="mb-6"><BadgeLegend /></div>
       <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-        {products.map((p, i) => <ProductCard product={p} rank={i + 1} />)}
+        {products.map((p) => <ProductCard product={p} />)}
       </div>
     </section>
 
