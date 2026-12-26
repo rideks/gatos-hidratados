@@ -31,6 +31,15 @@ import { SITE, ANALYTICS } from "../config/site.js";
         </p>
       )
     }
+    {
+      ANALYTICS.cloudflare && (
+        <p>
+          Para contar las visitas usamos Cloudflare Web Analytics, que según Cloudflare funciona
+          sin cookies y sin guardar nada en tu navegador. Lo explicamos en la{" "}
+          <a href="/politica-privacidad/">política de privacidad</a>.
+        </p>
+      )
+    }
 
     <h2>Almacenamiento técnico</h2>
     <p>
