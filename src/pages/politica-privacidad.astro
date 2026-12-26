@@ -37,6 +37,19 @@ import { SITE, AUTHOR, ANALYTICS } from "../config/site.js";
         el sitio funcione y sea seguro. No usamos esos datos para identificarte.
       </li>
       {
+        ANALYTICS.cloudflare && (
+          <li>
+            <strong>Medición de visitas:</strong> usamos Cloudflare Web Analytics
+            para saber, en conjunto, cuántas visitas tiene cada página, desde qué
+            web y país llegan, con qué tipo de dispositivo y navegador, y si la
+            página carga rápido. Según Cloudflare, funciona sin cookies, no guarda
+            nada en tu navegador y no conserva tu dirección IP. Con esos datos no
+            podemos saber quién eres. La base legal es nuestro interés legítimo en
+            saber qué contenidos se leen para mejorarlos.
+          </li>
+        )
+      }
+      {
         ANALYTICS.gaId ? (
           <li>
             <strong>Analítica (solo si la aceptas):</strong> usamos Google
@@ -47,8 +60,8 @@ import { SITE, AUTHOR, ANALYTICS } from "../config/site.js";
           </li>
         ) : (
           <li>
-            <strong>Analítica y publicidad:</strong> no usamos herramientas de
-            analítica, publicidad ni seguimiento.
+            <strong>Publicidad y seguimiento:</strong> no mostramos anuncios de
+            terceros, no creamos perfiles ni te seguimos por otras webs.
           </li>
         )
       }
@@ -56,8 +69,8 @@ import { SITE, AUTHOR, ANALYTICS } from "../config/site.js";
 
     <h2>Con quién se comparten</h2>
     <p>
-      No vendemos ni cedemos tus datos. Solo los trata, por cuenta nuestra, el
-      proveedor de alojamiento (Cloudflare, Inc.), que puede hacerlo fuera del
+      No vendemos ni cedemos tus datos. Solo los trata, por cuenta nuestra,
+      Cloudflare, Inc., que nos da el alojamiento{ANALYTICS.cloudflare && " y la medición de visitas"}, y puede hacerlo fuera del
       Espacio Económico Europeo con las garantías que exige el RGPD (Marco de
       Privacidad de Datos UE-EE. UU. y cláusulas contractuales tipo).
       {ANALYTICS.gaId && " Si aceptas la analítica, también Google."}

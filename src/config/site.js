@@ -59,6 +59,10 @@ export const AMAZON_AFFILIATE_DISCLOSURE =
 // GA solo se carga TRAS consentimiento (ver CookieBanner). Déjalo vacío y no se
 // cargará nada; pon tu ID "G-XXXXXXXXXX" cuando quieras activar Analytics.
 export const ANALYTICS = {
+  // Cloudflare Web Analytics. No se carga desde el código: se activa y se apaga en
+  // el panel de Cloudflare. Esto solo decide lo que cuentan las páginas legales,
+  // así que si lo apagas allí, ponlo aquí en false.
+  cloudflare: true,
   gaId: "", // p. ej. "G-XXXXXXXXXX"
 };
 
