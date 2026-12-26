@@ -26,7 +26,7 @@ export const TAG_LABELS = {
   [PRODUCT_TAGS.BPA_FREE]: "Sin BPA",
   [PRODUCT_TAGS.SILENT]: "Silenciosa",
   [PRODUCT_TAGS.WIRELESS]: "Sin cable",
-  [PRODUCT_TAGS.BATTERY]: "A pilas / batería",
+  [PRODUCT_TAGS.BATTERY]: "Con batería",
   [PRODUCT_TAGS.MOTION_SENSOR]: "Sensor de movimiento",
   [PRODUCT_TAGS.LARGE_CAPACITY]: "Gran capacidad",
   [PRODUCT_TAGS.MULTI_CAT]: "Para varios gatos",

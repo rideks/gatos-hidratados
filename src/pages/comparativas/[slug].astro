@@ -9,6 +9,8 @@ import TrustBanner from "../../components/TrustBanner.astro";
 import { COMPARISONS, ENTITIES } from "../../data/ComparativaData.js";
 import { getBySubcategory } from "../../data/ProductData.js";
 import { SITE } from "../../config/site.js";
+import { PRODUCT_TAGS as T } from "../../data/productTags.js";
+import { sortByScore } from "../../utils/ranking.js";
 import {
   buildWebPage,
   buildBreadcrumb,
@@ -27,14 +29,21 @@ const b = ENTITIES[c.b];
 const canonical = `/comparativas/${c.slug}/`;
 const url = new URL(canonical, SITE.url).href;
 
-// Related: por marca si la comparativa define `brands`; si no, por subcategoría.
+// Related: los de mejor nota de cada lado (marca o material). De cerámica no hay
+// ningún modelo analizado, así que ese lado queda vacío en vez de rellenarse.
+const esAcero = (p) => Boolean(p.tags?.includes(T.STAINLESS_STEEL));
+const delLado = (ent, p) =>
+  ent.type === "marca"
+    ? p.brand?.toLowerCase() === ent.name.toLowerCase()
+    : /acero/i.test(ent.name)
+      ? esAcero(p)
+      : /pl[aá]stico/i.test(ent.name)
+        ? !esAcero(p) && Boolean(p.specs?.pump)
+        : false;
 const related = c.subcategory
-  ? (c.brands
-      ? getBySubcategory(c.subcategory).filter((p) =>
-          c.brands.includes(p.brand),
-        )
-      : getBySubcategory(c.subcategory)
-    ).slice(0, 4)
+  ? [a, b].flatMap((ent) =>
+      sortByScore(getBySubcategory(c.subcategory).filter((p) => delLado(ent, p))).slice(0, 2),
+    )
   : [];
 
 const breadcrumbs = [
@@ -72,7 +81,7 @@ const eligeLabel = (e) =>
   <Schema schema={schema} />
   <HeaderApp />
 
-  <main class="max-w-3xl mx-auto px-4 pt-24 pb-16">
+  <main class="max-w-3xl mx-auto px-4 pt-8 sm:pt-12 pb-16">
     <Breadcrumbs items={breadcrumbs} />
     <p class="eyebrow mt-4">
       {a.type === "marca" ? "Marca vs marca" : "Material vs material"}
@@ -87,7 +96,7 @@ const eligeLabel = (e) =>
     {
       c.intro?.length > 0 && (
         <section class="prose prose-slate max-w-none mt-8">
-          <h2>La diferencia clave</h2>
+          <h2>En qué se diferencian</h2>
           {c.intro.map((p) => (
             <p set:html={p} />
           ))}

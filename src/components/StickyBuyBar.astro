@@ -13,8 +13,9 @@ const priceLabel = formatEUR(product.price); // null con SHOW_PRICES = false
   >
     <div class="min-w-0">
       <p class="font-semibold text-sm text-ink truncate">
-        {product.brand}
-        {product.name}
+        {product.name.startsWith(product.brand)
+          ? product.name
+          : `${product.brand} ${product.name}`}
       </p>
       {
         priceLabel ? (

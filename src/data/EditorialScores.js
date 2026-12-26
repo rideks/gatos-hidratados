@@ -32,7 +32,7 @@ const SCORES = {
   "apauk-acero-inoxidable-32l": { rating: 4.3, date: "2026-08-11" },          // Acero 304 + recambios garantizados UE (plus real para una genérica)
   "giotohun-acero-inoxidable-22l": { rating: 4.2, date: "2026-08-11" },       // Acero 304 + ventana de nivel; filtro específico, marca genérica
   "feelneedy-acero-inoxidable-28l": { rating: 4.1, date: "2026-08-11" },      // Acero, pero su propia ficha ya apunta a un modelo más nuevo (rev. superada)
-  "petkit-eversweet-solo-2": { rating: 4.1, date: "2026-08-06" },             // Plato de plástico (techo de material), pero marca fiable + app de consumo
+  "petkit-eversweet-solo-2": { rating: 4.1, date: "2026-08-06" },             // Plato de plástico (techo de material), pero marca fiable + app con avisos
 
   // ── "Acero parcial": bandeja/cuenco de acero + cuerpo ABS (no es acero) ─────
   "balimopet-acero-inoxidable-26l": { rating: 4.0, date: "2026-08-11" },      // Bandeja de acero pero cuerpo ABS; salva la reserva de emergencia y el LED
@@ -42,8 +42,8 @@ const SCORES = {
   "catit-flower-fountain-3l": { rating: 4.0, date: "2026-08-08" },            // Plástico, pero marca con recambios + ergonomía real para gato senior
 
   // ── Populares por precio, no por calidad: plástico genérico ────────────────
-  "giotohun-plastico-2l": { rating: 3.8, date: "2026-08-11" },                // Plástico genérico; el volumen de reseñas es popularidad, no calidad
-  "pawpoll-plastico-22l": { rating: 3.7, date: "2026-08-11" },                // Plástico genérico correcto, pero poroso y sin soporte de marca
+  "giotohun-plastico-2l": { rating: 3.8, date: "2026-08-11" },                // Plástico genérico; declara ≤ 40 dB; garantía de 2 años en la bomba
+  "pawpoll-plastico-22l": { rating: 3.7, date: "2026-08-11" },                // Plástico genérico correcto, sin soporte de marca
   "nenozi-plastico-22l": { rating: 3.7, date: "2026-08-11" },                 // La más barata; plástico genérico
 
   // ── Categoría distinta: NO es una fuente ───────────────────────────────────

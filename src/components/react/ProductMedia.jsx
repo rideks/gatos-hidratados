@@ -8,6 +8,7 @@ import {
   formatEUR,
 } from "../../utils/product.js";
 import { trackAffiliateClick } from "../../utils/trackAffiliateClick.js";
+import ProductDrawing from "./ProductDrawing.jsx";
 
 /**
  * Isla de compra: galería + selector de variante + precio/descuento + CTA.
@@ -19,7 +20,7 @@ import { trackAffiliateClick } from "../../utils/trackAffiliateClick.js";
  * La cabecera SEO (marca, <h1>, sellos, estrellas) va en Astro ENCIMA de esta
  * isla; aquí solo vive lo que cambia con la variante.
  *
- * Degrada bien: sin variantes oculta el selector; sin fotos muestra placeholder;
+ * Degrada bien: sin variantes oculta el selector; sin fotos propias muestra un dibujo;
  * sin amazonUrl deja el botón inactivo.
  */
 export default function ProductMedia({ product }) {
@@ -61,14 +62,31 @@ export default function ProductMedia({ product }) {
               className="w-full h-full object-cover motion-safe:transition-opacity motion-safe:duration-300"
             />
           ) : (
-            <div className="w-full h-full grid place-items-center text-brand-200" aria-hidden="true">
-              {/* Placeholder mientras no hay foto (huellas) */}
-              <svg viewBox="0 0 24 24" className="w-16 h-16" fill="currentColor">
-                <path d="M12 10c1.1 0 2-1.34 2-3s-.9-3-2-3-2 1.34-2 3 .9 3 2 3zm-6 1c1.1 0 2-1.34 2-3S7.1 5 6 5 4 6.34 4 8s.9 3 2 3zm12 0c1.1 0 2-1.34 2-3s-.9-3-2-3-2 1.34-2 3 .9 3 2 3zm-6 2c-2.5 0-6 1.5-6 4.5 0 1.38 1.12 2.5 2.5 2.5h7c1.38 0 2.5-1.12 2.5-2.5 0-3-3.5-4.5-6-4.5z" />
-              </svg>
+            <div className="w-full h-full bg-paper-200 p-3">
+              <ProductDrawing slug={product.slug} cotas alt={`Dibujo esquemático de ${product.name}`} />
             </div>
           )}
         </div>
+
+        {!main && (
+          <p className="text-xs text-ink-500 leading-relaxed">
+            Dibujo nuestro, orientativo: aún no tenemos fotos propias.
+            {buy.amazonUrl && (
+              <>
+                {" "}
+                <a
+                  href={buy.amazonUrl}
+                  target="_blank"
+                  rel="sponsored nofollow noopener"
+                  onClick={() => trackAffiliateClick({ location: "fotos", productName: product.name, price: buy.price })}
+                  className="font-semibold text-brand-700 underline underline-offset-2"
+                >
+                  Ver las fotos en Amazon
+                </a>
+              </>
+            )}
+          </p>
+        )}
 
         {images.length > 1 && (
           <div className="grid grid-cols-4 gap-2">

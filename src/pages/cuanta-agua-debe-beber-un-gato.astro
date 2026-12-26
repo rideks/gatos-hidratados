@@ -4,9 +4,9 @@ import Sources from "../components/Sources.astro";
 import KeyFacts from "../components/KeyFacts.astro";
 import VetDisclaimer from "../components/VetDisclaimer.astro";
 const seo = {
-  title: "¿Cuánta agua debe beber un gato al día? (tabla por peso)",
+  title: "¿Cuánta agua debe beber un gato al día? Tabla por peso",
   description:
-    "Cuánta agua necesita un gato al día según su peso (50-60 ml/kg), cómo cuenta la comida húmeda, señales de que bebe poco y cuándo ir al veterinario.",
+    "Cuánta agua necesita un gato según su peso, cuánta bebe del cuenco según los estudios, cómo medirlo en casa y a partir de cuánto consultar.",
   canonical: "/cuanta-agua-debe-beber-un-gato/",
 };
 const breadcrumbs = [
@@ -17,15 +17,15 @@ const breadcrumbs = [
 const faqs = [
   {
     q: "¿Cuánta agua debe beber un gato de 4 kg?",
-    a: "Un gato de 4 kg necesita en torno a 200-240 ml de líquido al día en total, contando el agua que ya viene en la comida. Si come pienso húmedo (hasta un 80% de agua) beberá bastante menos de su cuenco; si come solo pienso seco, tendrá que beber casi todo eso por su cuenta.",
+    a: "Un gato de 4 kg necesita en torno a 200-240 ml de líquido al día en total, contando el agua que ya viene en la comida. Del cuenco beberá menos: en los estudios con gatos sanos la media ronda los 23-27 ml por kilo, unos 90-110 ml al día para ese peso, y menos todavía si come comida húmeda (hasta un 80 % de agua).",
   },
   {
     q: "¿Es malo que mi gato beba poca agua?",
-    a: "Beber poco es un factor de riesgo para problemas urinarios y renales, sobre todo en gatos que solo comen pienso seco. La forma más eficaz de subir su ingesta es pasar (total o parcialmente) a comida húmeda; una fuente y varios puntos de agua limpios también ayudan en muchos gatos.",
+    a: "Si siempre ha bebido poco y está bien, no suele ser un problema. Conviene darle más líquido si come solo pienso o ha tenido problemas urinarios, y lo que mejor funciona es pasar, total o parcialmente, a comida húmeda. Varios puntos de agua limpios también ayudan; una fuente, solo a algunos gatos.",
   },
   {
     q: "¿Y si de repente bebe muchísima agua?",
-    a: "Un aumento brusco y sostenido del consumo (por encima de unos 100 ml/kg al día) puede ser señal de problemas renales, diabetes o tiroides y merece una consulta veterinaria. Cualquier cambio marcado en cuánto bebe, en un sentido o en otro, conviene revisarlo.",
+    a: "Un aumento que dura varios días puede ser señal de enfermedad renal, diabetes o hipertiroidismo y merece una consulta. No hay una cifra única: algunas referencias veterinarias ponen el límite en unos 45 ml por kilo bebidos del cuenco y otras lo suben a 80-100. No esperes a llegar a 100: si bebe claramente más que antes, pide cita.",
   },
 ];
 
@@ -54,59 +54,92 @@ const fuentes = [
     authors: "Grant DC",
     year: 2010,
     title: "Effect of water source on intake and urine concentration in healthy cats",
-    source: "J Feline Med Surg",
-    url: "https://journals.sagepub.com/doi/10.1016/j.jfms.2009.10.008",
+    source: "J Feline Med Surg 12(6):431-434",
+    url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC10822276/",
+  },
+  {
+    authors: "Robbins MT, Cline MG, Bartges JW, et al.",
+    year: 2019,
+    title: "Quantified water intake in laboratory cats from still, free-falling and circulating water bowls, and its effects on selected urinary parameters",
+    source: "J Feline Med Surg 21(8):682-690",
+    url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC10814304/",
+  },
+  {
+    authors: "Revisión de 32 estudios",
+    year: 2025,
+    title: "Diet format, protein, amino acids, salt, and osmolytes, as well as water viscosity, affect water consumption in domestic cats: a scoping review of 32 publications",
+    source: "PubMed Central, PMC12893781",
+    url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC12893781/",
+  },
+  {
+    authors: "dvm360",
+    title: "The ins and outs of polyuria and polydipsia (límite de 45 ml/kg al día en gatos)",
+    source: "dvm360.com",
+    url: "https://www.dvm360.com/view/ins-and-outs-polyuria-and-polydipsia",
   },
 ];
+
+// Tabla por peso. Una sola regla para toda la web: 50-60 ml/kg de líquido total,
+// 23-27 ml/kg bebidos del cuenco (medias de Grant 2010 y Robbins 2019) y aviso a
+// partir de 45 ml/kg bebidos (el límite más prudente de los publicados).
+const r5 = (n) => Math.round(n / 5) * 5;
+const TABLA = [2, 3, 4, 5, 6].map((kg) => ({
+  kg,
+  total: `${kg * 50}-${kg * 60}`,
+  cuenco: `${r5(kg * 23)}-${r5(kg * 27)}`,
+  aviso: kg * 45,
+}));
 ---
 
 <GuideLayout
   seo={seo}
   breadcrumbs={breadcrumbs}
   datePublished="2026-08-13"
-  dateModified="2026-10-01T00:00:00.000Z"
+  dateModified="2026-12-26T00:00:00.000Z"
   faqs={faqs}
   fuentes={fuentes}
 >
   <p>
-    Es una de las dudas más frecuentes y la respuesta corta tiene truco: lo que
-    importa no es cuánta agua <em>bebe</em> tu gato del cuenco, sino cuánto líquido{" "}
-    <strong>ingiere en total</strong> al día, incluida el agua de la comida. Aquí
-    tienes la cifra según su peso y cómo interpretarla sin agobiarte.
+    Hay dos cifras y conviene no mezclarlas: el líquido <strong>total</strong> que necesita tu gato, contando el agua de la comida, y lo que <strong>bebe del cuenco</strong>, que siempre es bastante menos. Aquí tienes las dos según su peso, cómo medirlo en casa y a partir de qué punto merece una consulta.
   </p>
 
   <KeyFacts
     title="En resumen"
     items={[
-      "Un gato adulto necesita unos <strong>50-60 ml de agua por kilo al día</strong>, contando la comida.",
-      "Un gato de <strong>4 kg</strong> ronda los <strong>200-240 ml diarios</strong> de líquido total.",
-      "El <strong>pienso húmedo</strong> aporta hasta un 80% de agua: con él, tu gato bebe mucho menos del cuenco (y es normal).",
-      "Con <strong>pienso seco</strong>, casi toda esa agua tiene que beberla; ahí es donde vigilar de cerca.",
+      "La referencia habitual es de <strong>50-60 ml de líquido por kilo al día</strong>, contando la comida: 200-240 ml para un gato de 4 kg.",
+      "<strong>Del cuenco beben mucho menos</strong>: unos 23-27 ml por kilo de media en los estudios con gatos sanos (90-110 ml para 4 kg).",
+      "La <strong>comida húmeda</strong> es hasta un 80 % agua: con ella es normal que casi no toque el cuenco.",
+      "Si bebe <strong>más de unos 45 ml por kilo</strong> del cuenco varios días seguidos, o claramente más que antes, consúltalo.",
     ]}
   />
 
   <h2>La cifra según el peso de tu gato</h2>
   <p>
-    Tomando la referencia de <strong>50-60 ml por kilo y día</strong> de líquido total
-    (agua bebida + agua de la comida), esta es la horquilla aproximada:
+    La primera columna es el líquido total de referencia (agua bebida más agua de la comida). La segunda, lo que bebían de media los gatos sanos en los estudios que lo midieron. La tercera es el punto a partir del cual nosotros pediríamos cita.
   </p>
 
-  <table>
+  <table class="tabla-tarjetas tabla-compacta">
     <thead>
-      <tr><th>Peso del gato</th><th>Líquido total al día</th></tr>
+      <tr>
+        <th>Peso</th>
+        <th>Líquido total (con la comida)</th>
+        <th>Lo que suelen beber del cuenco</th>
+        <th>Consúltalo si bebe más de</th>
+      </tr>
     </thead>
     <tbody>
-      <tr><td>2 kg (gatito o gato pequeño)</td><td>~100-120 ml</td></tr>
-      <tr><td>3 kg</td><td>~150-180 ml</td></tr>
-      <tr><td>4 kg (adulto medio)</td><td>~200-240 ml</td></tr>
-      <tr><td>5 kg</td><td>~250-300 ml</td></tr>
-      <tr><td>6 kg (gato grande)</td><td>~300-360 ml</td></tr>
+      {TABLA.map((f) => (
+        <tr>
+          <td><strong>{f.kg} kg</strong></td>
+          <td data-label="Líquido total (con la comida)">{f.total} ml</td>
+          <td data-label="Lo que suelen beber del cuenco">{f.cuenco} ml</td>
+          <td data-label="Consúltalo si bebe más de">{f.aviso} ml al día</td>
+        </tr>
+      ))}
     </tbody>
   </table>
-  <p class="text-sm text-slate-500">
-    Son cifras orientativas para gatos adultos sanos. La temperatura ambiente,
-    la actividad, la lactancia o cualquier enfermedad cambian estas necesidades:
-    úsalas como guía, no como norma exacta.
+  <p class="text-sm text-ink-500">
+    Cálculos para gatos adultos sanos: 50-60 ml/kg de líquido total, 23-27 ml/kg bebidos y aviso a partir de 45 ml/kg. El calor, la lactancia, la actividad o una enfermedad cambian estas cifras.
   </p>
   <p>
     ¿Prefieres el número directo? Usa nuestra{" "}
@@ -115,27 +148,80 @@ const fuentes = [
     >.
   </p>
 
-  <h2>Por qué la comida cambia el cálculo</h2>
+  <h2>De dónde sale cada cifra (y por qué no cuadran)</h2>
   <p>
-    Aquí está la clave que casi nadie explica. El gato es un animal originario
-    del desierto: evolucionó para obtener la mayor parte de su agua de las
-    presas, no del cuenco. Por eso su instinto de sed es débil, y por eso <strong
-      >lo que come determina cuánto necesita beber</strong
-    >:
+    Si sumas, verás que algo no encaja: un gato que solo come pienso apenas saca
+    agua de la comida, y aun así bebe menos de la mitad de lo que «necesita». No es que
+    los estudios midieran gatos enfermos. Una revisión de 2025 que reúne 32
+    trabajos recoge que los gatos sanos toman entre <strong
+      >23 y 51 ml de agua por kilo al día en total</strong
+    >, según lo que coman. La referencia de 50-60 ml es la parte alta: sirve como
+    objetivo, no como mínimo que haya que alcanzar.
   </p>
+  <p>
+    Dos conclusiones prácticas. La primera: si tu gato de 4 kg come pienso y bebe
+    100 ml al día, está en la media; no hace falta que te alarmes. La segunda: los
+    gatos que comen seco beben más del cuenco, pero acaban tomando <strong
+      >menos agua en total</strong
+    > que los que comen húmedo. Por eso, cuando interesa que un gato tome más
+    líquido, se empieza por la comida.
+  </p>
+
+  <h2>Cómo cambia según lo que come</h2>
   <ul>
     <li>
-      <strong>Pienso húmedo (latas, sobres):</strong> contiene hasta un 70-80% de
+      <strong>Comida húmeda (latas, sobres):</strong> contiene hasta un 70-80% de
       agua. Un gato que come solo húmedo puede cubrir gran parte de su necesidad sin
       apenas acercarse al bebedero. Que beba poco del cuenco <em>no</em> es un problema
       en este caso.
     </li>
     <li>
-      <strong>Pienso seco:</strong> apenas un 8-10% de agua. Aquí tu gato tiene que
-      beber casi todo el líquido por su cuenta, y muchos no lo hacen en cantidad suficiente.
-      Es el escenario donde más conviene facilitarle el agua.
+      <strong>Pienso seco:</strong> apenas un 8-10% de agua. Aquí casi todo el
+      líquido tiene que salir del cuenco, así que es donde más conviene ponérselo fácil.
     </li>
   </ul>
+
+  <h2 id="como-medirlo">Cómo medir lo que bebe tu gato en casa</h2>
+  <p>
+    Con una báscula de cocina lo sabes en tres días, uses cuenco o fuente. Un gramo
+    de agua es un mililitro, así que basta con pesar:
+  </p>
+  <ol>
+    <li>
+      <strong>Deja un solo punto de agua</strong> mientras dure la prueba y tapa el
+      resto (grifos que gotean, plantas, inodoro).
+    </li>
+    <li>
+      <strong>Pesa el cuenco lleno</strong> y apunta los gramos. En una fuente, llénala
+      hasta una marca y anota cuánta agua has echado con una jarra medidora.
+    </li>
+    <li>
+      <strong>Pon otro cuenco igual donde el gato no llegue.</strong> Lo que pierda
+      ese es evaporación, y en verano o con calefacción no es poco.
+    </li>
+    <li>
+      <strong>A las 24 horas, vuelve a pesar</strong> los dos. En la fuente, mide cuánta
+      agua necesitas para volver a la marca.
+    </li>
+    <li>
+      <strong>Resta la evaporación, repite tres días y haz la media.</strong> Después
+      divide entre los kilos de tu gato.
+    </li>
+  </ol>
+  <p>
+    Un ejemplo con un gato de 4 kg. El cuenco pesaba 300 g y al día siguiente 190 g:
+    han desaparecido 110 ml. El cuenco de control ha perdido 10 ml, así que ha bebido
+    100 ml, <strong>25 ml por kilo</strong>: en la media. Si además ha comido un sobre
+    de 85 g (unos 68 ml de agua) y 40 g de pienso (unos 3 ml), su total del día es de
+    171 ml, unos 43 ml por kilo.
+  </p>
+  <p>
+    Con varios gatos esto solo te da la suma. Si el total se dispara, sepáralos por
+    turnos o en habitaciones distintas un par de días para saber de cuál se trata. Y
+    lleva los números a la consulta: «ha pasado de 100 a 220 ml» le sirve a tu
+    veterinario mucho más que «bebe bastante». Las apps de algunas fuentes cuentan
+    visitas, no mililitros, así que no sustituyen a la báscula.
+  </p>
 
   <h2>Señales de que tu gato bebe poco</h2>
   <p>
@@ -162,25 +248,20 @@ const fuentes = [
   </ul>
 
   <h2>Cómo conseguir que ingiera más agua</h2>
-  <p>Ordenado por lo que de verdad funciona, según la evidencia:</p>
+  <p>De más a menos eficaz, según los estudios:</p>
   <ol>
     <li>
-      <strong>Comida húmeda o añadir agua al pienso.</strong> Es, de largo, la palanca
-      mejor demostrada para subir la ingesta total. Si solo vas a hacer una cosa,
-      que sea esta.
+      <strong>Comida húmeda o añadir agua al pienso.</strong> Es lo que más sube el agua total que toma un gato. Si solo vas a hacer una cosa, que sea esta.
     </li>
     <li>
       <strong
         >Varios puntos de agua, limpios y lejos de la comida y del arenero.</strong
-      > Los gatos rechazan por instinto el agua que perciben "contaminada" por estar
-      cerca de la comida o las heces.
+      > International Cat Care aconseja separarlos: muchos gatos evitan beber donde comen o donde hacen sus necesidades.
     </li>
     <li>
       <strong
         >Una <a href="/fuentes-de-agua-para-gatos/">fuente de agua</a>.</strong
-      > Muchos gatos prefieren el agua en movimiento y beben más de una fuente, sobre
-      todo los que ya beben del grifo. No es magia para todos (la evidencia es mixta),
-      pero para el gato adecuado es una herramienta muy útil. Lo desarrollamos en{" "}
+      > Merece la pena si tu gato ya busca el grifo. En los estudios, de media, los gatos no se hidrataron mejor con fuente que con cuenco; te contamos los números en{" "}
       <a href="/fuente-de-agua-vs-cuenco-gatos/">fuente vs cuenco</a>.
     </li>
   </ol>
@@ -197,11 +278,9 @@ const fuentes = [
     </p>
   </div>
 
-  <h2>Cuándo preocuparse de verdad</h2>
+  <h2>Cuándo ir al veterinario</h2>
   <p>
-    Consulta al veterinario si tu gato <strong
-      >deja de beber por completo más de 24 horas</strong
-    >, si de golpe empieza a beber <strong>muchísimo más</strong> que de costumbre,
+    Consulta al veterinario si tu gato <strong>deja de beber por completo más de 24 horas</strong> (con dieta húmeda, si además deja de comer), si lleva varios días bebiendo <strong>claramente más</strong> que de costumbre,
     o si a la sed anómala se suman apatía, pérdida de apetito o esfuerzo al orinar
     (posibles <a href="/agua-problemas-urinarios-gatos/"
       >problemas de vías urinarias</a
@@ -211,5 +290,5 @@ const fuentes = [
 
   <VetDisclaimer />
 
-  <Sources items={fuentes} reviewed="octubre de 2026" />
+  <Sources items={fuentes} reviewed="diciembre de 2026" />
 </GuideLayout>

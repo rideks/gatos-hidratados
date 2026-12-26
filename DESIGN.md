@@ -6,7 +6,7 @@ con restricción: tipografía técnica, sistema de puntuación y un único felin
 gráfico. Sin texturas ni adornos decorativos.
 
 ## Tokens (`src/styles/global.css`)
-- **Tipografía:** Space Grotesk (display, técnica) · Inter (texto) · JetBrains
+- **Tipografía:** Newsreader (titulares) · Hanken Grotesk (texto) · JetBrains
   Mono (datos: notas, precios, specs).
 - **Color:** ink cálido `#161514` + lienzo hueso `#f7f5f1` + verde felino profundo
   (`brand-600 #166f5a` primario, `brand-400 #2fa587` acento) + ámbar solo en

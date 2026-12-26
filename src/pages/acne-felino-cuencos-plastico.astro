@@ -9,9 +9,9 @@ import GuideLayout from "../components/GuideLayout.astro";
 import Sources from "../components/Sources.astro";
 
 const seo = {
-  title: "Acné felino y cuencos de plástico: por qué el acero es mejor",
+  title: "Acné felino y cuencos de plástico: qué se sabe y qué hacer",
   description:
-    "Qué es el acné felino, por qué se asocia a los cuencos y fuentes de plástico y cómo ayuda cambiar a acero inoxidable o cerámica. Cuándo acudir al veterinario.",
+    "Qué es el acné felino, qué hay de cierto en lo del plástico, cómo probar si el cambio de cuenco le ayuda a tu gato y cuándo ir al veterinario.",
   canonical: "/acne-felino-cuencos-plastico/",
 };
 
@@ -22,16 +22,16 @@ const breadcrumbs = [
 ];
 
 const datePublished = "2026-08-15";
-const dateModified = "2026-10-01T00:00:00.000Z";
+const dateModified = "2026-12-26T00:00:00.000Z";
 
 const faqs = [
   {
     q: "¿El plástico causa acné felino?",
-    a: "No se puede afirmar que lo 'cause' por sí solo: el acné felino es multifactorial. Pero el plástico es poroso y acumula bacterias y biofilm en sus microarañazos, y en la práctica muchos gatos mejoran al cambiar los cuencos y fuentes de plástico por acero inoxidable o cerámica, junto con una limpieza más frecuente. Es una medida sencilla y de bajo riesgo que suele ayudar.",
+    a: "No está demostrado. La causa del acné felino no se conoce y ninguno de los factores que se barajan (plástico, estrés, exceso de grasa, mala higiene) se ha probado como responsable. Lo que sí describen los veterinarios es que algunos gatos mejoran al quitar los cuencos de plástico. Como el cambio es barato y no tiene riesgo, merece la pena probarlo.",
   },
   {
-    q: "¿Qué material de cuenco o fuente es mejor para evitarlo?",
-    a: "Los no porosos y fáciles de higienizar: acero inoxidable, cerámica esmaltada y vidrio. Se limpian a fondo, no retienen bacterias en microarañazos y no dan sabor ni olor al agua. El acero inoxidable es el más práctico por resistencia y facilidad de limpieza.",
+    q: "¿Qué material de cuenco o fuente es mejor?",
+    a: "Acero inoxidable, cerámica esmaltada o vidrio: tienen una superficie lisa que se raya menos y se deja limpia con más facilidad. El acero es el más práctico porque no se rompe. En cualquiera de ellos, lávalo a diario.",
   },
   {
     q: "¿Cómo distingo el acné felino de otra cosa?",
@@ -39,12 +39,18 @@ const faqs = [
   },
   {
     q: "¿Basta con cambiar el cuenco para que desaparezca?",
-    a: "En casos leves, cambiar a acero o cerámica y lavar a diario suele ser suficiente para que mejore. En casos moderados o graves —muy inflamado, doloroso o que no remite— hace falta tratamiento veterinario, porque puede complicarse con una infección. El cambio de material es una medida de apoyo, no un tratamiento.",
+    a: "A veces, en casos leves. En otros no cambia nada, porque la causa era distinta. En casos moderados o graves —muy inflamado, doloroso o que no remite— hace falta tratamiento veterinario, porque puede complicarse con una infección. El cambio de material es una medida de apoyo, no un tratamiento.",
   },
 ];
 
 // Fuentes citadas (bloque visible + citation en el JSON-LD del artículo).
 const fuentes = [
+  {
+    authors: "VCA Animal Hospitals",
+    title: "Chin acne in cats",
+    source: "vcahospitals.com",
+    url: "https://vcahospitals.com/know-your-pet/chin-acne-in-cats",
+  },
   {
     authors: "International Cat Care (ISFM)",
     title: "Acne and stud tail",
@@ -75,12 +81,10 @@ const fuentes = [
       Respuesta rápida
     </p>
     <p class="text-ink">
-      El acné felino son esos "puntos negros" en la barbilla del gato. Es{" "}
-      <strong>multifactorial</strong>, pero uno de los factores más conocidos y
-      fáciles de eliminar es el <strong>cuenco (o fuente) de plástico</strong>:
-      es poroso y acumula bacterias en los microarañazos. Cambiar a{" "}
-      <strong>acero inoxidable o cerámica</strong> y lavar a diario suele ayudar en
-      casos leves. Si está inflamado o no mejora, al veterinario.
+      El acné felino son esos "puntos negros" en la barbilla del gato. Su causa <strong>no se conoce</strong>, y que el plástico lo provoque no está
+      demostrado. Aun así, algunos gatos mejoran al cambiar el cuenco por uno de{" "}
+      <strong>acero, cerámica o vidrio</strong> y lavarlo a diario. Es barato y no tiene
+      riesgo, así que pruébalo un mes. Si está inflamado o no mejora, al veterinario.
     </p>
   </div>
 
@@ -101,37 +105,54 @@ const fuentes = [
   </p>
   <ul>
     <li>
-      <strong>El plástico es poroso.</strong> Con el uso se llena de microarañazos
-      donde se refugian bacterias y se forma <strong>biofilm</strong> (esa capa viscosa
-      que notas al pasar el dedo por un cuenco "limpio" de plástico).
+      <strong>El plástico se raya.</strong> En esos arañazos se quedan bacterias y{" "}
+      <strong>biofilm</strong>, la capa resbaladiza que notas al pasar el dedo por un cuenco
+      que llevaba días puesto.
     </li>
     <li>
-      <strong>Ese contacto repetido</strong> de la barbilla contra una superficie
-      con carga bacteriana es un factor asociado a la aparición o el empeoramiento
-      del acné.
+      <strong>La barbilla lo toca varias veces al día.</strong> La hipótesis es que ese
+      contacto repetido irrita la piel o le pasa bacterias.
     </li>
     <li>
-      <strong>Es difícil de higienizar a fondo:</strong> aunque lo laves, los arañazos
-      siguen ahí.
+      <strong>Cuesta dejarlo limpio:</strong> aunque lo laves, los arañazos siguen ahí.
     </li>
   </ul>
   <p>
-    Seamos honestos con la evidencia: la relación es sobre todo{" "}
-    <strong>observacional</strong>. No se puede decir que el plástico "cause"
-    acné en todos los gatos, porque intervienen más cosas (predisposición
-    individual, higiene, exceso de sebo, estrés, alergias). Pero cambiar de
-    material es una medida <strong
-      >barata, sin riesgo y que a mucha gente le funciona</strong
-    >, así que es de las primeras que merece la pena probar.
+    Es una hipótesis razonable, no un hecho probado. VCA, una red de hospitales
+    veterinarios, lo dice claro: se han propuesto muchos factores y no se ha demostrado
+    ninguno. Hay gatos que comen toda la vida en plástico sin un solo punto negro, y otros
+    con cuenco de acero que lo tienen. Cambiar de material es <strong
+      >barato y no tiene riesgo</strong
+    >, y por eso es de lo primero que se prueba.
+  </p>
+
+  <h2>Cómo saber si a tu gato le ayuda</h2>
+  <ol>
+    <li>
+      <strong>Haz una foto</strong> de la barbilla con buena luz antes de empezar.
+    </li>
+    <li>
+      <strong>Cambia todos los recipientes a la vez</strong>: comida, agua y fuente. Si
+      dejas uno de plástico, la prueba no vale.
+    </li>
+    <li>
+      <strong>Lávalos a diario</strong> con agua caliente y jabón, y acláralos bien.
+    </li>
+    <li>
+      <strong>Repite la foto cada semana durante un mes.</strong> Los puntos negros tardan
+      en irse; compara las fotos, no tu memoria.
+    </li>
+  </ol>
+  <p>
+    Si al mes está igual, el recipiente no era el problema y toca hablar con el
+    veterinario. Si ha mejorado, ya sabes qué hacer.
   </p>
 
   <h2>Qué materiales son mejores</h2>
   <p>
-    Los <strong>no porosos y fáciles de limpiar</strong>: acero inoxidable,
-    cerámica esmaltada y vidrio. No retienen bacterias en microarañazos, se
-    higienizan a fondo y no dan sabor ni olor al agua (otro motivo por el que
-    algunos gatos beben mejor en ellos). Entre estos, el{" "}
-    <strong>acero inoxidable</strong> gana por resistencia y facilidad de limpieza.
+    Los de superficie lisa que se rayan poco: acero inoxidable, cerámica esmaltada y
+    vidrio. El <strong>acero inoxidable</strong> es el más práctico porque no se rompe y
+    suele poder ir al lavavajillas.
   </p>
   <p>
     Si tu gato bebe de una fuente, el mismo criterio aplica: aquí tienes
@@ -145,8 +166,7 @@ const fuentes = [
 
   <h2>El material no lo es todo: otros factores</h2>
   <p>
-    Cambiar el cuenco ayuda, pero el acné felino es multifactorial. Acompáñalo
-    de:
+    Acompaña el cambio de estas medidas:
   </p>
   <ul>
     <li>
@@ -168,8 +188,7 @@ const fuentes = [
 
   <h2>Cuándo acudir al veterinario</h2>
   <p>
-    Un acné leve (algún punto negro sin más) suele mejorar con material y
-    limpieza. Consulta al veterinario si ves:
+    Unos pocos puntos negros que no molestan pueden vigilarse en casa. Consulta al veterinario si ves:
   </p>
   <ul>
     <li>
@@ -192,7 +211,7 @@ const fuentes = [
       veterinario: solo un profesional puede valorar y tratar a tu animal.
     </p>
   </div>
-  <!-- Si prefieres tu componente, sustituye el bloque anterior por <VetDisclaimer /> -->
 
-  <Sources items={fuentes} reviewed="octubre de 2026" />
+
+  <Sources items={fuentes} reviewed="diciembre de 2026" />
 </GuideLayout>

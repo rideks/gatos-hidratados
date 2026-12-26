@@ -1,21 +1,26 @@
 ---
 import ComparativaPage from "../templates/ComparativaPage.astro";
 import ReviewCard from "../components/ReviewCard.astro";
-import BadgeLegend from "../components/BadgeLegend.astro";
-import ProsCons from "../components/ProsCons.astro";
-import AffiliateButton from "../components/AffiliateButton.astro";
-import { getBySubcategory } from "../data/ProductData.js";
 
-const products = getBySubcategory("filtros-fuente").sort(
-  (a, b) =>
-    Number(String(a.price).replace(",", ".")) -
-    Number(String(b.price).replace(",", ".")),
+import { getBySubcategory, getRecommendedFilter } from "../data/ProductData.js";
+import { getPackInfo } from "../data/filterPacks.js";
+import { shortName } from "../utils/names.js";
+
+// Agrupados por marca: aquí no hay «mejor filtro», solo el que encaja en tu fuente.
+const products = [...getBySubcategory("filtros-fuente")].sort(
+  (a, b) => a.brand.localeCompare(b.brand, "es") || a.name.localeCompare(b.name, "es"),
 );
+// Fuente → recambio. Lo empareja getRecommendedFilter (ProductData.js) con las fichas.
+const parejas = getBySubcategory("fuentes-agua")
+  .map((f) => ({ f, r: getRecommendedFilter(f) }))
+  .filter((x) => x.r)
+  .sort((x, y) => x.f.brand.localeCompare(y.f.brand, "es") || x.f.name.localeCompare(y.f.name, "es"))
+  .map(({ f, r }) => ({ fuente: f, filtro: r, pack: getPackInfo(r.slug)?.units }));
 
 const seo = {
   title: "Filtros de recambio para fuentes de gatos: compatibilidad",
   description:
-    "Guía de filtros de recambio para fuentes de gatos: carbón activo vs espuma, compatibilidad, cada cuánto cambiarlos y packs que salen a cuenta.",
+    "Tabla de compatibilidad: qué filtro lleva cada fuente PETKIT, GIOTOHUN, FEELNEEDY, APAUK, Nenozi, PawPoll y BalimoPet, y cada cuánto cambiarlo.",
   canonical: "/filtros-recambio-fuentes-gatos/",
 };
 
@@ -28,15 +33,23 @@ const breadcrumbs = [
 const faqs = [
   {
     q: "¿Cada cuánto se cambia el filtro?",
-    a: "Entre 2 y 4 semanas, y antes si tienes varios gatos o el agua se enturbia. Un filtro saturado deja de filtrar y empeora el sabor, que es lo que hace que el gato deje de beber.",
+    a: "Entre 2 y 4 semanas, y antes si tienes varios gatos o el agua se enturbia. Hay marcas que piden cada 2 semanas y otras aguantan hasta 60 días en modo inteligente: mira la de tu modelo.",
   },
   {
     q: "¿Carbón o espuma? ¿Cuál necesito?",
-    a: "Ambos, hacen cosas distintas. El filtro de carbón activo mejora el sabor y retiene impurezas; el prefiltro de espuma protege la bomba del pelo para que no se atasque. Lo ideal es usar los dos.",
+    a: "Ambos, hacen cosas distintas. El de carbón quita olores y sabor a cloro; si además lleva resina, retiene parte de la cal. La espuma protege la bomba del pelo. Casi todos los packs de la tabla traen las dos piezas.",
   },
   {
-    q: "¿Cómo sé si son compatibles con mi fuente?",
-    a: "Mide el diámetro del filtro que ya usas y compáralo con el del recambio. La mayoría de fuentes redondas usan un tamaño estándar, pero no todas: es el error de compra más habitual.",
+    q: "¿Sirve cualquier filtro redondo para mi fuente?",
+    a: "No. El diámetro, el grosor y la forma varían entre marcas y hasta entre modelos de la misma marca (FEELNEEDY tiene tres distintos), y un filtro que no encaja deja pasar el agua sin filtrar o no asienta bien. Lo seguro es el recambio de tu marca y modelo; si vas a genérico, comprueba el diámetro exacto.",
+  },
+  {
+    q: "¿Cómo mido el diámetro del filtro?",
+    a: "Coge el filtro que ya usas (o el hueco donde va) y mide el diámetro de un borde a otro con una regla, en milímetros. Mide también el grosor: un filtro del mismo diámetro pero más fino deja que el agua pase por los lados.",
+  },
+  {
+    q: "¿Puedo usar un filtro genérico en vez del oficial?",
+    a: "Puedes, si coincide en medidas y forma, pero no hemos analizado ninguno, así que no te podemos recomendar uno concreto. Lo comparamos en nuestra guía de filtro original vs genérico.",
   },
 ];
 ---
@@ -46,22 +59,42 @@ const faqs = [
   breadcrumbs={breadcrumbs}
   products={products}
   faqs={faqs}
+  showPick={false}
 >
   <Fragment slot="intro">
     <p>
-      El consumible que casi todo el mundo olvida y que, en realidad, decide si
-      la fuente sigue funcionando: el <strong>filtro</strong>. Un filtro
-      saturado empeora el sabor del agua y es la causa nº1 de que un gato deje
-      de beber de su fuente. Aquí te explicamos la diferencia entre{" "}
-      <strong>carbón activo</strong> y <strong>prefiltro de espuma</strong>,
-      cómo saber si son compatibles y cada cuánto cambiarlos.
+      Cada fuente lleva su propio filtro y casi ninguno sirve en otra, ni siquiera dentro de
+      la misma marca. Busca la tuya en la tabla y tendrás el recambio que le corresponde.
+      Más abajo te contamos qué hace cada pieza, cada cuánto se cambia y qué hacer si tu
+      modelo no aparece.
+    </p>
+
+    <h2 id="que-filtro-necesito">¿Qué filtro necesita tu fuente?</h2>
+    <table class="tabla-tarjetas tabla-compacta">
+      <thead><tr><th>Tu fuente</th><th>Su recambio</th><th>Filtros por pack</th></tr></thead>
+      <tbody>
+        {parejas.map((x) => (
+          <tr>
+            <td><a href={`/productos/${x.fuente.slug}/`}><strong>{shortName(x.fuente)}</strong></a></td>
+            <td data-label="Su recambio"><a href={`/productos/${x.filtro.slug}/`}>{shortName(x.filtro)}</a></td>
+            <td data-label="Filtros por pack">{x.pack}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+    <p>
+      Dos confusiones que se repiten. La primera, en <strong>PETKIT</strong>: la
+      Eversweet Max usa un cartucho rectangular propio, no el filtro 3.0 del resto. La
+      segunda, en <strong>GIOTOHUN</strong>: la fuente de acero y la de plástico llevan
+      filtros distintos, aunque por fuera se parezcan.
     </p>
 
     <h2>Los dos tipos de filtro (hacen cosas distintas)</h2>
     <ul>
       <li>
-        <strong>Filtro de carbón activo:</strong> mejora el sabor y retiene cloro,
-        cal e impurezas. Es un consumible: cuando se satura, deja de filtrar.
+        <strong>Filtro de carbón activo:</strong> quita olores y sabor a cloro. La cal la
+        retiene la <strong>resina de intercambio iónico</strong>, que muchos cartuchos llevan junto al
+        carbón. Las dos se agotan con el uso.
       </li>
       <li>
         <strong>Prefiltro de espuma:</strong> atrapa el pelo y los restos para que
@@ -69,27 +102,35 @@ const faqs = [
       </li>
     </ul>
 
-    <h2>¿Cómo saber si un filtro es compatible con tu fuente?</h2>
-    <p>Es el error de compra más habitual. Antes de pedir un recambio:</p>
+    <h2>Si tu fuente no está en la tabla</h2>
+    <p>
+      Un filtro que no encaja deja pasar el agua por los lados, sin filtrar. Estas son las tres
+      formas de acertar, de la más fiable a la de último recurso:
+    </p>
     <ol>
       <li>
-        <strong>Mide el diámetro</strong> del filtro que ya usas (o el hueco donde
-        encaja).
+        <strong>Por marca y modelo de tu fuente (lo más seguro).</strong> Busca el
+        recambio oficial por marca y capacidad, por ejemplo «filtros Nenozi 2,2 L».
+        La referencia suele
+        estar en la base de la fuente o en el manual.
       </li>
       <li>
-        <strong>Compáralo</strong> con el del recambio: la mayoría de fuentes redondas
-        usan un tamaño estándar, pero no todas.
+        <strong>Midiendo el diámetro (si no encuentras el oficial).</strong> Mide
+        en milímetros, de borde a borde, el filtro que ya usas o el hueco donde
+        encaja, y fíjate en la forma (redonda o rectangular). No te fíes de que «parezca igual» en la foto.
       </li>
       <li>
-        <strong>Fíjate en la forma</strong> (redonda o rectangular) y en si tu fuente
-        usa carbón, espuma o ambos.
+        <strong>Un genérico universal (último recurso).</strong> Si tu fuente es
+        rara o ya no fabrican su recambio, hay filtros universales, a menudo
+        recortables, que sirven para varios modelos. Comprueba que el tamaño se ajuste bien, porque es la opción con más margen de error.
       </li>
     </ol>
     <p>
-      Ante la duda, el <a href="/filtro-original-vs-generico-fuente-gatos/"
-        >filtro original</a
-      > de tu marca siempre encaja; los genéricos salen más baratos, pero conviene
-      verificar la medida.
+      Revisa también si tu fuente usa carbón, espuma o ambos: a menudo hay que
+      reponer las dos piezas y se venden juntas en packs. ¿Oficial o genérico? Lo desglosamos en{" "}
+      <a href="/filtro-original-vs-generico-fuente-gatos/"
+        >filtro original vs genérico</a
+      >.
     </p>
 
     <h2>Cada cuánto cambiarlos</h2>
@@ -103,9 +144,9 @@ const faqs = [
   </Fragment>
 
   <Fragment slot="fichas">
-    <div class="mt-10"><BadgeLegend /></div>
+
     <section class="mt-10 space-y-8">
-      {products.map((p, i) => <ReviewCard product={p} rank={i + 1} />)}
+      {products.map((p) => <ReviewCard product={p} />)}
     </section>
   </Fragment>
 </ComparativaPage>

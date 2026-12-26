@@ -7,9 +7,9 @@ export const SITE = {
   name: "FelinLab",
   domain: "felinlab.com",
   url: "https://felinlab.com",
-  tagline: "Cuidado felino analizado con criterio, sin humo",
+  tagline: "Fuentes de agua para gatos: análisis y guías",
   description:
-    "Guías y comparativas honestas para el cuidado de tu gato: fuentes de agua, filtros y comederos analizados a fondo, con sus defectos. Sin patrocinios.",
+    "Comparamos fuentes de agua y filtros para gatos con los mismos criterios y decimos también lo malo. Guías de hidratación con fuentes veterinarias.",
   locale: "es_ES",
   lang: "es",
   themeColor: "#221f1b",

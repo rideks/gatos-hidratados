@@ -36,20 +36,33 @@ const breadcrumbs = [
 const faqs = [
   {
     q: "¿Cuánta agua debe beber un gato al día?",
-    a: "Un gato adulto necesita en torno a 50-60 ml de agua por kilo de peso al día, contando la que ya viene en la comida. Para un gato de 4 kg son unos 200-240 ml diarios. Con pienso húmedo (hasta un 80% de agua) bebe menos por su cuenta; con pienso seco, mucho más.",
+    a: "Un gato adulto necesita en torno a 50-60 ml de agua por kilo de peso al día, contando la que ya viene en la comida. Para un gato de 4 kg son unos 200-240 ml diarios. Del cuenco beben bastante menos: unos 90-110 ml de media para ese peso en los estudios con gatos sanos, y menos aún si comen húmedo.",
   },
   {
     q: "¿De verdad una fuente hace que el gato beba más?",
-    a: "Depende del gato. Muchos prefieren el agua en movimiento por instinto y beben más de una fuente, sobre todo los que ya beben del grifo. Pero la evidencia científica es mixta: algunos estudios ven un ligero aumento y otros no encuentran diferencia frente a un cuenco limpio. La palanca mejor documentada para subir la ingesta total es el pienso húmedo.",
+    a: "De media, no se ha demostrado. De tres estudios, uno midió algo más de consumo con fuente y dos no vieron diferencia, y una revisión de 2025 concluye que el tipo de recipiente no influye. Algunos gatos sí la prefieren, sobre todo los que beben del grifo. Para que tome más líquido, lo que mejor funciona es la comida húmeda.",
   },
   {
     q: "¿Cuándo debo llevar a mi gato al veterinario por el agua?",
-    a: "Si deja de beber por completo más de 24 h, si de repente bebe muchísimo más (por encima de ~100 ml/kg al día, un signo de posibles problemas renales, diabetes o tiroides), o si aparecen apatía, encías secas o esfuerzo al orinar. Cualquier cambio brusco merece una consulta.",
+    a: "Si deja de beber por completo más de 24 h, si lleva varios días bebiendo claramente más que antes (algunas referencias ponen el límite en unos 45 ml/kg al día bebidos del cuenco, otras en 80-100), o si aparecen apatía, encías secas o esfuerzo al orinar. Cualquier cambio brusco merece una consulta.",
   },
 ];
 
-// Fuentes citables del pilar (respaldan cifras y la evidencia "mixta" de fuentes).
+// Fuentes citables del pilar (respaldan las cifras y lo que se dice de las fuentes).
 const fuentes = [
+  {
+    authors: "Revisión de 32 estudios",
+    year: 2025,
+    title: "Diet format, protein, amino acids, salt, and osmolytes, as well as water viscosity, affect water consumption in domestic cats: a scoping review of 32 publications",
+    source: "PubMed Central, PMC12893781",
+    url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC12893781/",
+  },
+  {
+    authors: "dvm360",
+    title: "The ins and outs of polyuria and polydipsia",
+    source: "dvm360.com",
+    url: "https://www.dvm360.com/view/ins-and-outs-polyuria-and-polydipsia",
+  },
   {
     authors: "International Cat Care (ISFM)",
     title: "Cómo animar a tu gato a beber",
@@ -80,7 +93,7 @@ const fuentes = [
     title:
       "Quantified water intake in laboratory cats from still, free-falling and circulating water bowls",
     source: "J Feline Med Surg 21(8):682-690",
-    url: "https://journals.sagepub.com/doi/10.1177/1098612X18803753",
+    url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC10814304/",
   },
   {
     authors: "Pachel C, Neilson J",
@@ -98,9 +111,9 @@ const schema = graph(
     headline:
       "Hidratación felina: cuánta agua necesita tu gato",
     description:
-      "Cuánta agua debe beber un gato al día, señales de deshidratación, qué dice de verdad la ciencia sobre las fuentes de agua y cuándo acudir al veterinario.",
+      "Cuánta agua necesita un gato al día, cómo reconocer la deshidratación, qué funciona para que tome más líquido y cuándo ir al veterinario.",
     datePublished: "2026-08-01",
-    dateModified: "2026-08-08",
+    dateModified: "2026-12-26",
     section: "Hidratación",
     citations: fuentes,
   }),
@@ -111,7 +124,7 @@ const schema = graph(
     breadcrumbId: `${url}#breadcrumb`,
     mainEntityId: `${url}#article`,
     datePublished: "2026-08-01",
-    dateModified: "2026-08-08",
+    dateModified: "2026-12-26",
   }),
   buildBreadcrumb(breadcrumbs, { id: `${url}#breadcrumb` }),
   buildFaqPage(faqs, { id: `${url}#faq` }),
@@ -120,11 +133,11 @@ const schema = graph(
 
 <Layout
   title="Hidratación felina: cuánta agua necesita tu gato"
-  description="Cuánta agua debe beber un gato al día, señales de deshidratación, qué dice de verdad la ciencia sobre las fuentes de agua y cuándo acudir al veterinario."
+  description="Cuánta agua necesita un gato al día, cómo reconocer la deshidratación, qué funciona para que tome más líquido y cuándo ir al veterinario."
   canonical={canonical}
   type="article"
   datePublished="2026-08-01"
-  dateModified="2026-08-08"
+  dateModified="2026-12-26"
 >
   <Schema schema={schema} />
   <HeaderApp />
@@ -132,7 +145,7 @@ const schema = graph(
   <PageHeader
     eyebrow="Guía pilar"
     title="Hidratación felina: cuánta agua necesita tu gato"
-    description="Los gatos beben poco por instinto. Aquí tienes las cifras exactas, cómo detectar deshidratación y qué funciona de verdad (con evidencia, no con marketing)."
+    description="Cuánto necesita, cuánto bebe un gato sano, cómo reconocer la deshidratación y qué funciona para que tome más líquido."
   >
     <Breadcrumbs slot="breadcrumbs" items={breadcrumbs} />
   </PageHeader>
@@ -142,9 +155,9 @@ const schema = graph(
       items={[
         "Un gato adulto necesita <strong>~50-60 ml de agua por kg y día</strong>, contando la comida. Un gato de 4 kg: <strong>200-240 ml</strong>.",
         "Los gatos beben en <strong>10-12 tomas pequeñas</strong> al día, no de un trago.",
-        "El <strong>pienso húmedo</strong> (hasta 80% de agua) es la forma mejor demostrada de subir la ingesta total.",
-        "Una <strong>fuente</strong> ayuda sobre todo a gatos que ya prefieren el agua en movimiento (los que beben del grifo).",
-        "Señal de alarma: si bebe <strong>muchísimo más</strong> de lo normal (>100 ml/kg/día), al veterinario.",
+        "La <strong>comida húmeda</strong> (hasta un 80 % de agua) es la forma mejor demostrada de que tome más líquido.",
+        "Una <strong>fuente</strong> puede gustarle a un gato que ya bebe del grifo, pero de media no beben más que con un cuenco limpio.",
+        "Señal de alarma: varios días bebiendo <strong>claramente más que antes</strong>. No esperes a una cifra concreta.",
       ]}
     />
 
@@ -152,16 +165,15 @@ const schema = graph(
       <p>
         El gato desciende del gato salvaje africano (<em>Felis lybica</em>), un
         felino de zonas áridas que obtenía casi toda el agua de sus presas y
-        bebía poco por su cuenta. Ese instinto sigue intacto: en un piso, con
-        pienso seco, se traduce en una <strong
-          >ingesta de agua crónicamente baja</strong
-        >, y ahí empiezan los problemas.
+        bebía poco por su cuenta. Sus riñones concentran mucho la orina, y por eso aguanta con poca agua. Que tu gato beba
+        poco del cuenco es, casi siempre, normal. Lo que conviene saber es cuánto
+        es poco, cuándo un cambio debe preocuparte y qué hacer si te interesa que
+        tome más.
       </p>
 
       <h2>Cuánta agua necesita tu gato (con números)</h2>
       <p>
-        El consenso veterinario sitúa las necesidades de un gato adulto en torno
-        a <strong>50-60 ml de agua por kilo de peso y día</strong>, incluyendo
+        La referencia más repetida sitúa las necesidades de un gato adulto en torno a <strong>50-60 ml de agua por kilo de peso y día</strong>, incluyendo
         la humedad de la comida. En la práctica:
       </p>
       <ul>
@@ -170,31 +182,32 @@ const schema = graph(
         <li><strong>Gato de 5 kg:</strong> ~250-300 ml/día</li>
       </ul>
       <p>
-        Ojo con un matiz clave: esa cifra <strong
-          >incluye el agua de la comida</strong
-        >. El pienso húmedo tiene hasta un 80% de agua, así que un gato que come
-        latas cubre gran parte de su necesidad sin apenas beber. El que come
-        pienso seco (~10% de agua) tiene que beberlo casi todo, y ahí es donde
-        suele quedarse corto.
+        Esa cifra <strong>incluye el agua de la comida</strong>. Un gato que come
+        latas cubre buena parte sin apenas beber, porque son hasta un 80 % agua. El
+        que come pienso seco (un 10 % de agua) depende del cuenco. En los estudios con
+        gatos sanos, de ahí salen unos 23-27 ml por kilo al día, menos de lo que
+        sugiere la referencia. Tienes la tabla completa y un método para medirlo en <a
+          href="/cuanta-agua-debe-beber-un-gato/">cuánta agua debe beber un gato</a
+        >.
       </p>
       <p>
-        Un detalle que muchos no saben: los gatos sanos beben en <strong
+        Los gatos sanos beben en <strong
           >10-12 tomas pequeñas</strong
         >{" "}
-        repartidas por el día, no de un trago. Que el cuenco no baje no significa
-        que beba bien.
+        repartidas por el día, no de un trago. Por eso es tan difícil juzgarlo a ojo.
       </p>
 
       <h2>Por qué importa: riñón y vías urinarias</h2>
       <p>
-        Beber poco de forma sostenida se asocia a <a
-          href="/agua-problemas-urinarios-gatos/"
+        Con más líquido, la orina sale más diluida. Eso forma parte del manejo
+        habitual de los <a href="/agua-problemas-urinarios-gatos/"
           ><strong>problemas de vías urinarias bajas</strong></a
-        >
-        (cistitis idiopática, <a href="/cristales-orina-gato/">cristales</a>, en
-        machos riesgo de obstrucción) y a una mayor carga sobre el{" "}
-        <strong>riñón</strong> a largo plazo, sobre todo en gatos mayores. Una buena
-        hidratación ayuda a mantener la orina menos concentrada y a arrastrar toxinas.
+        >, como la cistitis idiopática o los <a href="/cristales-orina-gato/"
+          >cristales</a
+        >. En un gato con <strong>enfermedad renal</strong> ya diagnosticada, evitar
+        que se deshidrate es parte del tratamiento. Lo que no hemos encontrado es
+        ninguna prueba de que beber poco provoque por sí solo enfermedad renal en un
+        gato sano, así que desconfía de quien te venda una fuente con ese argumento.
       </p>
 
       <div
@@ -209,36 +222,28 @@ const schema = graph(
         </p>
       </div>
 
-      <h2>Qué funciona de verdad (y qué es marketing)</h2>
-      <p>
-        Aquí conviene ser honesto, porque hay mucho humo. Ordenado por
-        evidencia:
-      </p>
+      <h2>Qué funciona para que tome más líquido</h2>
+      <p>De más a menos respaldo en los estudios:</p>
       <ol>
         <li>
-          <strong>Pienso húmedo o añadir agua a la comida.</strong> Es la palanca
-          mejor demostrada para subir la ingesta total de líquido. Si solo haces una
-          cosa, que sea esta.
+          <strong>Comida húmeda, o agua añadida a la comida.</strong> Los gatos que comen húmedo toman más agua en total que los que comen seco, aunque beban menos del cuenco. Si solo haces una cosa, que sea esta.
         </li>
         <li>
           <strong
             >Varios puntos de agua, limpios y lejos de la comida y del arenero.</strong
-          > Los gatos rechazan por instinto el agua cercana a comida o heces.
+          > Es lo que aconseja International Cat Care, y no cuesta nada probarlo.
         </li>
         <li>
-          <strong>Una fuente de agua.</strong> Muchos gatos prefieren el agua en movimiento
-          y beben más de una fuente, especialmente los que ya beben del grifo. Pero
-          seamos claros: los estudios controlados dan resultados mixtos (uno vio algo
-          más de consumo, otros no vieron diferencia frente a un cuenco limpio). ¿Dónde
-          gana de verdad una fuente? En <strong>filtrado continuo</strong>,
-          <strong>menos biofilm</strong> que un cuenco descuidado, y en gatos con{" "}
-          <strong>preferencia clara por el agua en movimiento</strong>.
+          <strong>Una fuente de agua.</strong> Tiene sentido si tu gato
+          busca el grifo o si quieres más reserva de agua en casa. De media no hace que
+          beban más: <a href="/fuente-de-agua-vs-cuenco-gatos/"
+            >aquí están los tres estudios y sus cifras</a
+          >.
         </li>
       </ol>
       <p>
-        Dicho de otro modo: una fuente no es magia, pero para el gato adecuado
-        (multigato, que bebe del grifo, o con historial urinario) es una
-        herramienta muy útil. Para elegir bien, pasa a nuestra{" "}
+        Si ya has decidido poner una fuente, el material, el ruido y el precio de los
+        filtros importan más que el diseño. Lo vemos en la{" "}
         <a href="/fuentes-de-agua-para-gatos/">guía de fuentes de agua</a>.
       </p>
 
@@ -290,7 +295,7 @@ const schema = graph(
       </ul>
     </div>
 
-    <Sources items={fuentes} reviewed="agosto de 2026" />
+    <Sources items={fuentes} reviewed="diciembre de 2026" />
 
     <div class="mt-12"><TrustBanner /></div>
   </main>

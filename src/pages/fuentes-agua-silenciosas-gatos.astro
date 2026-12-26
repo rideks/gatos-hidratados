@@ -2,23 +2,29 @@
 import ComparativaPage from "../templates/ComparativaPage.astro";
 import ReviewCard from "../components/ReviewCard.astro";
 import BadgeLegend from "../components/BadgeLegend.astro";
-import ProsCons from "../components/ProsCons.astro";
-import AffiliateButton from "../components/AffiliateButton.astro";
-import ProductBadges from "../components/ProductBadges.astro";
-import { PRODUCT_TAGS, getByTag } from "../data/ProductData.js";
+import { getBySubcategory } from "../data/ProductData.js";
+import { getEditorialScore } from "../data/EditorialScores.js";
+import { sortByScore } from "../utils/ranking.js";
+import { shortName, notaTxt } from "../utils/names.js";
 
-const products = getByTag(PRODUCT_TAGS.SILENT)
-  .filter((p) => p.subcategory === "fuentes-agua")
-  .sort(
-    (a, b) =>
-      Number(String(a.price).replace(",", ".")) -
-      Number(String(b.price).replace(",", ".")),
-  );
+// Orden por el ruido que DECLARA cada fabricante (de menos a más) y, a igual
+// cifra, por nuestra nota. Fuera lo que declare más de 30 dB o no dé cifra.
+const dB = (p) =>
+  /sin bomba/i.test(p.specs?.noise || "")
+    ? 0
+    : Number(p.specs?.noise?.match(/(\d+)\s?dB/)?.[1] ?? 99);
+const products = sortByScore(getBySubcategory("fuentes-agua"))
+  .filter((p) => dB(p) <= 30)
+  .sort((a, b) => dB(a) - dB(b));
+const sinPump = (p) => dB(p) === 0;
+
+const nivel = (p) =>
+  /ventana|indicador|nivel/i.test(JSON.stringify([p.highlights, p.dynamicReview, p.specs]));
 
 const seo = {
-  title: "Fuentes de agua silenciosas para gatos (las que menos molestan)",
+  title: "Fuentes de agua silenciosas para gatos",
   description:
-    "Fuentes de agua silenciosas para gatos: las que menos ruido hacen de noche. Por qué zumban las fuentes y cómo elegir una que no te desvele.",
+    "Fuentes para gatos ordenadas por el ruido que declara cada fabricante, qué significan esos decibelios y en qué fijarte si va en el dormitorio.",
   canonical: "/fuentes-agua-silenciosas-gatos/",
 };
 
@@ -32,15 +38,15 @@ const breadcrumbs = [
 const faqs = [
   {
     q: "¿Por qué zumba mi fuente de agua?",
-    a: "Casi siempre por dos motivos: el nivel de agua está por debajo del mínimo y la bomba chupa aire, o hay pelo atascado en el rotor. Rellena el depósito y limpia la bomba: se soluciona el 90% de los ruidos sin cambiar de fuente.",
+    a: "Casi siempre por dos motivos: el nivel de agua está por debajo del mínimo y la bomba chupa aire, o hay pelo atascado en el rotor. Rellena el depósito y limpia la bomba antes de pensar en cambiar de fuente.",
   },
   {
     q: "¿Cuántos decibelios hace una fuente silenciosa?",
-    a: "Las buenas trabajan por debajo de unos 30 dB, un nivel que de noche apenas se percibe. Ten en cuenta que el sonido del agua cayendo es intencionado (atrae al gato): 'silenciosa' se refiere al zumbido de la bomba, no al chapoteo.",
+    a: "Los fabricantes suelen declarar entre 20 y 30 dB. Como referencia, un susurro ronda los 30 dB. Son cifras suyas, sin decir a qué distancia miden, así que sirven para comparar a grandes rasgos y no al decibelio. Ten en cuenta que el sonido del agua cayendo es intencionado (atrae al gato): 'silenciosa' se refiere al zumbido de la bomba, no al chapoteo.",
   },
   {
     q: "¿La cerámica es más silenciosa?",
-    a: "Tiende a serlo, porque el peso y el grosor del material absorben mejor las vibraciones de la bomba. Aun así, el factor decisivo sigue siendo mantener el nivel de agua y la bomba limpia.",
+    a: "No hay datos que lo demuestren. Lo que hace ruido es la bomba, y puede ser la misma en una fuente de plástico y en una de cerámica. Pesa más tener el depósito lleno, la bomba limpia y la fuente sobre una base firme.",
   },
 ];
 ---
@@ -53,54 +59,75 @@ const faqs = [
 >
   <Fragment slot="intro">
     <p>
-      El motivo nº1 por el que la gente devuelve una fuente es el <strong
-        >ruido</strong
-      > de noche. La buena noticia: casi todo el zumbido se debe al <strong
-        >nivel de agua bajo</strong
-      > (la bomba chupa aire) o a <strong>pelo atascado</strong>, no a la fuente
-      en sí. Si la tuya ya hace ruido, antes de cambiarla prueba nuestra guía de{" "}
-      <a href="/como-silenciar-fuente-agua-gatos/">cómo silenciar la fuente</a>.
-      Aun así, unos modelos parten con ventaja; aquí están los más silenciosos.
+      Si la fuente va en el dormitorio o en el salón, el zumbido de la bomba importa más que
+      cualquier otra cosa. Aquí están las que declaran <strong>30 dB o menos</strong>, ordenadas de
+      menos a más ruido. Si ya tienes una y zumba, prueba antes la guía de{" "}
+      <a href="/como-silenciar-fuente-agua-gatos/">cómo silenciar la fuente</a>: suele ser falta de
+      agua o pelo en la bomba.
+    </p>
+
+    <h2>Lo que declara cada fabricante</h2>
+    <table class="tabla-tarjetas tabla-compacta">
+      <thead>
+        <tr><th>Fuente</th><th>Ruido declarado</th><th>¿Se ve el nivel de agua?</th><th>Nuestra nota</th></tr>
+      </thead>
+      <tbody>
+        {products.map((p) => (
+          <tr>
+            <td><a href={`/productos/${p.slug}/`}><strong>{shortName(p)}</strong></a></td>
+            <td data-label="Ruido declarado">{sinPump(p) ? "Sin bomba" : p.specs.noise.match(/[<≤]\s?\d+\s?dB/)?.[0]}</td>
+            <td data-label="¿Se ve el nivel?">{nivel(p) ? "Sí" : "No consta"}</td>
+            <td data-label="Nuestra nota">{notaTxt(getEditorialScore(p.slug)?.rating)}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+    <p>
+      <strong>No hemos medido estas cifras.</strong> Cada marca mide a su manera y ninguna de las
+      que hemos fichado dice a qué distancia. Entre una que promete 20 dB y otra que promete 25 puede
+      no haber diferencia en tu casa. Lo que sí es fiable es descartar las que declaran más: la <a
+        href="/productos/giotohun-plastico-2l/">GIOTOHUN de plástico</a
+      > da 40 dB en su ficha (y 30 en una imagen del mismo anuncio) y la <a
+        href="/productos/feelneedy-sin-cable-4l/">FEELNEEDY de 4 L</a
+      >, 35.
     </p>
 
     <h2>Cuál elegir según tu caso</h2>
     <ul>
       <li>
-        <strong>La más silenciosa en acero:</strong>{" "}
+        <strong>De acero:</strong>{" "}
         la <a href="/productos/giotohun-acero-inoxidable-22l/"
           >GIOTOHUN de acero 2,2 L</a
         > (&lt; 25 dB), con ventana de nivel para que la bomba no trabaje en seco.
       </li>
       <li>
         <strong>Silenciosa y barata para probar:</strong>{" "}
-        la <a href="/productos/nenozi-plastico-22l/">Nenozi de 2,2 L</a> (≤ 20 dB),
-        de las más bajas del mercado.
+        la <a href="/productos/nenozi-plastico-22l/">Nenozi de 2,2 L</a> (≤ 20 dB declarados).
       </li>
       <li>
-        <strong>Silenciosa con control por app:</strong>{" "}
+        <strong>Con modo nocturno:</strong>{" "}
         la <a href="/productos/petkit-eversweet-solo-2/"
           >PETKIT Eversweet Solo 2</a
-        >, ultrasilenciosa y con seguimiento del consumo.
+        >, que se programa desde el móvil para que trabaje menos de noche.
       </li>
       <li>
         <strong>Cero ruido de bomba (no la lleva):</strong>{" "}
         el <a href="/productos/amazon-basics-dispensador-gravedad-38l/"
           >dispensador por gravedad de Amazon Basics</a
-        >
-        — silencio total, aunque el agua queda estancada.
+        >: silencio total, a cambio de agua quieta y sin filtrar.
       </li>
     </ul>
 
     <h2>Qué mirar antes de comprar</h2>
     <p>
-      Fíjate en los <strong>decibelios declarados</strong> (por debajo de 25 dB es
-      inaudible de noche), en si el <strong
-        >material absorbe la vibración</strong
-      > (acero y cerámica mejor que un plástico fino) y en poder <strong
-        >vigilar el nivel de agua</strong
-      > (una ventana de nivel evita el zumbido de la bomba en seco). Y recuerda: el{" "}
-      <em>chapoteo del agua es intencionado</em> —atrae al gato—; lo que se silencia
-      es el motor. Si tu gato <a href="/mi-gato-no-bebe-de-la-fuente/"
+      Tres cosas pesan más que la cifra de la caja. Que puedas <strong
+        >ver el nivel de agua</strong
+      >, porque la bomba empieza a zumbar cuando se queda corta. Que la <strong
+        >bomba se abra sin herramientas</strong
+      >, porque habrá que quitarle el pelo cada una o dos semanas. Y que tenga un <strong
+        >modo intermitente</strong
+      > si va en el dormitorio: así trabaja a ratos. El chapoteo del agua no cuenta como avería;
+      baja el caudal si te molesta. Si tu gato <a href="/mi-gato-no-bebe-de-la-fuente/"
         >no se acerca a beber</a
       >, el ruido puede ser la causa.
     </p>
@@ -109,7 +136,7 @@ const faqs = [
   <Fragment slot="fichas">
     <div class="mt-10"><BadgeLegend /></div>
     <section class="mt-10 space-y-8">
-      {products.map((p, i) => <ReviewCard product={p} rank={i + 1} />)}
+      {products.map((p) => <ReviewCard product={p} />)}
     </section>
   </Fragment>
 </ComparativaPage>

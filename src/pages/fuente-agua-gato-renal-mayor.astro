@@ -6,7 +6,7 @@ import VetDisclaimer from "../components/VetDisclaimer.astro";
 const seo = {
   title: "Fuente de agua para gato renal o mayor: cuál y por qué",
   description:
-    "Qué fuente de agua ayuda a un gato renal o mayor: hidratación, control de cuánto bebe y accesibilidad. Con criterio veterinario y sin exagerar.",
+    "Qué puede aportar una fuente de agua a un gato mayor o con enfermedad renal, qué no puede hacer, cómo elegirla y cómo controlar cuánto bebe.",
   canonical: "/fuente-agua-gato-renal-mayor/",
 };
 const breadcrumbs = [
@@ -18,15 +18,15 @@ const breadcrumbs = [
 const faqs = [
   {
     q: "¿Una fuente de agua cura o previene la enfermedad renal del gato?",
-    a: "No. Ninguna fuente cura ni previene la enfermedad renal crónica. Lo que puede hacer es ayudar a que el gato beba más y mantenga una mejor hidratación, algo que sí es importante en gatos renales. El diagnóstico y el tratamiento son siempre del veterinario.",
+    a: "No. Ninguna fuente cura ni previene la enfermedad renal crónica. Tampoco está demostrado que haga beber más a la mayoría de gatos. Es un punto de agua cómodo que a algunos les gusta, y en un gato renal conviene tener varios. El diagnóstico y el tratamiento son siempre del veterinario.",
   },
   {
     q: "¿Qué es mejor para un gato renal: la fuente o la comida húmeda?",
-    a: "La comida húmeda es la forma mejor documentada de subir la ingesta total de agua (tiene hasta un 80% de agua). La fuente es un complemento útil, sobre todo si tu gato prefiere el agua en movimiento. Lo ideal es combinar ambas.",
+    a: "La comida húmeda es la forma mejor documentada de subir la ingesta total de agua (tiene hasta un 80% de agua). La fuente es un complemento si a tu gato le gusta el agua en movimiento. En un gato diagnosticado, cualquier cambio de comida consúltalo antes: la dieta renal forma parte del tratamiento.",
   },
   {
     q: "¿Cómo sé cuánta agua bebe realmente mi gato?",
-    a: "A ojo es casi imposible. Algunas fuentes con app (como las PETKIT) registran cuántas veces bebe: es un dato muy valioso que puedes enseñar a tu veterinario, sobre todo si sospecháis un aumento del consumo.",
+    a: "Pesando el agua: llenas el cuenco, lo pesas y vuelves a pesarlo a las 24 horas (un gramo es un mililitro). Repítelo tres días y haz la media. Las apps de algunas fuentes registran visitas y duración, no mililitros, así que no lo sustituyen.",
   },
   {
     q: "¿Sirve una fuente para un gato mayor con artrosis?",
@@ -59,8 +59,15 @@ const fuentes = [
     authors: "Grant DC",
     year: 2010,
     title: "Effect of water source on intake and urine concentration in healthy cats",
-    source: "J Feline Med Surg",
-    url: "https://journals.sagepub.com/doi/10.1016/j.jfms.2009.10.008",
+    source: "J Feline Med Surg 12(6):431-434",
+    url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC10822276/",
+  },
+  {
+    authors: "Robbins MT, Cline MG, Bartges JW, et al.",
+    year: 2019,
+    title: "Quantified water intake in laboratory cats from still, free-falling and circulating water bowls, and its effects on selected urinary parameters",
+    source: "J Feline Med Surg 21(8):682-690",
+    url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC10814304/",
   },
 ];
 ---
@@ -69,87 +76,91 @@ const fuentes = [
   seo={seo}
   breadcrumbs={breadcrumbs}
   datePublished="2026-08-20"
-  dateModified="2026-10-01T00:00:00.000Z"
+  dateModified="2026-12-26T00:00:00.000Z"
   faqs={faqs}
   fuentes={fuentes}
 >
   <p>
     En un gato con <strong>problemas renales</strong> o simplemente <strong
       >mayor</strong
-    >, la hidratación deja de ser un detalle y pasa a ser parte del cuidado
-    diario. Vaya por delante lo importante: una fuente <strong>no trata</strong> la
-    enfermedad renal —eso es cosa del veterinario— pero sí puede ayudar a que tu gato
-    beba más y a que tú vigiles su consumo. Aquí va qué buscar, sin humo.
+    >, la hidratación pasa a ser parte del cuidado diario. Una fuente <strong>no trata</strong> la
+    enfermedad renal ni hay pruebas de que la prevenga. Puede ser un punto de agua cómodo
+    y accesible para un gato que se mueve menos. Aquí tienes qué mirar antes de comprarla
+    y qué conviene hacer primero.
   </p>
 
   <KeyFacts
     title="En resumen"
     items={[
-      "La fuente es un <strong>apoyo</strong>, no un tratamiento. La palanca mejor documentada para subir la ingesta es la <strong>comida húmeda</strong>.",
-      "Lo más útil de una fuente aquí: que sea <strong>silenciosa</strong>, <strong>fácil de limpiar</strong> y, si puede, que <strong>mida cuánto bebe</strong>.",
-      "Para gatos mayores: <strong>plato accesible</strong>, a baja altura y de borde amplio.",
+      "La fuente es un <strong>complemento</strong>, no un tratamiento. Lo que más sube el líquido que toma es la <strong>comida húmeda</strong>, siempre dentro de la dieta que le haya puesto el veterinario.",
+      "Qué buscar: <strong>borde bajo</strong>, <strong>fácil de lavar</strong> y <strong>silenciosa</strong>.",
+      "No retires los cuencos que ya usa: la fuente <strong>se suma</strong>, no los sustituye.",
       "Un aumento brusco del consumo de agua es señal de alarma: <strong>consulta al veterinario</strong>.",
     ]}
   />
 
   <h2>Por qué la hidratación importa más en estos gatos</h2>
   <p>
-    El riñón del gato concentra mucho la orina, y cuando su función se resiente
-    (algo frecuente en gatos mayores), mantener una buena hidratación ayuda a
-    que la orina esté menos concentrada —y con menor riesgo de formar{" "}
-    <a href="/cristales-orina-gato/">cristales</a>— y a sobrellevar mejor el día
-    a día. Lo explicamos a fondo en nuestra{" "}
+    Un riñón sano concentra mucho la orina y ahorra agua. Cuando falla, algo
+    frecuente en gatos mayores, el gato orina más y tiene que beber más para
+    compensar. Si no llega, se deshidrata y empeora. Por eso las guías de manejo de la enfermedad renal
+    insisten en que siempre tenga agua a mano y en la comida húmeda. Lo explicamos en nuestra{" "}
     <a href="/hidratacion-felina/">guía de hidratación felina</a>, en{" "}
     <a href="/agua-problemas-urinarios-gatos/">agua y problemas urinarios</a> y en{" "}
     <a href="/cuanta-agua-debe-beber-un-gato/"
       >cuánta agua debe beber un gato al día</a
-    >. El problema es que muchos gatos beben poco por instinto, y ahí es donde
-    una fuente puede marcar la diferencia.
+    >. Un matiz importante: un gato renal suele beber mucho, no poco. Que beba más no es buena
+    señal ni un logro de la fuente; es la enfermedad.
   </p>
 
-  <h2>¿De verdad ayuda una fuente? (seamos honestos)</h2>
+  <h2>¿Ayuda una fuente?</h2>
   <p>
-    La evidencia es <strong>mixta</strong>: algunos estudios ven un ligero
-    aumento del consumo con fuente y otros no encuentran diferencia frente a un
-    cuenco limpio. Donde una fuente gana de verdad es en tres cosas concretas:
-    mantiene el agua <strong>en movimiento</strong>
-    (atrae a los gatos que ya beben del grifo), la mantiene <strong
-      >filtrada y fresca</strong
-    >, y algunos modelos te permiten <strong>medir el consumo</strong>. Para un
-    gato renal, ese último punto es oro: pasar de "creo que bebe poco" a un dato
-    que enseñar al veterinario.
+    No hay estudios hechos en gatos con enfermedad renal, al menos que hayamos
+    encontrado. En gatos sanos, <a href="/fuente-de-agua-vs-cuenco-gatos/"
+      >dos de los tres estudios que conocemos no vieron que bebieran más</a
+    > que con un cuenco limpio. Le sacarás partido si tu gato ya busca el agua del grifo
+    o si necesitas un depósito que no se vacíe a media mañana, porque un gato renal
+    puede acabar un cuenco pequeño antes de que vuelvas a casa.
   </p>
 
   <h2>Qué buscar en una fuente para un gato renal o senior</h2>
   <ul>
     <li>
-      <strong>Monitorización del consumo.</strong> Las fuentes con app registran cuántas
-      veces bebe. La <a href="/productos/petkit-eversweet-solo-2/"
-        >PETKIT Eversweet Solo 2</a
-      > lo hace y es ultrasilenciosa; si tienes varios gatos o quieres más autonomía,
-      la{" "}
-      <a href="/productos/petkit-eversweet-max-2-3l/">PETKIT Eversweet Max 2</a> añade
-      batería de larga duración.
+      <strong>Fácil acceso.</strong> Plato bajo y de borde amplio, en el sitio donde pasa
+      el día, sin escaleras ni saltos. Con artrosis, esto pesa más que cualquier función.
     </li>
     <li>
-      <strong>Higiene fácil (acero inoxidable).</strong> Un gato mayor o enfermo agradece
-      agua impecable; el acero acumula menos biofilm y se limpia mejor. Ver{" "}
+      <strong>Capacidad de sobra.</strong> Si bebe mucho, 2,5 litros o más te evitan
+      sustos. Y deja siempre un cuenco aparte por si se para la bomba.
+    </li>
+    <li>
+      <strong>Higiene fácil (acero inoxidable).</strong> El acero se raya menos que el plástico y se deja limpio con menos esfuerzo. Ver{" "}
       <a href="/fuentes-acero-inoxidable-gatos/">fuentes de acero inoxidable</a
       >.
     </li>
     <li>
-      <strong>Silenciosa.</strong> El estrés le resta interés por beber. Que la bomba
-      baje de 25 dB: <a href="/fuentes-agua-silenciosas-gatos/"
+      <strong>Silenciosa.</strong> Un zumbido nuevo puede bastar para que no se acerque. Busca modelos que declaren 25 dB o menos: <a href="/fuentes-agua-silenciosas-gatos/"
         >fuentes silenciosas</a
       > (y si la tuya hace ruido, mira <a
         href="/como-silenciar-fuente-agua-gatos/">cómo silenciarla</a
       >).
     </li>
     <li>
-      <strong>Accesible para articulaciones mayores.</strong> Plato a baja altura,
-      borde amplio, y colocada donde no tenga que saltar ni subir escaleras.
+      <strong>La app, solo como extra.</strong> La <a
+        href="/productos/petkit-eversweet-max-2-3l/">PETKIT Eversweet Max 2</a
+      > registra cada cuánto bebe y durante cuánto tiempo. Un cambio de hábitos puede ser
+      una pista, pero no te dice los mililitros, que es lo que te pedirá el veterinario.
     </li>
   </ul>
+
+  <h2>Cómo controlar cuánto bebe</h2>
+  <p>
+    En un gato renal o mayor merece la pena medirlo una vez al mes, tres días seguidos,
+    y apuntarlo junto al peso. Solo necesitas una báscula de cocina: <a
+      href="/cuanta-agua-debe-beber-un-gato/#como-medirlo"
+      >aquí está el método, con un ejemplo</a
+    >. Con esa libreta, tu veterinario ve la tendencia y no una impresión.
+  </p>
   <p>
     ¿No sabes por dónde empezar? Nuestra{" "}
     <a href="/mejores-fuentes-agua-para-gatos/"
@@ -159,23 +170,23 @@ const fuentes = [
 
   <h2>Lo que una fuente NO sustituye</h2>
   <p>
-    Combinar fuente con <strong>comida húmeda</strong> (o añadir agua/caldo sin sal
-    a la comida) sigue siendo la mejor forma demostrada de subir la ingesta total.
-    Y si tu gato ya está diagnosticado, la dieta renal, la medicación y los controles
-    los marca tu veterinario: la fuente solo acompaña.
+    La <strong>dieta renal</strong>, la medicación y los controles los marca tu
+    veterinario. Pregúntale si existe versión húmeda de la dieta que le ha puesto: es la forma
+    más directa de que tome más líquido. No cambies de comida ni añadas caldos por tu cuenta,
+    porque la sal y el fósforo importan.
   </p>
 
   <VetDisclaimer />
 
   <h2>Señales de alarma: cuándo ir al veterinario</h2>
   <p>
-    Acude sin demora si tu gato <strong>bebe muchísimo más de lo normal</strong> (por
-    encima de ~100 ml/kg al día), orina mucho más, adelgaza, vomita o está apático.
+    Acude sin demora si tu gato <strong>bebe claramente más que antes</strong> durante varios días, orina mucho más,
+    adelgaza, vomita o está apático.
     Un cambio brusco en el consumo de agua es uno de los primeros avisos de problemas
     renales, diabetes o tiroides. Si además <a
       href="/por-que-mi-gato-no-bebe-agua/">deja de beber por completo</a
     > más de 24 h, es urgente.
   </p>
 
-  <Sources items={fuentes} reviewed="octubre de 2026" />
+  <Sources items={fuentes} reviewed="diciembre de 2026" />
 </GuideLayout>

@@ -7,11 +7,11 @@ export const ENTITIES = {
   acero: {
     type: "material",
     name: "Fuente de acero inoxidable",
-    tagline: "Higiene máxima y cero biofilm.",
+    tagline: "La más fácil de mantener limpia y la que más dura.",
     pros: [
-      "No poroso: no acumula la película viscosa que rechazan los gatos",
+      "No se raya con facilidad: el biofilm se forma igual, pero se va al lavarla",
       "Muy fácil de limpiar; muchas piezas van al lavavajillas",
-      "Duradero y difícil de volcar",
+      "Aguanta años de uso y lavados",
     ],
     cons: ["Precio algo más alto que el plástico", "Los depósitos internos suelen seguir siendo de plástico"],
   },
@@ -21,7 +21,7 @@ export const ENTITIES = {
     tagline: "Barata y ligera, pero exige más mantenimiento.",
     pros: ["La más económica para empezar", "Ligera y con muchos modelos disponibles"],
     cons: [
-      "Poroso: acumula biofilm y puede provocar acné felino",
+      "Se raya con el uso y el biofilm se agarra a los arañazos; se asocia al acné felino",
       "Requiere limpieza más frecuente",
       "Menos duradera",
     ],
@@ -29,40 +29,24 @@ export const ENTITIES = {
   ceramica: {
     type: "material",
     name: "Fuente de cerámica",
-    tagline: "La más higiénica y estable, también la más frágil.",
+    tagline: "Tan fácil de limpiar como el acero y muy estable, pero frágil.",
     pros: ["Superficie esmaltada muy higiénica", "Pesada: no la vuelca el gato", "Estéticamente la más cuidada"],
     cons: ["Frágil ante golpes", "Más cara y con menos recambios genéricos"],
   },
   petkit: {
     type: "marca",
     name: "PETKIT",
-    tagline: "La marca tecnológica: app, bombas inalámbricas y seguimiento del consumo.",
+    tagline: "La marca tecnológica: app, bombas inalámbricas y avisos en el móvil.",
     pros: [
-      "App que registra cuánto bebe el gato: muy útil en gatos mayores o renales",
+      "App con avisos de agua y filtro; en la Max 2 registra también cada cuánto beben",
       "Amplia gama de bombas inalámbricas (sin cable a la vista)",
-      "Acero inoxidable y buena calidad de bomba en su gama alta (Eversweet 3 Pro/Max)",
-      "Marca establecida con recambios oficiales garantizados (filtro 3.0)",
+      "Bandeja de acero inoxidable en su gama alta (Eversweet 3 Pro y Max)",
+      "Marca establecida, con recambios oficiales a la venta (filtro 3.0)",
     ],
     cons: [
       "Precios de medios a altos: es de las marcas más caras",
       "Algunas funciones dependen de la app y de recargar la batería",
       "Sus modelos básicos siguen teniendo el plato de plástico",
-    ],
-  },
-  catit: {
-    type: "marca",
-    name: "Catit",
-    tagline: "Filtración cuidada y ergonomía, de una marca veterana de accesorios felinos.",
-    pros: [
-      "Filtro Triple Action con resina de intercambio iónico: reduce cal (agua dura)",
-      "Marca veterana con recambios oficiales fáciles de encontrar",
-      "Opciones para todos los bolsillos, desde la Flower barata a la PIXI de acero",
-      "Diseños ergonómicos con varias zonas de bebida",
-    ],
-    cons: [
-      "Los filtros oficiales cuestan algo más que los genéricos",
-      "Su modelo de entrada (Flower) es de plástico",
-      "Menos oferta inalámbrica que PETKIT",
     ],
   },
   feelneedy: {
@@ -73,22 +57,22 @@ export const ENTITIES = {
       "Acero inoxidable en varios modelos, a precio de plástico",
       "Gama sin cable con sensor y batería sin disparar el precio",
       "Filtro transparente en varios modelos: ves cuándo cambiarlo sin desmontar",
-      "Muy vendidas y bien valoradas (miles de reseñas)",
+      "Varios tamaños: de 2,8 a 4 L",
     ],
     cons: [
       "Marca genérica: soporte y recambios a largo plazo, un interrogante",
-      "Sin app ni seguimiento del consumo",
+      "Sin app",
       "Cada modelo usa su filtro específico (no intercambiables entre sí)",
     ],
   },
   giotohun: {
     type: "marca",
     name: "GIOTOHUN",
-    tagline: "Acero inoxidable superventas a precio bajo: mucha función por poco dinero.",
+    tagline: "Acero inoxidable a precio bajo: lo esencial por poco dinero.",
     pros: [
       "Acero inoxidable 304 a precio de fuente de plástico",
-      "Ventana de nivel de agua y bomba muy silenciosa (< 25 dB)",
-      "Enorme volumen de ventas: señal de que la bomba aguanta bien el día a día",
+      "Ventana de nivel de agua y menos de 25 dB declarados",
+      "Tiene también una fuente de plástico con dos años de garantía en la bomba",
     ],
     cons: [
       "Marca genérica: el soporte y los recambios a largo plazo son un interrogante",
@@ -103,7 +87,7 @@ export const COMPARISONS = [
     slug: "fuente-acero-vs-plastico-gatos",
     // Contenido de apoyo: "La diferencia clave" (HTML propio) y "Elige X si…".
     intro: [
-      "La diferencia que de verdad importa no es estética: es la <strong>superficie por la que bebe el gato</strong>. El plástico se raya con el uso y en esos microarañazos se agarra el biofilm, la película viscosa de bacterias que da mal sabor al agua y se asocia al <a href=\"/acne-felino-cuencos-plastico/\">acné felino</a>. El acero inoxidable no es poroso, así que se limpia a fondo con agua y jabón. A cambio, el plástico es más barato y suele dejar ver el nivel del agua.",
+      "Lo que cambia entre una y otra es la <strong>superficie por la que bebe el gato</strong>. El plástico se raya con el uso y en esos microarañazos se agarra el biofilm, la película viscosa de bacterias que da mal sabor al agua y se asocia al <a href=\"/acne-felino-cuencos-plastico/\">acné felino</a>. El acero inoxidable apenas se raya, así que el biofilm (que también aparece en acero si no lo lavas) se va con agua y jabón. A cambio, el plástico es más barato y suele dejar ver el nivel del agua.",
       "Ojo con un detalle: muchas fuentes «de acero» solo tienen de acero la bandeja superior, y el depósito y la bomba siguen siendo de plástico. Es normal y no es un problema, porque para la higiene lo que cuenta es la zona en contacto con la boca del gato. Lo que sí conviene mirar es el precio del filtro, que a la larga cuesta más que la propia fuente; lo calculamos en <a href=\"/mejores-fuentes-agua-para-gatos/\">mejores fuentes de agua</a>.",
     ],
     chooseA: ["Vas a usar la fuente durante años y quieres la opción más higiénica.", "Tu gato tiene o ha tenido granitos o puntos negros en la barbilla.", "Prefieres meter las piezas en el lavavajillas en lugar de frotar a mano."],
@@ -117,19 +101,19 @@ export const COMPARISONS = [
     b: "plastico",
     rows: [
       { label: "Higiene / biofilm", a: "Excelente", b: "Regular", winner: "a" },
-      { label: "Acné felino", a: "Baja incidencia", b: "Mayor riesgo", winner: "a" },
+      { label: "Si tu gato tiene acné", a: "Material recomendado", b: "Mejor evitarlo", winner: "a" },
       { label: "Mantenimiento", a: "Fácil", b: "Frecuente", winner: "a" },
       { label: "Durabilidad", a: "Alta", b: "Media", winner: "a" },
       { label: "Precio", a: "Medio", b: "Bajo", winner: "b" },
     ],
     verdict:
-      "Para casi todos los gatos, el acero inoxidable compensa: la higiene y la ausencia de biofilm reducen el riesgo de acné felino y de que el gato deje de beber. El plástico solo tiene sentido como puerta de entrada barata para comprobar si tu gato acepta una fuente.",
+      "Si vas a usarla a diario, el acero compensa: se limpia mejor, dura más y es el material que se suele aconsejar cuando el gato tiene acné en la barbilla. El plástico tiene sentido para comprobar si tu gato acepta una fuente gastando poco, siempre que la laves a menudo y la cambies cuando se raye.",
     cta: { label: "Ver las mejores fuentes de acero", path: "/fuentes-acero-inoxidable-gatos/" },
     subcategory: "fuentes-agua",
     faqs: [
       {
         q: "¿El acero previene el acné felino?",
-        a: "Ayuda mucho. Al no ser poroso, no acumula bacterias en la zona de contacto con la barbilla, que es un factor asociado al acné felino. No es magia: hay que limpiarlo igualmente a menudo.",
+        a: "No está demostrado que lo prevenga: la causa del acné felino no se conoce bien y ningún factor se ha probado como responsable. Sí se sabe que algunos gatos mejoran al pasar del plástico al acero, la cerámica o el vidrio, y es un cambio sin riesgo. En cualquier material, lo que cuenta es lavarlo a menudo.",
       },
       {
         q: "¿Cada cuánto hay que cambiar una fuente de plástico?",
@@ -144,8 +128,8 @@ export const COMPARISONS = [
   {
     slug: "fuente-acero-vs-ceramica-gatos",
     intro: [
-      "Aquí no hay un perdedor claro en higiene: <strong>ni el acero inoxidable ni la cerámica esmaltada son porosos</strong>, así que los dos acumulan poco biofilm y se limpian bien. La decisión se juega en otros terrenos: la cerámica pesa más y es más estable, y el acero aguanta golpes y caídas sin romperse.",
-      "En la práctica pesa otro factor: la oferta. Hay muchos más modelos de acero, con más capacidades, opciones sin cable y recambios fáciles de encontrar; por eso, de momento, todas las fuentes de material «premium» de nuestro catálogo son de acero. Si te encaja ese material, empieza por las <a href=\"/fuentes-acero-inoxidable-gatos/\">fuentes de acero inoxidable</a>.",
+      "Aquí no hay un perdedor claro en higiene: <strong>tanto el acero inoxidable como la cerámica esmaltada tienen una superficie lisa</strong> que apenas se raya, así que el biofilm se quita bien en los dos. La decisión se juega en otros terrenos: la cerámica pesa más y es más estable, y el acero aguanta golpes y caídas sin romperse.",
+      "En la práctica pesa otro factor: la oferta. Hay muchos más modelos de acero, con más capacidades, opciones sin cable y recambios fáciles de encontrar; por eso, de momento, no tenemos ninguna fuente de cerámica analizada. Lo que lees aquí compara los materiales, no modelos concretos. Si te encaja el acero, empieza por las <a href=\"/fuentes-acero-inoxidable-gatos/\">fuentes de acero inoxidable</a>.",
     ],
     chooseA: ["En casa hay niños, otros animales o un gato que juega con todo.", "Quieres más modelos donde elegir, incluidas fuentes sin cable.", "Te importa encontrar recambios de filtro sin complicaciones."],
     chooseB: ["Tu gato empuja o vuelca las fuentes ligeras.", "Priorizas el diseño y la vas a tener a la vista en el salón.", "La fuente va a estar en un sitio fijo, sin riesgo de golpes."],
@@ -171,7 +155,7 @@ export const COMPARISONS = [
     faqs: [
       {
         q: "¿Cuál es más higiénica, acero o cerámica?",
-        a: "Las dos son excelentes: ninguna es porosa, así que apenas acumulan biofilm y son fáciles de mantener limpias. La diferencia real no está en la higiene sino en la durabilidad y en la oferta de modelos y recambios.",
+        a: "Empate: las dos tienen una superficie lisa que se limpia bien, siempre que lo hagas a menudo. La diferencia real no está en la higiene sino en la durabilidad y en la oferta de modelos y recambios.",
       },
       {
         q: "¿La cerámica se rompe con facilidad?",
@@ -190,8 +174,8 @@ export const COMPARISONS = [
   {
     slug: "fuente-plastico-vs-ceramica-gatos",
     intro: [
-      "Es la comparación con la diferencia más clara en higiene. El plástico es el material más barato y ligero, pero se raya con el uso y el biofilm se refugia en esos arañazos; la cerámica esmaltada es lisa y no porosa, y se mantiene limpia con mucho menos esfuerzo. Por eso se suele recomendar para gatos con <a href=\"/acne-felino-cuencos-plastico/\">acné en la barbilla</a>.",
-      "La pega de la cerámica es el precio, la fragilidad y que hay pocos modelos. Si dudas, existe un término medio: el <a href=\"/comparativas/fuente-acero-vs-plastico-gatos/\">acero inoxidable</a> ofrece la misma ventaja higiénica sin el riesgo de que se rompa.",
+      "Es la comparación con la diferencia más clara en higiene. El plástico es el material más barato y ligero, pero se raya con el uso y el biofilm se refugia en esos arañazos; la cerámica esmaltada es lisa y se mantiene limpia con menos esfuerzo. Por eso es uno de los materiales que se aconsejan para gatos con <a href=\"/acne-felino-cuencos-plastico/\">acné en la barbilla</a>.",
+      "La pega de la cerámica es el precio, la fragilidad y que hay pocos modelos (en nuestro catálogo aún no hay ninguno: aquí comparamos materiales, no productos). Si dudas, existe un término medio: el <a href=\"/comparativas/fuente-acero-vs-plastico-gatos/\">acero inoxidable</a> ofrece la misma ventaja higiénica sin el riesgo de que se rompa.",
     ],
     chooseA: ["Quieres comprobar si tu gato usa una fuente antes de gastar más.", "Necesitas una fuente ligera para moverla de sitio o llevarla de viaje.", "Tienes poco presupuesto y puedes lavarla a fondo a menudo."],
     chooseB: ["Tu gato tiene tendencia al acné o a irritaciones en la barbilla.", "Quieres una fuente pesada que no se mueva ni vuelque.", "Buscas una fuente para muchos años y no hay riesgo de golpes."],
@@ -204,20 +188,20 @@ export const COMPARISONS = [
     b: "ceramica",
     rows: [
       { label: "Higiene / biofilm", a: "Regular", b: "Excelente", winner: "b" },
-      { label: "Acné felino", a: "Mayor riesgo", b: "Baja incidencia", winner: "b" },
+      { label: "Si tu gato tiene acné", a: "Mejor evitarlo", b: "Material recomendado", winner: "b" },
       { label: "Peso / estabilidad", a: "Ligera (vuelca)", b: "Pesada (estable)", winner: "b" },
       { label: "Mantenimiento", a: "Frecuente", b: "Fácil", winner: "b" },
       { label: "Durabilidad", a: "Media", b: "Alta salvo golpes", winner: "b" },
       { label: "Precio", a: "Bajo", b: "Medio-alto", winner: "a" },
     ],
     verdict:
-      "La cerámica gana en casi todo lo que importa para la salud del gato: no es porosa, acumula mucho menos biofilm, reduce el riesgo de acné felino y es más estable. El plástico solo tiene una ventaja clara, el precio de entrada, y sirve como puerta barata para comprobar si tu gato acepta una fuente antes de invertir más.",
+      "La cerámica se limpia mejor, no se raya y no se mueve cuando el gato apoya las patas. El plástico tiene a su favor el precio, y por eso sirve para probar si tu gato acepta una fuente. Si ya lo sabes y no hay peligro de golpes, la cerámica es mejor compra; si lo hay, mira una de acero.",
     cta: { label: "Ver las mejores fuentes de agua", path: "/mejores-fuentes-agua-para-gatos/" },
     subcategory: "fuentes-agua",
     faqs: [
       {
         q: "¿La cerámica evita el acné felino?",
-        a: "Ayuda mucho. Al no ser porosa, no acumula en la zona de la barbilla las bacterias que se asocian al acné felino, algo que sí ocurre con el plástico rayado. No es garantía absoluta: sigue haciendo falta limpiarla a menudo.",
+        a: "No hay prueba de que lo evite. El acné felino no tiene una causa única conocida, pero cambiar el plástico por cerámica, vidrio o acero ayuda a algunos gatos y no tiene riesgo. Lávala igual de a menudo.",
       },
       {
         q: "¿Merece la pena pagar más por cerámica frente a plástico?",
@@ -230,73 +214,30 @@ export const COMPARISONS = [
     ],
   },
   {
-    slug: "petkit-vs-catit-fuentes-gatos",
-    intro: [
-      "Son dos de las marcas más conocidas de fuentes para gatos, pero con enfoques distintos. <strong>PETKIT</strong> apuesta por la tecnología: bombas sin cable, sensores y app que registra cuánto bebe tu gato. <strong>Catit</strong> pone el foco en la filtración, con un filtro con resina pensado para el agua dura, y en tener modelos para todos los bolsillos.",
-      "Para ser transparentes: de momento solo tenemos ficha propia de las PETKIT (la <a href=\"/productos/petkit-eversweet-solo-2/\">Eversweet Solo 2</a> y la <a href=\"/productos/petkit-eversweet-max-2-3l/\">Eversweet Max 2</a>). Lo que contamos de Catit sale de sus especificaciones, no de un análisis nuestro de cada modelo.",
-    ],
-    chooseA: ["Tu gato es mayor o tiene problemas renales y quieres saber cuánto bebe.", "Quieres una fuente sin cable que puedas poner en cualquier sitio.", "Valoras una marca grande con recambios oficiales."],
-    chooseB: ["Vives en una zona de agua muy dura y te preocupa la cal.", "Buscas una fuente de entrada barata de una marca conocida.", "No necesitas app ni batería."],
-    seo: {
-      title: "PETKIT vs Catit: qué marca de fuente para gatos elegir",
-      description:
-        "Comparamos PETKIT y Catit en fuentes de agua para gatos: filtración y agua dura, app y seguimiento, opciones sin cable, materiales, recambios y precio.",
-    },
-    a: "petkit",
-    b: "catit",
-    rows: [
-      { label: "Filtrado / agua dura", a: "Carbón + resina", b: "Triple Action con resina", winner: "b" },
-      { label: "App y seguimiento del consumo", a: "Sí (registra cuánto bebe)", b: "No (salvo alertas en PIXI)", winner: "a" },
-      { label: "Opciones sin cable", a: "Amplia gama inalámbrica", b: "Mayormente con cable", winner: "a" },
-      { label: "Material (gama alta)", a: "Acero (Eversweet 3 Pro/Max)", b: "Acero (PIXI)" },
-      { label: "Recambios oficiales", a: "Sí (filtro 3.0)", b: "Sí (Triple Action)" },
-      { label: "Precio de entrada", a: "Medio-alto", b: "Medio (Flower económica)", winner: "b" },
-    ],
-    verdict:
-      "Elige PETKIT si quieres tecnología: bombas sin cable, app y, sobre todo, el seguimiento de cuánto bebe tu gato, muy valioso si es mayor o tiene historial renal. Elige Catit si priorizas la filtración para agua dura (su resina reduce la cal), una marca veterana con recambios fáciles, o una puerta de entrada barata con la Flower. Ambas son marcas sólidas; la decisión es tecnología frente a filtración y precio.",
-    cta: { label: "Ver las mejores fuentes de agua", path: "/mejores-fuentes-agua-para-gatos/" },
-    subcategory: "fuentes-agua",
-    brands: ["PETKIT", "Catit"], // (opcional) para el related por marca, ver nota al final
-    faqs: [
-      {
-        q: "¿PETKIT o Catit para agua dura?",
-        a: "Catit tiene ventaja: su filtro Triple Action incluye resina de intercambio iónico, que reduce el magnesio y el calcio responsables de la cal. PETKIT también filtra bien, pero si vives en zona de agua muy dura, la resina de Catit se nota.",
-      },
-      {
-        q: "¿Merece la pena la app de PETKIT?",
-        a: "Si tu gato es mayor o tiene riesgo renal, mucho: saber cuántas veces bebe al día es un dato que puedes enseñar al veterinario. Para un gato joven y sano, es más un extra cómodo que una necesidad.",
-      },
-      {
-        q: "¿Cuál es más barata?",
-        a: "Catit tiene la entrada más económica con la Flower de plástico. Si comparas modelos de acero de ambas marcas, los precios se acercan, y PETKIT sube más en cuanto añades batería y app.",
-      },
-    ],
-  },
-  {
     slug: "petkit-vs-giotohun-fuentes-gatos",
     intro: [
-      "Es el duelo entre la marca premium y la superventas barata. La <a href=\"/productos/giotohun-acero-inoxidable-22l/\">GIOTOHUN de acero</a> ofrece acero 304, ventana de nivel y una bomba silenciosa por una fracción del precio; las PETKIT añaden app, funcionamiento sin cable y el respaldo de una marca grande.",
-      "La pregunta clave no es cuál es mejor fuente, sino si vas a usar lo que PETKIT cobra de más. Si tu gato es joven y sano y tienes un enchufe cerca, la GIOTOHUN cubre lo esencial. Si necesitas controlar cuánto bebe o quieres una fuente sin cable, la diferencia de precio tiene sentido.",
+      "Son dos formas opuestas de entender una fuente. La <a href=\"/productos/giotohun-acero-inoxidable-22l/\">GIOTOHUN de acero</a> ofrece acero 304, ventana de nivel y menos de 25 dB declarados por una fracción del precio; las PETKIT añaden app, modelos sin cable y el respaldo de una marca grande.",
+      "Pregúntate si vas a usar lo que PETKIT cobra de más. Si tu gato es joven y sano y tienes un enchufe cerca, la GIOTOHUN cubre lo esencial. Si quieres una fuente sin cable o un registro de cada cuánto se acerca a beber (lo tiene la Max 2), la diferencia de precio tiene sentido. Ojo: ninguna app de PETKIT que hayamos visto mide los mililitros.",
     ],
-    chooseA: ["Necesitas datos de consumo para enseñárselos al veterinario.", "Quieres una fuente sin cable.", "Prefieres pagar más a cambio de recambios garantizados a largo plazo."],
+    chooseA: ["Te interesa ver en el móvil si tu gato cambia de costumbres al beber.", "Quieres una fuente sin cable.", "Prefieres pagar más por una marca grande, con más opciones de encontrar recambio dentro de unos años."],
     chooseB: ["Buscas acero inoxidable al mejor precio.", "Tienes un enchufe cerca y no necesitas app.", "Quieres ver el nivel del agua de un vistazo."],
     seo: {
       title: "PETKIT vs GIOTOHUN: ¿merece la pena pagar más?",
       description:
-        "Comparamos la marca premium PETKIT con la superventas de acero GIOTOHUN: precio, app, sin cable, soporte de recambios y fiabilidad. Cuándo compensa cada una.",
+        "PETKIT o GIOTOHUN: qué pagas de más por la app y el modelo sin cable, qué te da la de acero barata y cuándo compensa cada una.",
     },
     a: "petkit",
     b: "giotohun",
     rows: [
       { label: "Precio", a: "Medio-alto", b: "Bajo", winner: "b" },
-      { label: "App y seguimiento", a: "Sí", b: "No", winner: "a" },
+      { label: "App con avisos", a: "Sí", b: "No", winner: "a" },
       { label: "Opciones sin cable", a: "Sí (gama inalámbrica)", b: "No (con cable)", winner: "a" },
       { label: "Soporte y recambios a largo plazo", a: "Marca establecida", b: "Genérica (incierto)", winner: "a" },
       { label: "Ventana de nivel de agua", a: "Según modelo", b: "Sí", winner: "b" },
       { label: "Acero inoxidable 304", a: "En gama alta", b: "Sí", winner: "b" },
     ],
     verdict:
-      "Es el clásico premium contra superventas. GIOTOHUN gana en lo inmediato: acero 304 y buena fuente por muy poco dinero, con un volumen de ventas que respalda su fiabilidad básica. PETKIT justifica el sobreprecio si valoras la app y el seguimiento del consumo, la comodidad sin cable y, sobre todo, el soporte de recambios de una marca establecida, algo que en una marca genérica es un interrogante. Si el presupuesto manda, GIOTOHUN; si quieres funciones y respaldo a largo plazo, PETKIT.",
+      "Con un enchufe cerca y sin interés por la app, compraríamos la GIOTOHUN: acero 304 y ventana de nivel por mucho menos. PETKIT se justifica por dos motivos, el funcionamiento sin cable de la Max 2 y los avisos en el móvil, y por un tercero menos visible: es más probable que dentro de tres años sigas encontrando su filtro.",
     cta: { label: "Ver las mejores fuentes de agua", path: "/mejores-fuentes-agua-para-gatos/" },
     subcategory: "fuentes-agua",
     brands: ["PETKIT", "GIOTOHUN"],
@@ -307,7 +248,7 @@ export const COMPARISONS = [
       },
       {
         q: "¿Es peor una marca genérica como GIOTOHUN?",
-        a: "No en calidad inmediata: su acero 304 y su bomba silenciosa están al nivel. La diferencia está en el largo plazo, donde una marca genérica puede dejar de fabricar el filtro específico que necesitas. Compra recambios con margen si eliges genérica.",
+        a: "Sobre el papel, no: usa acero 304 y declara un ruido parecido. El riesgo está más adelante, porque una marca poco conocida puede dejar de fabricar el filtro que necesita tu modelo. Si la eliges, ten siempre un pack de reserva.",
       },
       {
         q: "¿Los filtros de PETKIT sirven en una GIOTOHUN, o al revés?",
@@ -318,13 +259,13 @@ export const COMPARISONS = [
   {
     slug: "petkit-vs-feelneedy-fuentes-gatos",
     intro: [
-      "Las dos tienen fuentes sin cable con sensor, así que la diferencia está en el resto. <strong>FEELNEEDY</strong> ofrece acero, más capacidad y un filtro transparente por bastante menos dinero, como su <a href=\"/productos/feelneedy-sin-cable-32l/\">fuente sin cable de 3,2 L</a>. <strong>PETKIT</strong> cobra más a cambio de la app que registra cuánto bebe tu gato y del respaldo de una marca establecida, como en la <a href=\"/productos/petkit-eversweet-max-2-3l/\">Eversweet Max 2</a>.",
-      "Si tienes varios gatos o te ausentas a menudo, fíjate en la capacidad: FEELNEEDY llega a 4 L en su modelo sin cable más grande. Si tu gato es mayor o renal, el registro de consumo de PETKIT es la razón de peso para pagar más.",
+      "Las dos tienen fuentes sin cable con sensor, así que la diferencia está en el resto. <strong>FEELNEEDY</strong> ofrece acero, más capacidad y un filtro transparente por bastante menos dinero, como su <a href=\"/productos/feelneedy-sin-cable-32l/\">fuente sin cable de 3,2 L</a>. <strong>PETKIT</strong> cobra más a cambio de una batería más larga, el respaldo de una marca grande y una app que registra cada cuánto beben tus gatos, como en la <a href=\"/productos/petkit-eversweet-max-2-3l/\">Eversweet Max 2</a>.",
+      "Si tienes varios gatos, fíjate en la capacidad: FEELNEEDY llega a 4 L en su modelo sin cable más grande. El registro de PETKIT puede avisarte de un cambio de hábitos en un gato mayor, pero solo cuenta visitas y duración. Para saber cuánto bebe de verdad hay que <a href=\"/cuanta-agua-debe-beber-un-gato/#como-medirlo\">medirlo en casa</a>, y eso se puede hacer con cualquier fuente o cuenco.",
     ],
-    chooseA: ["Quieres saber cuántas veces bebe tu gato al día.", "Valoras el soporte de una marca grande a largo plazo.", "Te encaja una fuente premium con app y sensor."],
+    chooseA: ["Quieres ver en el móvil cada cuánto se acerca a beber (Max 2).", "Valoras el soporte de una marca grande a largo plazo.", "Te encaja una fuente premium con app y sensor."],
     chooseB: ["Quieres acero y sin cable gastando menos.", "Necesitas más capacidad (hasta 4 L).", "Te gusta ver el filtro sin desmontar la fuente."],
     seo: {
-      title: "PETKIT vs FEELNEEDY: fuente premium o acero barato",
+      title: "PETKIT vs FEELNEEDY: qué fuente sin cable compensa",
       description:
         "PETKIT o FEELNEEDY: comparamos app, versiones sin cable, acero, capacidad, recambios y precio de sus fuentes para gatos. Cuándo compensa cada marca.",
     },
@@ -332,7 +273,7 @@ export const COMPARISONS = [
     b: "feelneedy",
     rows: [
       { label: "Precio", a: "Medio-alto", b: "Bajo-medio", winner: "b" },
-      { label: "App y seguimiento del consumo", a: "Sí (registra cuánto bebe)", b: "No", winner: "a" },
+      { label: "App", a: "Sí (visitas y duración en la Max 2)", b: "No", winner: "a" },
       { label: "Sin cable con sensor", a: "Sí", b: "Sí" },
       { label: "Acero inoxidable accesible", a: "Solo en gama alta", b: "Sí (varios modelos)", winner: "b" },
       { label: "Capacidad máxima", a: "Hasta 3 L (Max 2)", b: "Hasta 4 L", winner: "b" },
@@ -340,7 +281,7 @@ export const COMPARISONS = [
       { label: "Soporte y recambios a largo plazo", a: "Marca establecida", b: "Genérica (incierto)", winner: "a" },
     ],
     verdict:
-      "Es premium-tech contra acero-barato. FEELNEEDY gana en lo inmediato: acero inoxidable y sin cable por bastante menos dinero, con más capacidad y el detalle práctico del filtro transparente. PETKIT justifica el sobreprecio si valoras la app y el seguimiento de cuánto bebe tu gato (muy útil si es mayor o renal) y el respaldo de recambios de una marca establecida, algo que en una genérica es un interrogante. Si manda el presupuesto, FEELNEEDY; si quieres datos de consumo y soporte a largo plazo, PETKIT.",
+      "Para la mayoría elegiríamos la FEELNEEDY sin cable de 3,2 L: acero, sensor y filtro a la vista por cerca de la mitad de lo que cuesta la Max 2. La PETKIT compensa si vas a usar la app y quieres recargar la batería lo menos posible. En una marca poco conocida, compra un pack de filtros de reserva.",
     cta: { label: "Ver las mejores fuentes de agua", path: "/mejores-fuentes-agua-para-gatos/" },
     subcategory: "fuentes-agua",
     brands: ["PETKIT", "FEELNEEDY"],
@@ -351,11 +292,11 @@ export const COMPARISONS = [
       },
       {
         q: "¿Merece la pena la app de PETKIT frente a una FEELNEEDY sin app?",
-        a: "Si tu gato es mayor o tiene riesgo renal, mucho: saber cuántas veces bebe al día es un dato que puedes enseñar al veterinario. Para un gato joven y sano, es un extra cómodo más que una necesidad, y ahí FEELNEEDY cumple por menos.",
+        a: "Solo si la vas a mirar. En la Max 2 ves con qué frecuencia y durante cuánto tiempo beben, y un cambio brusco puede ser una pista útil para el veterinario. No ves mililitros, y con varios gatos no consta que sepa cuál ha bebido. Para un gato joven y sano es un extra, no un motivo de compra.",
       },
       {
         q: "¿Es fiable una marca genérica como FEELNEEDY?",
-        a: "En calidad inmediata sí: su acero y sus bombas están al nivel y acumulan miles de reseñas. El interrogante es el largo plazo, donde una genérica puede dejar de fabricar el filtro específico de tu modelo. Compra recambios con margen si eliges FEELNEEDY.",
+        a: "No tenemos datos propios de averías, así que no podemos asegurarlo. Lo que sí vemos es que saca versiones nuevas con frecuencia (la de 2,8 L ya tiene sustituta) y que cada modelo gasta un filtro distinto. Compra recambios con margen si la eliges.",
       },
     ],
   },

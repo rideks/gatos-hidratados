@@ -1,13 +1,11 @@
 ---
 import ProductImage from "./ProductImage.astro";
 import ProductBadges from "./ProductBadges.astro";
-import ProsCons from "./ProsCons.astro";
-import SpecTable from "./SpecTable.astro";
 import AffiliateButton from "./AffiliateButton.astro";
 import StarRating from "./StarRating.astro";
 import { getMainImage, formatEUR } from "../utils/product.js";
 import { getPros, getCons } from "../utils/product.js";
-import { Target } from "lucide-react";
+import { Target, Check, X } from "lucide-react";
 
 const { product: p, rank } = Astro.props;
 const img = getMainImage(p);
@@ -45,7 +43,7 @@ const medalCls =
         href={`/productos/${p.slug}/`}
         class="block w-20 h-20 rounded-lg overflow-hidden border border-brand-200 bg-paper-200"
       >
-        <ProductImage src={img} alt={p.name} pawSize="w-8 h-8" />
+        <ProductImage src={img} slug={p.slug} alt={p.name} />
       </a>
     </div>
 
@@ -88,28 +86,37 @@ const medalCls =
     </div>
   </div>
 
-  {
-    p.dynamicReview && (
-      <p class="text-ink-700 mt-4 leading-relaxed">{p.dynamicReview}</p>
-    )
-  }
+  <!-- Resumen. La opinión completa, la ficha técnica y todos los pros y contras
+       están SOLO en la ficha: repetirlos aquí hacía casi iguales varias páginas. -->
+  <ul class="mt-4 space-y-2 text-sm text-ink-700">
+    {
+      getPros(p)
+        .slice(0, 2)
+        .map((t) => (
+          <li class="flex gap-2">
+            <Check className="w-4 h-4 text-brand-600 mt-0.5 shrink-0" />
+            <span>{t}</span>
+          </li>
+        ))
+    }
+    {
+      getCons(p)
+        .slice(0, 1)
+        .map((t) => (
+          <li class="flex gap-2">
+            <X className="w-4 h-4 text-red-500 mt-0.5 shrink-0" />
+            <span>{t}</span>
+          </li>
+        ))
+    }
+  </ul>
 
-  <div class="mt-4"><ProsCons pros={getPros(p)} cons={getCons(p)} /></div>
-
-  <div class="mt-5 grid md:grid-cols-2 gap-4 items-start">
-    <SpecTable specs={p.specs} />
-    <div class="md:pt-1">
-      <AffiliateButton
-        href={p.amazonUrl}
-        productName={p.name}
-        location="ficha"
-        full={true}
-      />
-      <a
-        href={`/productos/${p.slug}/`}
-        class="block text-center text-sm font-semibold text-brand-700 hover:text-brand-800 mt-3"
-        >Ver análisis completo →</a
-      >
-    </div>
+  <div class="mt-5 flex flex-wrap items-center gap-x-5 gap-y-3">
+    <AffiliateButton href={p.amazonUrl} productName={p.name} location="ficha" />
+    <a
+      href={`/productos/${p.slug}/`}
+      class="inline-flex items-center min-h-11 text-sm font-semibold text-brand-700 hover:text-brand-800"
+      >Leer el análisis<span class="sr-only"> de {p.name}</span> →</a
+    >
   </div>
 </article>
