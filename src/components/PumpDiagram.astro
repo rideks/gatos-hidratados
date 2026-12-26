@@ -1,68 +1,207 @@
 ---
 // Dibujo propio: despiece de la bomba sumergible que llevan casi todas las
 // fuentes. Los números remiten a la lista de debajo (texto real, no en el SVG).
+//
+// Al cargar se ve entera y despiezada, también sin JavaScript. El botón la monta
+// y la abre paso a paso: el script solo cambia `data-paso` y el texto, y el CSS
+// mueve las piezas. No se anima nada hasta que lo pide el lector.
 const piezas = [
   ["Rejilla o esponja", "Frena el pelo. Si está tapada, el chorro baja."],
   ["Tapa", "Sale tirando o girando un poco. No lleva tornillos en la mayoría de modelos."],
   ["Rotor: un imán con aspas", "Se saca con los dedos. El pelo se enrolla en el eje."],
   ["Hueco del rotor", "Aquí se quedan la baba y la cal que frenan el imán."],
 ];
+// El paso N mueve la pieza N. El 0 es la bomba montada y el 5, montada y limpia.
+const pasos = [
+  ["Desenchufa la fuente", "Y saca la bomba del agua. Así se ve montada."],
+  ["Quita la rejilla o la esponja", "Enjuágala bajo el grifo hasta que no suelte pelo."],
+  ["Quita la tapa", "Tira de ella o gírala un poco. Detrás aparecen las aspas."],
+  ["Saca el rotor", "Tira de las aspas con los dedos y quita el pelo enrollado en el eje."],
+  ["Limpia el hueco", "Con un bastoncillo o un cepillo interdental. Si hay cal, primero un remojo en vinagre de 15 a 30 minutos, y aclara bien."],
+  ["Vuelve a montarla", "En orden inverso: rotor, tapa y rejilla. Notarás que el imán tira del rotor hacia dentro. Llena la fuente por encima del mínimo antes de enchufarla."],
+];
 const L = { stroke: "#33423b", "stroke-width": 3, "stroke-linejoin": "round", "stroke-linecap": "round" };
 ---
 
-<figure class="not-prose card my-8 p-5 sm:p-6">
-  <figcaption class="font-display font-semibold text-ink text-xl leading-snug">La bomba se abre: estas son sus piezas</figcaption>
-  <svg viewBox="24 22 592 186" class="w-full h-auto mt-4" role="img" aria-label="Despiece de una bomba de fuente: rejilla, tapa, rotor con aspas y cuerpo con el hueco donde gira el rotor.">
-    <line x1="112" y1="125" x2="446" y2="125" stroke="#8a7f6d" stroke-width="2" stroke-dasharray="5 6"></line>
+<figure class="bomba not-prose card my-8 p-5 sm:p-6" data-bomba>
+  <figcaption class="font-display font-semibold text-ink text-xl leading-snug text-balance">La bomba se abre: estas son sus piezas</figcaption>
+  <svg viewBox="24 4 592 206" class="w-full h-auto mt-3" role="img" aria-label="Despiece de una bomba de fuente: rejilla, tapa, rotor con aspas y cuerpo con el hueco donde gira el rotor.">
+    <defs>
+      <!-- Lo que pasa de la boca del cuerpo solo se ve por el agujero: así el rotor «entra». -->
+      <clipPath id="bomba-boca">
+        <rect x="0" y="0" width="452" height="220"></rect>
+        <ellipse cx="452" cy="125" rx="12" ry="28"></ellipse>
+      </clipPath>
+    </defs>
 
-    <g {...L} fill="#fdfcf9">
-      <rect x="44" y="80" width="66" height="90" rx="12"></rect>
-      <path d="M60 96V154M77 96V154M94 96V154" fill="none"></path>
-    </g>
+    <g class="camara">
+      <line class="eje" x1="112" y1="125" x2="446" y2="125" stroke="#8a7f6d" stroke-width="2" stroke-dasharray="5 6"></line>
 
-    <g {...L}>
-      <path d="M176 79h16a22 46 0 0 1 0 92h-16z" fill="#e4e0d6"></path>
-      <ellipse cx="176" cy="125" rx="22" ry="46" fill="#fdfcf9"></ellipse>
-      <ellipse cx="176" cy="125" rx="9" ry="19" fill="#33423b"></ellipse>
-    </g>
+      <path class="agua" d="M505 38V20M505 38C503 14 482 8 474 26M505 38c2-24 23-30 31-12" fill="none" stroke="#4f9fb5" stroke-width="5" stroke-linecap="round"></path>
 
-    <g {...L}>
-      <line x1="262" y1="125" x2="400" y2="125"></line>
-      <path d="M312 104h64a10 21 0 0 1 0 42h-64z" fill="#6f7976"></path>
-      <ellipse cx="312" cy="125" rx="10" ry="21" fill="#89938f"></ellipse>
-      <path d="M296 125C280 112 280 88 296 78c8 14 8 34 0 47ZM296 125c-16 13-16 37 0 47 8-14 8-34 0-47Z" fill="#fdfcf9"></path>
-      <path d="M296 125c12-10 22-24 18-38M296 125c12 10 22 24 18 38" fill="none"></path>
-    </g>
-    <path d="M330 100c4 14-4 32 2 50M341 100c-4 16 5 34 0 50" fill="none" stroke="#c2761f" stroke-width="3" stroke-linecap="round"></path>
+      <g {...L}>
+        <path d="M486 72V40h38v32" fill="#fdfcf9"></path>
+        <path d="M452 72h112q18 0 18 18v70q0 18-18 18H452z" fill="#fdfcf9"></path>
+        <ellipse cx="452" cy="125" rx="20" ry="53" fill="#e4e0d6"></ellipse>
+        <ellipse cx="452" cy="125" rx="12" ry="28" fill="#33423b"></ellipse>
+        <path d="M582 150c18 0 14 34 30 34" fill="none"></path>
+      </g>
+      <path class="sucio" d="M447 141q5 9 10 1q-2 9-5 10q-4-2-5-11Z" fill="#e7a556" stroke="#c2761f" stroke-width="2"></path>
 
-    <g {...L}>
-      <path d="M486 72V40h38v32" fill="#fdfcf9"></path>
-      <path d="M452 72h112q18 0 18 18v70q0 18-18 18H452z" fill="#fdfcf9"></path>
-      <ellipse cx="452" cy="125" rx="20" ry="53" fill="#e4e0d6"></ellipse>
-      <ellipse cx="452" cy="125" rx="12" ry="28" fill="#33423b"></ellipse>
-      <path d="M582 150c18 0 14 34 30 34" fill="none"></path>
-    </g>
-    <path d="M447 141q5 9 10 1q-2 9-5 10q-4-2-5-11Z" fill="#e7a556" stroke="#c2761f" stroke-width="2"></path>
+      <g clip-path="url(#bomba-boca)">
+        <g class="rotor">
+          <g {...L}>
+            <line x1="262" y1="125" x2="400" y2="125"></line>
+            <path d="M312 104h64a10 21 0 0 1 0 42h-64z" fill="#6f7976"></path>
+            <ellipse cx="312" cy="125" rx="10" ry="21" fill="#89938f"></ellipse>
+            <path d="M296 125C280 112 280 88 296 78c8 14 8 34 0 47ZM296 125c-16 13-16 37 0 47 8-14 8-34 0-47Z" fill="#fdfcf9"></path>
+            <path d="M296 125c12-10 22-24 18-38M296 125c12 10 22 24 18 38" fill="none"></path>
+          </g>
+          <path class="sucio" d="M330 100c4 14-4 32 2 50M341 100c-4 16 5 34 0 50" fill="none" stroke="#c2761f" stroke-width="3" stroke-linecap="round"></path>
+        </g>
+      </g>
 
-    <g font-family="JetBrains Mono Variable, monospace" font-size="17" font-weight="600" text-anchor="middle" fill="#fff">
-      {[[77, 52], [184, 52], [330, 52], [420, 52]].map(([x, y], i) => (
-        <>
-          <circle cx={x} cy={y} r="15" fill="#1f5641" />
-          <text x={x} y={y + 6}>{i + 1}</text>
-        </>
-      ))}
+      <g class="bastoncillo" stroke-linecap="round">
+        <path d="M368 187 444 134" stroke="#33423b" stroke-width="6"></path>
+        <path d="M368 187 444 134" stroke="#fdfcf9" stroke-width="2.5"></path>
+        <path d="M436 139.5 449 130.5" stroke="#33423b" stroke-width="15"></path>
+        <path d="M436 139.5 449 130.5" stroke="#fdfcf9" stroke-width="10"></path>
+      </g>
+
+      <g class="tapa" {...L}>
+        <path d="M176 79h16a22 46 0 0 1 0 92h-16z" fill="#e4e0d6"></path>
+        <ellipse cx="176" cy="125" rx="22" ry="46" fill="#fdfcf9"></ellipse>
+        <ellipse cx="176" cy="125" rx="9" ry="19" fill="#33423b"></ellipse>
+      </g>
+
+      <g class="rejilla" {...L} fill="#fdfcf9">
+        <rect x="44" y="80" width="66" height="90" rx="12"></rect>
+        <path d="M60 96V154M77 96V154M94 96V154" fill="none"></path>
+      </g>
+
+      <g font-family="JetBrains Mono Variable, monospace" font-size="17" font-weight="600" text-anchor="middle" fill="#fff">
+        {[[77, 52], [184, 52], [330, 52], [420, 52]].map(([x, y], i) => (
+          <g class={`num n${i + 1}`}>
+            {i === 3 && <path d="M430 63 446 96" stroke="#1f5641" stroke-width="2" />}
+            <circle cx={x} cy={y} r="15" fill="#1f5641" />
+            <text x={x} y={y + 6}>{i + 1}</text>
+          </g>
+        ))}
+      </g>
     </g>
-    <path d="M430 63 446 96" stroke="#1f5641" stroke-width="2"></path>
   </svg>
-  <ol class="grid sm:grid-cols-2 gap-x-6 gap-y-3 mt-5 text-sm">
-    {
-      piezas.map(([t, d], i) => (
-        <li class="flex gap-3">
-          <span class="u-data shrink-0 inline-flex items-center justify-center w-6 h-6 rounded-full bg-brand-700 text-white text-xs font-semibold" aria-hidden="true">{i + 1}</span>
-          <span><strong class="text-ink">{t}.</strong> <span class="text-ink-700">{d}</span></span>
-        </li>
-      ))
-    }
-  </ol>
+
+  <div class="mandos mt-4 flex items-center justify-between gap-3">
+    <span class="pista text-sm text-ink-500">{pasos.length - 1} pasos</span>
+    <button type="button" class="atras btn btn-ghost min-h-11" data-atras hidden>Atrás</button>
+    <button type="button" class="btn btn-accent min-h-11" data-sigue>Ver cómo se desmonta</button>
+  </div>
+  <noscript><style is:inline>.mandos { display: none !important; }</style></noscript>
+
+  <div class="paso-texto" aria-live="polite" data-texto></div>
+  {pasos.map(([t, d], i) => (
+    <template data-paso-n={i}>
+      <p class="u-data text-xs font-semibold text-brand-700">{i === 0 ? "Antes de empezar" : `Paso ${i} de ${pasos.length - 1}`}</p>
+      <p class="font-display font-semibold text-ink text-lg leading-snug mt-1">{t}</p>
+      <p class="text-ink-700 leading-relaxed mt-1">{d}</p>
+    </template>
+  ))}
+
+  <div class="leyenda">
+    <ol class="grid sm:grid-cols-2 gap-x-6 gap-y-3 mt-5 text-sm">
+      {
+        piezas.map(([t, d], i) => (
+          <li class="flex gap-3">
+            <span class="u-data shrink-0 inline-flex items-center justify-center w-6 h-6 rounded-full bg-brand-700 text-white text-xs font-semibold" aria-hidden="true">{i + 1}</span>
+            <span><strong class="text-ink">{t}.</strong> <span class="text-ink-700">{d}</span></span>
+          </li>
+        ))
+      }
+    </ol>
+  </div>
   <p class="text-xs text-ink-500 mt-4">En naranja, el pelo y la suciedad. La forma cambia de un modelo a otro: si la tuya no cede, mira el manual antes de forzarla.</p>
 </figure>
+
+<script>
+  const ULTIMO = 5;
+  document.querySelectorAll<HTMLElement>("[data-bomba]").forEach((f) => {
+    const sigue = f.querySelector<HTMLButtonElement>("[data-sigue]")!;
+    const atras = f.querySelector<HTMLButtonElement>("[data-atras]")!;
+    const texto = f.querySelector<HTMLElement>("[data-texto]")!;
+    let paso = -1; // -1: todas las piezas a la vista, como al cargar
+
+    const ir = (n: number) => {
+      // Al montarla entera, las piezas entran por orden y no todas a la vez.
+      f.toggleAttribute("data-cascada", (paso === -1 && n === 0) || n === ULTIMO);
+      paso = n;
+      if (n < 0) delete f.dataset.paso;
+      else f.dataset.paso = String(n);
+      const t = f.querySelector<HTMLTemplateElement>(`template[data-paso-n="${n}"]`);
+      texto.replaceChildren(...(t ? [t.content.cloneNode(true)] : []));
+      if (n < 0 && document.activeElement === atras) sigue.focus();
+      atras.hidden = n < 0;
+      sigue.textContent = n < 0 ? "Ver cómo se desmonta" : n === ULTIMO ? "Ver todas las piezas" : "Siguiente";
+    };
+    sigue.addEventListener("click", () => ir(paso === ULTIMO ? -1 : paso + 1));
+    atras.addEventListener("click", () => ir(paso - 1));
+  });
+</script>
+
+<style>
+  /* --a, --b, --c: cuánto entra cada pieza en el cuerpo (0 = separada).
+     --x, --y, --z: encuadre. */
+  .camara { transform: translate(var(--x, 0px), var(--y, 0px)) scale(var(--z, 1)); }
+  .rejilla { transform: translateX(var(--a, 0px)); }
+  .tapa { transform: translateX(var(--b, 0px)); }
+  .rotor { transform: translateX(var(--c, 0px)); }
+  .bastoncillo { opacity: 0; transform: translate(-34px, 24px); }
+  .agua { opacity: 0; }
+
+  .bomba:is([data-paso="0"], [data-paso="5"]) {
+    --a: 330px; --b: 250px; --c: 142px;
+    --x: -232px; --y: -2px; --z: 1.12;
+  }
+  .bomba[data-paso="1"] { --b: 250px; --c: 142px; }
+  .bomba[data-paso="2"] { --c: 142px; }
+  /* Se acerca al rotor y al hueco, que en el móvil quedaban pequeños. */
+  .bomba:is([data-paso="3"], [data-paso="4"]) { --x: -158px; --y: -40px; --z: 1.25; }
+
+  .bomba:is([data-paso="0"], [data-paso="5"]) .eje { opacity: 0; }
+  .bomba:is([data-paso="4"], [data-paso="5"]) .sucio { opacity: 0; }
+  .bomba[data-paso="4"] .bastoncillo { opacity: 1; transform: none; }
+  .bomba[data-paso="5"] .agua { opacity: 1; }
+
+  /* Números: los de las piezas que ya han salido, y más fuerte el del paso. */
+  .bomba[data-paso] .num { opacity: 0; }
+  .bomba:is([data-paso="2"], [data-paso="3"], [data-paso="4"]) .n1,
+  .bomba:is([data-paso="3"], [data-paso="4"]) .n2,
+  .bomba[data-paso="4"] .n3 { opacity: 0.35; }
+  .bomba[data-paso="1"] .n1,
+  .bomba[data-paso="2"] .n2,
+  .bomba[data-paso="3"] .n3,
+  .bomba[data-paso="4"] .n4 { opacity: 1; }
+
+  .bomba[data-paso] :is(.leyenda, .pista) { display: none; }
+  .bomba[data-paso] .paso-texto { margin-top: 1.25rem; min-height: 9.75rem; }
+  .atras[hidden] { display: none; }
+
+  @media (min-width: 640px) {
+    .bomba[data-paso] .paso-texto { min-height: 6.75rem; }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .camara, .rejilla, .tapa, .rotor { transition: transform 0.7s cubic-bezier(0.3, 0.7, 0.2, 1); }
+    .num, .eje { transition: opacity 0.35s; }
+    .bastoncillo { transition: opacity 0.3s, transform 0.5s ease-out; }
+    .bomba[data-paso="4"] .sucio { transition: opacity 0.6s 1s; }
+    .bomba[data-paso="4"] .bastoncillo { animation: frotar 0.35s ease-in-out 0.5s 4 alternate; }
+    .bomba[data-cascada] .tapa { transition-delay: 0.3s; }
+    .bomba[data-cascada] .rejilla { transition-delay: 0.6s; }
+    .bomba[data-cascada] .camara { transition-delay: 0.75s; }
+    .bomba[data-paso="5"] .agua { transition: opacity 0.5s 1.5s; }
+  }
+
+  @keyframes frotar {
+    to { transform: translate(-9px, 6px); }
+  }
+</style>
