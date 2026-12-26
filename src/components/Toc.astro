@@ -1,0 +1,38 @@
+---
+// «En esta guía»: desplegable en móvil, columna fija en escritorio.
+// Los enlaces salen de los <h2> de la página (utils/toc.js).
+const { items = [], modo = "movil", title = "En esta guía" } = Astro.props;
+---
+
+{
+  modo === "movil" ? (
+    <details class="toc lg:hidden mt-6 rounded-xl border border-line bg-surface">
+      <summary class="flex items-center justify-between gap-3 min-h-12 px-4 cursor-pointer font-semibold text-ink">
+        <span>{title} <span class="text-ink-500 font-normal">· {items.length} apartados</span></span>
+        <svg class="flecha w-4 h-4 text-brand-600 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
+      </summary>
+      <nav aria-label={title}>
+        <ol class="border-t border-line px-4 py-2">
+          {items.map((i) => (
+            <li><a href={`#${i.id}`} class="flex items-center min-h-11 text-brand-700 font-medium leading-snug">{i.titulo}</a></li>
+          ))}
+        </ol>
+      </nav>
+    </details>
+  ) : (
+    <nav aria-label={title} class="toc hidden lg:block sticky top-24 max-h-[calc(100vh-8rem)] overflow-y-auto">
+      <p class="font-semibold text-ink text-sm">{title}</p>
+      <ol class="mt-3 border-l border-line text-sm">
+        {items.map((i) => (
+          <li><a href={`#${i.id}`} class="block -ml-px border-l-2 border-transparent pl-4 py-1.5 leading-snug text-ink-700 hover:border-brand-600 hover:text-brand-700 transition-colors">{i.titulo}</a></li>
+        ))}
+      </ol>
+    </nav>
+  )
+}
+
+<style>
+  summary { list-style: none; }
+  summary::-webkit-details-marker { display: none; }
+  details[open] .flecha { transform: rotate(180deg); }
+</style>

@@ -1,5 +1,7 @@
 ---
 import GuideLayout from "../components/GuideLayout.astro";
+import OwnersNote from "../components/OwnersNote.astro";
+import WaterLevelDiagram from "../components/WaterLevelDiagram.astro";
 import KeyFacts from "../components/KeyFacts.astro";
 const seo = {
   title: "La fuente de agua de mi gato hace ruido: cómo silenciarla",
@@ -106,6 +108,11 @@ const howto = {
         <td data-label="Qué hacer">Rellenar por encima del mínimo</td>
       </tr>
       <tr>
+        <td><strong>Ruido a aire justo después de limpiarla</strong></td>
+        <td data-label="Lo más probable">Ha quedado una burbuja dentro</td>
+        <td data-label="Qué hacer">Tapar la salida con el dedo unos segundos</td>
+      </tr>
+      <tr>
         <td><strong>Zumbido continuo que ha ido a más</strong></td>
         <td data-label="Lo más probable">Pelo o cal en el rotor</td>
         <td data-label="Qué hacer">Abrir y limpiar la bomba</td>
@@ -127,6 +134,13 @@ const howto = {
       </tr>
     </tbody>
   </table>
+  <WaterLevelDiagram />
+  <OwnersNote>
+    <p>
+      El nivel bajo es, con diferencia, la causa que más se repite: 48 compradores cuentan que su fuente
+      empieza a sonar cuando baja el agua. Varios lo usan como aviso para rellenarla.
+    </p>
+  </OwnersNote>
   <p>Las tres causas más comunes, con algo más de detalle:</p>
   <ul>
     <li>
@@ -159,7 +173,8 @@ const howto = {
     <li>
       <strong>Asienta la bomba y estabiliza la base.</strong> Encájala a fondo, pega
       las ventosas y coloca la fuente en una superficie lisa y estable, lejos de metales
-      huecos.
+      huecos. Si aún vibra, una lámina fina de espuma o goma entre la bomba y el fondo suele
+      bastar; es un truco que cuentan varios dueños.
     </li>
     <li>
       <strong>Baja el caudal.</strong> Si tu modelo tiene modos de flujo, prueba el

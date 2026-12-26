@@ -1,0 +1,29 @@
+---
+// «Lo que cuentan los dueños»: dato del estudio de opiniones dentro de una guía.
+// Va separado del consejo para que se vea qué es experiencia ajena y qué no.
+import { MessagesSquare } from "lucide-react";
+import { ESTUDIO } from "../data/opinionesFuentes.js";
+const { title = "Lo que cuentan los dueños", link = true } = Astro.props;
+---
+
+<aside class="not-prose my-8 rounded-xl border border-honey-400/60 bg-honey-50/60 p-5">
+  <p class="flex items-center gap-2 font-display font-semibold text-ink text-lg">
+    <MessagesSquare className="w-5 h-5 text-honey-700 shrink-0" /> {title}
+  </p>
+  <div class="owners-note mt-2 text-ink-700 leading-relaxed"><slot /></div>
+  {
+    link && (
+      <p class="mt-3 text-sm">
+        <a href={ESTUDIO.path} class="font-semibold text-brand-700 underline decoration-brand-300 underline-offset-2 hover:text-brand-800">
+          {`Ver el análisis de ${ESTUDIO.total} opiniones`}
+        </a>
+      </p>
+    )
+  }
+</aside>
+
+<style is:global>
+  .owners-note p + p { margin-top: 0.6rem; }
+  .owners-note ul { list-style: disc; padding-left: 1.2rem; margin-top: 0.4rem; }
+  .owners-note li { margin-top: 0.25rem; }
+</style>

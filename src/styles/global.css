@@ -78,6 +78,11 @@ body {
   margin: 0;
   width: 100%;
   min-height: 100%;
+}
+
+/* Solo en html: si body también lo lleva, se convierte en otro contenedor de
+   scroll y deja de funcionar todo lo «sticky» (cabecera, filtros, índice). */
+html {
   overflow-x: hidden;
 }
 
@@ -228,6 +233,20 @@ h3,
   }
 }
 
+/* Titulares sin palabras huérfanas y párrafos sin una sola palabra al final. */
+@layer base {
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  p,
+  li {
+    text-wrap: pretty;
+  }
+}
+
 ::selection {
   background: var(--color-brand-200);
 }
@@ -256,12 +275,14 @@ h3,
   line-height: 1.75;
 }
 
-.prose :is(h2, h3) {
+/* Sin tocar lo que va en bloques .not-prose (tarjetas, herramientas…). */
+.prose :is(h2, h3):not(.not-prose *) {
   font-family: var(--font-display);
   letter-spacing: -0.005em;
+  scroll-margin-top: 1rem;
 }
 
-.prose h2 {
+.prose h2:not(.not-prose *) {
   margin-top: 2.4em;
 }
 
