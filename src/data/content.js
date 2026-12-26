@@ -14,6 +14,8 @@ export const CONTENT_INDEX = [
   { path: "/filtros-recambio-fuentes-gatos/", updatedAt: "2026-12-26T00:00:00.000Z" },
 
   // Guías
+  { path: "/opiniones-fuentes-agua-gatos/", updatedAt: "2026-12-26T00:00:00.000Z" },
+  { path: "/dureza-agua-fuente-gatos/", updatedAt: "2026-12-26T00:00:00.000Z" },
   { path: "/como-limpiar-fuente-agua-gatos/", updatedAt: "2026-12-26T00:00:00.000Z" },
   { path: "/como-silenciar-fuente-agua-gatos/", updatedAt: "2026-12-26T00:00:00.000Z" },
   { path: "/cada-cuanto-cambiar-filtro-fuente-gato/", updatedAt: "2026-12-26T00:00:00.000Z" },

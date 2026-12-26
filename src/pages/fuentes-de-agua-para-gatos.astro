@@ -9,6 +9,13 @@ import ProductCard from "../components/ProductCard.astro";
 import TrustBanner from "../components/TrustBanner.astro";
 import BadgeLegend from "../components/BadgeLegend.astro";
 import Schema from "../components/Schema.astro";
+import FaqList from "../components/FaqList.astro";
+import FountainFinder from "../components/react/FountainFinder.jsx";
+import { toFinder } from "../utils/finder.js";
+import { shortName } from "../utils/names.js";
+import { getEditorialScore } from "../data/EditorialScores.js";
+import { PRODUCT_TAGS } from "../data/productTags.js";
+import { ESTUDIO, pct } from "../data/opinionesFuentes.js";
 import { getBySubcategory } from "../data/ProductData.js";
 import { sortByScore } from "../utils/ranking.js";
 import { SITE } from "../config/site.js";
@@ -23,11 +30,15 @@ import {
   VolumeX,
   BatteryCharging,
   Filter,
+  PiggyBank,
   Sparkles,
-  ArrowRight,
+  MessagesSquare,
 } from "lucide-react";
 
 const products = sortByScore(getBySubcategory("fuentes-agua"));
+const paraElegir = products.map((p) =>
+  toFinder(p, { nota: getEditorialScore(p.slug)?.rating ?? null, nombre: shortName(p), tags: PRODUCT_TAGS }),
+);
 const canonical = "/fuentes-de-agua-para-gatos/";
 const url = new URL(canonical, SITE.url).href;
 
@@ -38,36 +49,12 @@ const breadcrumbs = [
 ];
 
 const rutas = [
-  {
-    icon: Sparkles,
-    title: "Mejores fuentes 2026",
-    desc: "Todas las que hemos analizado, con su nota y cuál elegir en cada caso.",
-    href: "/mejores-fuentes-agua-para-gatos/",
-  },
-  {
-    icon: Droplets,
-    title: "De acero inoxidable",
-    desc: "Qué parte es de acero en cada una y cuáles van al lavavajillas.",
-    href: "/fuentes-acero-inoxidable-gatos/",
-  },
-  {
-    icon: VolumeX,
-    title: "Silenciosas",
-    desc: "Ordenadas por los decibelios que declara cada fabricante.",
-    href: "/fuentes-agua-silenciosas-gatos/",
-  },
-  {
-    icon: Filter,
-    title: "Filtros de recambio",
-    desc: "Tabla para saber qué filtro lleva tu fuente.",
-    href: "/filtros-recambio-fuentes-gatos/",
-  },
-  {
-    icon: BatteryCharging,
-    title: "Sin cable / con batería",
-    desc: "Cuánto promete durar la batería y cuándo compensan.",
-    href: "/mejores-fuentes-agua-sin-cable-gatos/",
-  },
+  { icon: Sparkles, title: "Todas, con su nota", href: "/mejores-fuentes-agua-para-gatos/" },
+  { icon: Droplets, title: "De acero inoxidable", href: "/fuentes-acero-inoxidable-gatos/" },
+  { icon: VolumeX, title: "Silenciosas", href: "/fuentes-agua-silenciosas-gatos/" },
+  { icon: BatteryCharging, title: "Sin cable, con batería", href: "/mejores-fuentes-agua-sin-cable-gatos/" },
+  { icon: PiggyBank, title: "Baratas para probar", href: "/mejores-fuentes-agua-baratas-gatos/" },
+  { icon: Filter, title: "Filtros de recambio", href: "/filtros-recambio-fuentes-gatos/" },
 ];
 
 const faqs = [
@@ -108,17 +95,18 @@ const schema = graph(
   <PageHeader
     eyebrow="Categoría · Hidratación"
     title="Fuentes de agua para gatos: cómo elegir la tuya"
-    description="Cinco preguntas, por orden. Con las dos primeras ya habrás descartado la mitad de los modelos."
+    description="Responde a cinco preguntas y verás cuáles encajan, por qué, y en qué flojea cada una."
   >
     <Breadcrumbs slot="breadcrumbs" items={breadcrumbs} />
   </PageHeader>
 
-  <main class="max-w-6xl mx-auto px-4 py-12">
-
+  <main class="max-w-6xl mx-auto px-4 py-10 sm:py-12">
+    <h2 class="sr-only">Selector de fuentes</h2>
+    <FountainFinder client:load fuentes={paraElegir} />
 
     <!-- Cómo elegir (contenido editorial del hub) -->
-    <section class="max-w-3xl">
-      <div class="prose prose-slate max-w-none">
+    <div class="mt-16 pt-12 border-t border-line grid lg:grid-cols-[minmax(0,1fr)_18rem] gap-x-16 gap-y-10">
+      <section class="prose prose-slate max-w-none min-w-0">
         <h2 class="!mt-0">Antes de nada: ¿la necesitas?</h2>
         <p>
           Si tu gato bebe de un cuenco limpio y no tiene problemas de salud, puedes
@@ -172,7 +160,7 @@ const schema = graph(
         <h2>3. ¿Qué material vas a lavar?</h2>
         <p>
           La vas a desmontar cada semana o cada dos, así que elige pensando en el fregadero.
-          El <a href="/fuentes-acero-inoxidable-gatos/">acero inoxidable</a> no se raya y suele
+          El <a href="/fuentes-acero-inoxidable-gatos/">acero inoxidable</a> apenas se raya y suele
           ir al lavavajillas. El plástico es más barato, pero hay que lavarlo con esponja suave
           y cambiarlo cuando se raye. La cerámica se limpia muy bien y se rompe si se cae. Los
           comparamos en <a href="/comparativas/fuente-acero-vs-plastico-gatos/"
@@ -189,13 +177,18 @@ const schema = graph(
           una.
         </p>
 
+        <p>
+          Comprueba también que la marca venda <strong>la bomba suelta</strong>. Es la pieza que antes falla y, sin
+          recambio, toca tirar la fuente entera.
+        </p>
+
         <h2>5. ¿Necesitas algún extra?</h2>
         <p>
           Una <strong>ventana de nivel</strong> sí merece la pena: te avisa antes de que la
           bomba trabaje en seco. El <strong>sensor</strong> alarga la batería y reduce el
           ruido. La <strong>app</strong> es prescindible: avisa del agua y del filtro, y en algún
           modelo registra las visitas, pero ninguna de las que hemos visto mide los
-          mililitros que bebe tu gato. Las luces LED son un gusto personal.
+          mililitros que bebe tu gato. Si pasas horas fuera, busca una que deje <strong>agua en el plato aunque se vaya la luz</strong>. Las luces LED son un gusto personal.
         </p>
 
         <p>
@@ -204,39 +197,30 @@ const schema = graph(
             >comparativa de las mejores fuentes 2026</a
           >, con la nota de cada una.
         </p>
-      </div>
-    </section>
+      </section>
 
-    <section class="mt-12">
-      <p class="eyebrow">Por dónde seguir</p>
-      <h2 class="font-display font-extrabold text-ink text-2xl mt-2 mb-6">
-        Elige según lo que buscas
-      </h2>
-      <div class="grid gap-4 sm:grid-cols-2">
-        {
-          rutas.map((r) => (
-            <a
-              href={r.href}
-              class="group rounded-xl border border-brand-200 bg-surface p-5 hover:border-brand-300 hover:shadow-lg transition-all flex gap-4"
-            >
-              <span class="inline-flex bg-brand-50 text-brand-700 p-2.5 rounded-xl shrink-0 h-fit">
-                <r.icon className="w-5 h-5" />
-              </span>
-              <span>
-                <span class="block font-bold text-ink group-hover:text-brand-700">
-                  {r.title}
-                </span>
-                <span class="block text-sm text-slate-600 mt-1">{r.desc}</span>
-                <span class="inline-flex items-center gap-1 text-sm font-semibold text-brand-700 mt-2">
-                  Ver{" "}
-                  <ArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
-                </span>
-              </span>
-            </a>
-          ))
-        }
-      </div>
-    </section>
+      <aside>
+        <div class="lg:sticky lg:top-24 space-y-6">
+          <nav aria-label="Comparativas por tipo" class="card p-5">
+            <p class="font-display font-semibold text-ink text-lg">Ir directo a un tipo</p>
+            <ul class="mt-2" role="list">
+              {rutas.map((r) => (
+                <li class="border-b border-line last:border-0">
+                  <a href={r.href} class="flex items-center gap-3 min-h-12 py-2 font-medium text-ink hover:text-brand-700 transition-colors">
+                    <r.icon className="w-5 h-5 text-brand-600 shrink-0" aria-hidden="true" /> {r.title}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </nav>
+          <a href={ESTUDIO.path} class="block rounded-xl border border-honey-400/60 bg-honey-50/60 p-5 hover:border-honey-500 transition-colors">
+            <MessagesSquare className="w-5 h-5 text-honey-700" aria-hidden="true" />
+            <span class="block font-display font-semibold text-ink text-lg leading-snug mt-2">Lo que más falla es la bomba</span>
+            <span class="block text-sm text-ink-700 mt-1">{`Lo mencionan ${pct(128)} de cada 100 opiniones de las ${ESTUDIO.total} que hemos analizado. Mira qué comprobar antes de comprar.`}</span>
+          </a>
+        </div>
+      </aside>
+    </div>
 
     <section class="mt-14">
       <p class="eyebrow">Todas las fuentes</p>
@@ -249,21 +233,7 @@ const schema = graph(
       </div>
     </section>
 
-    <section class="mt-14">
-      <h2 class="font-display font-extrabold text-ink text-2xl mb-5">
-        Preguntas frecuentes
-      </h2>
-      <div class="space-y-4 max-w-3xl">
-        {
-          faqs.map((f) => (
-            <details class="rounded-xl border border-brand-200 p-4">
-              <summary class="font-bold text-ink cursor-pointer">{f.q}</summary>
-              <p class="text-slate-700 mt-2">{f.a}</p>
-            </details>
-          ))
-        }
-      </div>
-    </section>
+    <div class="mt-14 max-w-3xl"><FaqList faqs={faqs} /></div>
 
     <div class="mt-14 max-w-3xl"><TrustBanner /></div>
   </main>

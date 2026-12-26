@@ -1,0 +1,50 @@
+---
+// ============================================================================
+// Gráfico de barras horizontal en HTML puro (sin librerías ni JavaScript).
+// Un solo color, valor escrito al final de cada barra y misma escala para todas,
+// así que se lee igual con lector de pantalla, impreso o sin color.
+//   items: [{ label, n, sub? }]   total: base del porcentaje
+//   max:   % que ocupa el ancho completo (usa el mismo en gráficos que se comparen)
+//   unidad: "pct" (21 %) | "n" (45)
+// ============================================================================
+const { title, subtitle, items = [], total, max = 30, unidad = "pct", note, tag: Title = "p", plain = false } = Astro.props;
+const filas = items.map((it) => {
+  const p = (100 * it.n) / total;
+  return { ...it, w: Math.min(100, (100 * p) / max), valor: unidad === "n" ? String(it.n) : `${Math.round(p)} %` };
+});
+---
+
+<figure class:list={["not-prose bar-list", !plain && "card p-5 sm:p-6 my-8"]}>
+  <figcaption>
+    <Title class="font-display font-semibold text-ink text-xl leading-snug">{title}</Title>
+    {subtitle && <p class="text-sm text-ink-500 mt-1">{subtitle}</p>}
+  </figcaption>
+  <ul class="mt-5 space-y-3" role="list">
+    {
+      filas.map((f) => (
+        <li title={unidad === "pct" ? `${f.n} de ${total}` : undefined}>
+          <span class="block text-sm text-ink-700 leading-snug">{f.label}</span>
+          <span class="flex items-center gap-2 mt-1">
+            <span class="bar" style={`--w:${f.w.toFixed(1)}`} aria-hidden="true" />
+            <span class="u-data text-sm font-semibold text-ink whitespace-nowrap">{f.valor}</span>
+          </span>
+        </li>
+      ))
+    }
+  </ul>
+  {note && <p class="text-xs text-ink-500 mt-5 leading-relaxed" set:html={note} />}
+</figure>
+
+<style>
+  /* La barra más larga deja sitio a su cifra: por eso se restan 3.5rem. */
+  .bar {
+    flex: 0 0 auto;
+    width: max(3px, calc((100% - 3.5rem) * var(--w) / 100));
+    height: 14px;
+    border-radius: 0 4px 4px 0;
+    background: var(--color-brand-600);
+  }
+  @media (forced-colors: active) {
+    .bar { background: CanvasText; forced-color-adjust: none; }
+  }
+</style>

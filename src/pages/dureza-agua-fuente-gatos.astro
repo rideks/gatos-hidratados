@@ -1,0 +1,259 @@
+---
+import GuideLayout from "../components/GuideLayout.astro";
+import KeyFacts from "../components/KeyFacts.astro";
+import Sources from "../components/Sources.astro";
+import VetDisclaimer from "../components/VetDisclaimer.astro";
+import OwnersNote from "../components/OwnersNote.astro";
+import HardnessLookup from "../components/react/HardnessLookup.jsx";
+import datos from "../data/dureza.json";
+import { BANDAS, getBanda, mediana, fhTxt } from "../utils/dureza.js";
+
+const seo = {
+  title: "Dureza del agua por municipio y la fuente de tu gato",
+  description:
+    "Busca tu municipio y mira cuánta cal lleva el agua del grifo, cada cuánto limpiar la bomba de la fuente y si el agua dura es mala para tu gato.",
+  canonical: "/dureza-agua-fuente-gatos/",
+};
+
+const breadcrumbs = [
+  { name: "Inicio", path: "/" },
+  { name: "Hidratación", path: "/hidratacion-felina/" },
+  { name: "Dureza del agua", path: seo.canonical },
+];
+
+// ── Cálculos al construir la web ────────────────────────────────────────────
+const CORTO = { "Alacant/Alicante": "Alicante", "Castelló de la Plana/Castellón de la Plana": "Castelló de la Plana", "Donostia/San Sebastián": "Donostia / San Sebastián", "Pamplona/Iruña": "Pamplona / Iruña" };
+const todos = datos.provincias.flatMap((p) => p.municipios);
+const durezas = todos.map((m) => m[1]).sort((a, b) => a - b);
+const cortes = Array.from({ length: 99 }, (_, i) => durezas[Math.floor((durezas.length * (i + 1)) / 100)]);
+const provincias = datos.provincias.map((p) => {
+  const cap = p.municipios.find((m) => m[0] === p.capital);
+  return {
+    slug: p.slug, nombre: p.nombre, total: p.municipios.length,
+    mediana: Math.round(mediana(p.municipios.map((m) => m[1])) * 10) / 10,
+    capital: cap ? { nombre: CORTO[cap[0]] ?? cap[0], fh: cap[1] } : null,
+  };
+});
+const porDureza = [...provincias].sort((a, b) => b.mediana - a.mediana);
+const MAX = 50;
+
+const poblacion = todos.reduce((s, m) => s + m[3], 0);
+const enBanda = (id) => todos.filter((m) => getBanda(m[1]).id === id).reduce((s, m) => s + m[3], 0) / poblacion;
+const pDura = Math.round(100 * (enBanda("dura") + enBanda("muy-dura")));
+const nMunis = todos.length.toLocaleString("es-ES", { useGrouping: "always" });
+const nMuyDura = todos.filter((m) => m[1] >= 30).length;
+
+const faqs = [
+  {
+    q: "¿El agua dura es mala para los gatos?",
+    a: "No hay pruebas de que el agua dura del grifo cause cristales o piedras en gatos sanos. El Centro de Urolitos de la Universidad de Minnesota avisa de que no se han hecho estudios en perros y gatos con cálculos, y apunta que el agua dura podría incluso ser preferible al agua destilada. Si a tu gato le han diagnosticado cristales, pregunta a tu veterinario.",
+  },
+  {
+    q: "¿Cómo sé si el agua de mi casa tiene mucha cal?",
+    a: "Busca tu municipio en la herramienta de esta página. Si no está, mira la factura o la web de tu compañía de agua, que publica los análisis. En casa se nota en el cerco blanco del grifo y del hervidor, y en que el jabón hace poca espuma.",
+  },
+  {
+    q: "¿Le doy agua embotellada a mi gato para evitar la cal?",
+    a: "Por salud no hace falta si el agua del grifo es potable. En la fuente sí notarás menos costra blanca. Una jarra filtrante con resina también reduce la cal y sale más barata que comprar garrafas.",
+  },
+  {
+    q: "¿El filtro de la fuente quita la cal?",
+    a: "Solo una parte, y solo si lleva resina de intercambio iónico. El carbón activo mejora el olor y el sabor, pero no retiene la cal. Con agua muy dura, la resina se agota antes y hay que cambiar el filtro más a menudo.",
+  },
+];
+
+const fuentes = [
+  {
+    authors: "Ministerio de Sanidad",
+    title: "SINAC, Sistema de Información Nacional de Agua de Consumo",
+    source: "Origen de los datos: Ministerio de Sanidad, Consumo y Bienestar Social",
+    url: "https://sinac.sanidad.gob.es/",
+  },
+  {
+    authors: "El Mapa del Agua",
+    year: 2026,
+    title: "Dureza del agua de consumo por municipio (conjunto de datos)",
+    source: "Recopila los análisis del SINAC. Descargado el 26 de diciembre de 2026",
+    url: "https://elmapadelagua.com/datos",
+  },
+  {
+    authors: "INE",
+    title: "Nombres, códigos y población de los municipios",
+    source: "Elaboración propia con datos extraídos del sitio web del INE: www.ine.es",
+    url: "https://www.ine.es/",
+  },
+  {
+    authors: "Minnesota Urolith Center, Universidad de Minnesota",
+    year: 2020,
+    title: "Does water type matter?",
+    source: "vetmed.umn.edu",
+    url: "https://vetmed.umn.edu/urolith-center/advice-and-facts/does-water-type-matter",
+  },
+  {
+    authors: "Buckley CM, Hawthorne A, Colyer A, Stevenson AE",
+    year: 2011,
+    title: "Effect of dietary water intake on urinary output, specific gravity and relative supersaturation for calcium oxalate and struvite in the cat",
+    source: "Br J Nutr 106(S1):S128-S130",
+    url: "https://doi.org/10.1017/S0007114511001875",
+  },
+];
+---
+
+<GuideLayout
+  seo={seo}
+  breadcrumbs={breadcrumbs}
+  datePublished="2026-12-26"
+  dateModified="2026-12-26"
+  faqs={faqs}
+  fuentes={fuentes}
+>
+  <p>
+    La cal es de las cosas que antes frenan la bomba de una fuente, y la cantidad que llega a tu grifo depende de dónde vivas: en Vigo casi no hay y en Cuenca sobra. Busca tu municipio y sabrás cada cuánto toca quitarla.
+  </p>
+
+  <div class="not-prose my-8">
+    <HardnessLookup
+      client:load
+      provincias={provincias.map(({ slug, nombre, mediana }) => ({ slug, nombre, mediana }))}
+      cortes={cortes}
+    />
+    <noscript>
+      <p class="mt-3 text-sm text-ink-700">El buscador necesita JavaScript. Sin él, tienes la dureza de cada provincia y su capital en la tabla de más abajo.</p>
+    </noscript>
+  </div>
+
+  <KeyFacts
+    title="En resumen"
+    items={[
+      `<strong>El ${pDura} % de la población</strong> vive en municipios con agua dura o muy dura, contando los ${nMunis} que tienen dato.`,
+      "Con agua dura, dale a la bomba un <strong>remojo en vinagre al mes</strong>. Con agua muy dura, cada dos semanas.",
+      "<strong>No está demostrado que el agua dura provoque cristales</strong> en los gatos. El problema es para la fuente.",
+      "El filtro solo frena la cal si lleva <strong>resina</strong>. El carbón no la retiene.",
+    ]}
+  />
+
+  <h2>Qué significa el número</h2>
+  <p>
+    La dureza mide el calcio y el magnesio disueltos en el agua. Se expresa en grados franceses (°fH), y cada grado equivale a 10 miligramos de carbonato cálcico (la cal) por litro.
+  </p>
+  <table class="tabla-tarjetas tabla-compacta">
+    <thead>
+      <tr><th>Agua</th><th>Dureza</th><th>Quitar la cal a la bomba</th></tr>
+    </thead>
+    <tbody>
+      {BANDAS.map((b) => (
+        <tr>
+          <td><strong>{b.nombre}</strong></td>
+          <td data-label="Dureza">{b.rango}</td>
+          <td data-label="Quitar la cal">{b.cada}</td>
+        </tr>
+      ))}
+    </tbody>
+  </table>
+  <p>
+    La última columna es <strong>criterio nuestro, no de un estudio</strong>. Parte de lo que hacen los dueños que conservan años su fuente en zonas de agua dura, y tú puedes afinarla: si la bomba sale limpia dos veces seguidas, espacia los remojos; si ya tiene costra, adelántalos.
+  </p>
+
+  <h2>Qué le hace la cal a la fuente</h2>
+  <p>
+    Cada día se evapora algo de agua y tu gato bebe otra poca. Tú rellenas, y la cal que traía el agua se queda. Con las semanas forma una costra blanca en el plato, en el caño y en el hueco de la bomba donde gira el imán. Ahí es donde hace daño: el rotor roza, suena más, el chorro pierde fuerza y un día no arranca.
+  </p>
+  <OwnersNote>
+    <p>
+      En las opiniones que hemos analizado, varios dueños de zonas con cal cuentan lo mismo: la bomba se para, la dejan en vinagre y vuelve a funcionar. Uno la mete en un vaso con vinagre de limpieza, espera 15 minutos y la enchufa ahí mismo. Otro, con agua muy calcárea, seguía con la misma fuente a los tres años lavando así la bomba.
+    </p>
+  </OwnersNote>
+
+  <h2>Cómo quitarla sin estropear nada</h2>
+  <ol>
+    <li><strong>Desenchufa y desmonta</strong> la fuente. Abre la bomba y saca el imán con sus aspas.</li>
+    <li><strong>Remojo de 15 a 30 minutos</strong> en agua con vinagre blanco o ácido cítrico. El cable y la batería, fuera del agua.</li>
+    <li><strong>Frota</strong> con un cepillo pequeño, sobre todo el hueco del rotor.</li>
+    <li><strong>Aclara varias veces.</strong> Si huele a vinagre, tu gato no beberá.</li>
+  </ol>
+  <p>
+    Nunca mezcles vinagre con lejía: suelta un gas tóxico. El resto de la limpieza, pieza por pieza, está en <a href="/como-limpiar-fuente-agua-gatos/">cómo limpiar la fuente</a>.
+  </p>
+
+  <h2>¿El agua dura es mala para tu gato?</h2>
+  <p>
+    Es la duda que más preocupa, y la respuesta corta es que <strong>no hay pruebas de que lo sea</strong>. El Centro de Urolitos de la Universidad de Minnesota, que lleva décadas analizando cálculos de perros y gatos, lo resume así: no se han hecho estudios sobre el tipo de agua en animales con cálculos y, por lo que se sabe en personas, el agua dura podría incluso ser preferible a la destilada o a la muy blanda.
+  </p>
+  <p>
+    Lo que sí está medido es la cantidad. En un estudio con seis gatos, pasar de un pienso con un 6 % de agua al mismo pienso hidratado hasta el 73 % dejó la orina más diluida y menos cargada de los minerales que forman el oxalato cálcico. Es decir, <strong>importa más que tome líquido que de dónde sale</strong>, y la forma más fácil de conseguirlo es la comida húmeda. Si a tu gato ya le han encontrado cristales, sigue lo que diga tu veterinario y lee nuestra guía sobre <a href="/cristales-orina-gato/">cristales en la orina</a>.
+  </p>
+  <VetDisclaimer />
+
+  <h2>Cómo reducir la cal</h2>
+  <ul>
+    <li><strong>Filtro con resina.</strong> Retiene parte del calcio. Mira en la <a href="/filtros-recambio-fuentes-gatos/">tabla de filtros</a> si el tuyo la lleva y <a href="/cada-cuanto-cambiar-filtro-fuente-gato/">cámbialo antes</a> si tu agua es muy dura.</li>
+    <li><strong>Jarra filtrante.</strong> Rellenas la fuente con ella y la costra tarda más en salir. El cartucho también se agota.</li>
+    <li><strong>Mezclar con agua de mineralización débil.</strong> Funciona, pero cuesta dinero y genera plástico. Resérvalo para agua muy dura.</li>
+    <li><strong>Cambiar el agua entera</strong> cada uno o dos días. Si solo rellenas lo que falta, la cal se concentra.</li>
+  </ul>
+
+  <h2>Dureza del agua por provincias</h2>
+  <p>
+    De más a menos dura. La barra es la mediana de los municipios de cada provincia: la mitad tiene más y la mitad, menos. En {nMuyDura.toLocaleString("es-ES", { useGrouping: "always" })} municipios el agua es muy dura.
+  </p>
+  <div class="not-prose card p-4 sm:p-6 my-6">
+    <table class="w-full text-sm">
+      <thead>
+        <tr class="text-left text-xs text-ink-500 border-b border-line">
+          <th scope="col" class="font-medium pb-2 pr-3 w-[34%]">Provincia</th>
+          <th scope="col" class="font-medium pb-2 pr-3">Mediana, °fH</th>
+          <th scope="col" class="font-medium pb-2 text-right w-[30%]">Capital, °fH</th>
+        </tr>
+      </thead>
+      <tbody>
+        {porDureza.map((p) => (
+          <tr class="border-b border-line/70 last:border-0">
+            <th scope="row" class="text-left font-medium text-ink py-2 pr-3 leading-tight">{p.nombre}</th>
+            <td class="py-2 pr-3">
+              <span class="flex items-center gap-2">
+                <span class="fh" style={`--w:${Math.min(100, (100 * p.mediana) / MAX).toFixed(1)}`} aria-hidden="true"></span>
+                <span class="u-data font-semibold text-ink">{fhTxt(p.mediana)}</span>
+              </span>
+            </td>
+            <td class="py-2 text-right leading-tight text-ink-700">
+              {p.capital ? (
+                <>{p.capital.nombre !== p.nombre && <span class="block text-xs text-ink-500">{p.capital.nombre}</span>}<span class="u-data">{fhTxt(p.capital.fh)}</span></>
+              ) : (
+                <span class="text-xs text-ink-500">sin dato</span>
+              )}
+            </td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+    <p class="text-xs text-ink-500 mt-4 leading-relaxed">
+      Elaboración propia. Origen de los datos: Ministerio de Sanidad, Consumo y Bienestar Social. La barra de Melilla (91,9 °fH, un solo municipio) está recortada. Ceuta no tiene dato.
+    </p>
+  </div>
+
+  <h2>De dónde salen los datos</h2>
+  <p>
+    Son los análisis que las compañías de agua comunican al Ministerio de Sanidad a través del SINAC, recopilados por municipio por El Mapa del Agua. Los descargamos el 26 de diciembre de 2026 y no hemos cambiado ninguna cifra. Las medianas, los porcentajes y las recomendaciones para la fuente son nuestros: ni el Ministerio ni el INE participan en esta página ni la avalan.
+  </p>
+  <ul>
+    <li><strong>Faltan municipios:</strong> hay {nMunis} de algo más de 8.100. Donde no hay dato no lo estimamos.</li>
+    <li><strong>Las fechas varían:</strong> la mayoría de análisis son de 2026, pero alguno es muy antiguo. La herramienta enseña el mes de cada uno.</li>
+    <li><strong>Un municipio puede tener varias redes</strong> con aguas distintas. La cifra es la del registro más reciente.</li>
+    <li><strong>No es un dato sanitario.</strong> Para saber la calidad del agua de tu casa, consulta a tu compañía o el SINAC.</li>
+  </ul>
+  <p>
+    Las condiciones de uso de los datos están en <a href="/datos/dureza/LICENCIA.txt">este archivo</a>.
+  </p>
+
+  <Sources items={fuentes} note="La dureza es un dato oficial; las recomendaciones de limpieza son nuestras." reviewed="diciembre de 2026" />
+</GuideLayout>
+
+<style>
+  .fh {
+    flex: 0 0 auto;
+    width: max(3px, calc((100% - 2.75rem) * var(--w) / 100));
+    height: 12px;
+    border-radius: 0 4px 4px 0;
+    background: var(--color-brand-600);
+  }
+</style>

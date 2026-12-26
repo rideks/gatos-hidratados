@@ -114,7 +114,7 @@ export const aguaProducts = [
       ],
       cons: [
         "2,2 L se queda algo justo para varios gatos",
-        "El filtro es específico (búscalo por \"GIOTOHUN filtro\")",
+        "El filtro es específico (búscalo por «GIOTOHUN filtro»)",
         "Funciona con cable, no con batería",
       ],
     },

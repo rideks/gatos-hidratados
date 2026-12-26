@@ -7,8 +7,12 @@ import { getBySubcategory } from "../data/ProductData.js";
 import { sortByScore } from "../utils/ranking.js";
 import { getEditorialScore } from "../data/EditorialScores.js";
 import ProductImage from "../components/ProductImage.astro";
+import StarRating from "../components/StarRating.astro";
 import { getMainImage } from "../utils/product.js";
-import { SILOS, getActiveGuides } from "../data/taxonomy.js";
+import { SILOS } from "../data/taxonomy.js";
+import GuideIndex from "../components/GuideIndex.astro";
+import BarList from "../components/BarList.astro";
+import { ESTUDIO, QUEJAS } from "../data/opinionesFuentes.js";
 import { SITE } from "../config/site.js";
 import {
   ArrowRight,
@@ -23,6 +27,7 @@ import {
   Calculator,
   Filter,
   HelpCircle,
+  MapPin,
   PiggyBank,
 } from "lucide-react";
 
@@ -31,7 +36,7 @@ const fuentes = getBySubcategory("fuentes-agua");
 const destacados = sortByScore(fuentes).slice(0, 3);
 // Rutas por lo que busca la persona, no por cómo está organizada la web.
 const rutas = [
-  { icon: HelpCircle, t: "No sé cuál necesito", d: "Cinco preguntas para elegir.", href: "/fuentes-de-agua-para-gatos/" },
+  { icon: HelpCircle, t: "No sé cuál necesito", d: "Responde a cinco preguntas.", href: "/fuentes-de-agua-para-gatos/" },
   { icon: Droplets, t: "Quiero compararlas todas", d: `Los ${fuentes.length} modelos, con su nota.`, href: "/mejores-fuentes-agua-para-gatos/" },
   { icon: ShieldCheck, t: "De acero inoxidable", d: "Qué parte lo es en cada una.", href: "/fuentes-acero-inoxidable-gatos/" },
   { icon: Volume2, t: "Que no haga ruido", d: "Por decibelios declarados.", href: "/fuentes-agua-silenciosas-gatos/" },
@@ -40,7 +45,6 @@ const rutas = [
   { icon: Filter, t: "Busco un filtro", d: "Cuál lleva tu fuente.", href: "/filtros-recambio-fuentes-gatos/" },
   { icon: Calculator, t: "¿Bebe lo suficiente?", d: "Calcúlalo según su peso.", href: "/calculadora-agua-comida-gato/" },
 ];
-const guias = getActiveGuides();
 
 // Producto para la "tarjeta de puntuación" del hero (el mejor valorado).
 const heroPick = [...fuentes]
@@ -100,10 +104,10 @@ const criterios = [
             cuenco, te lo decimos.
           </p>
           <div class="mt-8 flex flex-col sm:flex-row gap-3">
-            <a href="/mejores-fuentes-agua-para-gatos/" class="btn btn-honey"
-              >Ver mejores fuentes 2026 <ArrowRight className="w-4 h-4" /></a
+            <a href="/fuentes-de-agua-para-gatos/" class="btn btn-honey"
+              >Elegir con cinco preguntas <ArrowRight className="w-4 h-4" /></a
             >
-            <a href="#como-puntuamos" class="btn btn-ghost">Cómo puntuamos</a>
+            <a href="/mejores-fuentes-agua-para-gatos/" class="btn btn-ghost">Ver las {fuentes.length}, con su nota</a>
           </div>
           <dl class="mt-10 flex gap-8">
             <div>
@@ -172,18 +176,7 @@ const criterios = [
                       <span class="text-lg text-ink-500">/5</span>
                     </p>
                   </div>
-                  <div class="flex items-center gap-0.5">
-                    {Array.from({ length: 5 }).map((_, i) => (
-                      <svg
-                        viewBox="0 0 24 24"
-                        class="w-4 h-4"
-                        fill={i < Math.round(heroScore) ? "#e0a340" : "#e3ded4"}
-                        aria-hidden="true"
-                      >
-                        <path d="M12 2l2.9 6.3 6.8.6-5.1 4.5 1.5 6.7L12 17.3 5.9 20.6l1.5-6.7-5.1-4.5 6.8-.6z" />
-                      </svg>
-                    ))}
-                  </div>
+                  <StarRating slug={heroPick.slug} size={16} />
                   <a
                     href={`/productos/${heroPick.slug}/`}
                     class="text-sm font-semibold text-brand-700 hover:text-brand-800 inline-flex items-center gap-1"
@@ -218,14 +211,96 @@ const criterios = [
       </div>
     </section>
 
+    <!-- ══ CATEGORÍAS / RUTAS ══ -->
+    <section class="max-w-6xl mx-auto px-4 py-14 sm:py-16">
+      <div class="flex items-end justify-between gap-4 mb-8">
+        <div>
+          <h2 class="font-display text-ink text-3xl sm:text-4xl">
+            Empieza por lo que buscas
+          </h2>
+        </div>
+        <a
+          href={SILOS.hidratacion.path}
+          class="hidden sm:inline-flex items-center gap-1 font-medium text-brand-700 hover:gap-2 transition-all"
+          >Toda la guía <ArrowRight className="w-4 h-4" /></a
+        >
+      </div>
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+        {
+          rutas.map((r) => (
+            <a href={r.href} class="card card-hover p-4 sm:p-5 group">
+              <span class="inline-flex items-center justify-center w-10 h-10 rounded-lg bg-brand-50 text-brand-700 mb-3">
+                <r.icon className="w-5 h-5" />
+              </span>
+              <span class="block font-display font-semibold text-ink leading-snug group-hover:text-brand-700 transition-colors">
+                {r.t}
+              </span>
+              <span class="block text-sm text-ink-700 mt-1">{r.d}</span>
+            </a>
+          ))
+        }
+      </div>
+    </section>
+
+    <!-- ══ DESTACADOS ══ -->
+    <section class="bg-ink text-white">
+      <div class="max-w-6xl mx-auto px-4 py-16">
+        <div class="flex items-end justify-between gap-4 mb-8">
+          <div>
+            <h2 class="font-display text-white text-3xl sm:text-4xl">
+              Las tres con mejor nota
+            </h2>
+          </div>
+          <a
+            href="/mejores-fuentes-agua-para-gatos/"
+            class="hidden sm:inline-flex items-center gap-1 font-medium text-brand-300 hover:gap-2 transition-all"
+            >Ver comparativa <ArrowRight className="w-4 h-4" /></a
+          >
+        </div>
+        <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          {
+            destacados.map((p, i) => (
+              <ProductCard product={p} rank={i + 1} dark={true} />
+            ))
+          }
+        </div>
+      </div>
+    </section>
+
+    <!-- ══ DATOS PROPIOS ══ -->
+    <section class="border-y border-line bg-surface">
+      <div class="max-w-6xl mx-auto px-4 py-16 grid lg:grid-cols-[1.15fr_.85fr] gap-12 lg:gap-16 items-center">
+        <div>
+          <h2 class="font-display text-ink text-3xl sm:text-4xl text-balance">Qué falla en las fuentes para gatos</h2>
+          <p class="text-ink-700 mt-3 text-lg max-w-xl">
+            {`Analizamos ${ESTUDIO.total} opiniones de compradores. La queja más repetida no es el ruido: es la bomba.`}
+          </p>
+          <a href={ESTUDIO.path} class="btn btn-accent mt-6">Ver qué falla y cuánto duran <ArrowRight className="w-4 h-4" /></a>
+          <a href="/dureza-agua-fuente-gatos/" class="group mt-8 flex items-start gap-4 border-t border-line pt-6 max-w-xl">
+            <MapPin className="w-6 h-6 text-brand-600 shrink-0 mt-0.5" aria-hidden="true" />
+            <span>
+              <span class="block font-display font-semibold text-ink text-xl leading-snug group-hover:text-brand-700">¿Cuánta cal lleva el agua de tu municipio?</span>
+              <span class="block text-ink-700 mt-1">Búscalo y mira cada cuánto limpiar la bomba. Con datos oficiales de más de 6.000 municipios.</span>
+            </span>
+          </a>
+        </div>
+        <BarList
+          plain
+          tag="h3"
+          title="De qué se quejan"
+          subtitle={`Porcentaje de ${ESTUDIO.total} opiniones`}
+          items={QUEJAS.slice(0, 5)} total={ESTUDIO.total} max={26}
+        />
+      </div>
+    </section>
+
     <!-- ══ CÓMO PUNTUAMOS ══ -->
     <section
       id="como-puntuamos"
-      class="max-w-6xl mx-auto px-4 py-16 scroll-mt-24"
+      class="max-w-6xl mx-auto px-4 pt-16 pb-6 scroll-mt-24"
     >
       <div class="max-w-2xl">
-        <p class="kicker">El método</p>
-        <h2 class="font-display text-ink text-3xl sm:text-4xl mt-2">
+        <h2 class="font-display text-ink text-3xl sm:text-4xl">
           Cómo puntuamos cada producto
         </h2>
         <p class="text-ink-700 mt-3">
@@ -274,109 +349,28 @@ const criterios = [
       </div>
       <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 mt-8">
         {
-          criterios.map((c, i) => (
-            <div class="card p-5">
-              <div class="flex items-center justify-between">
-                <span class="inline-flex items-center justify-center w-10 h-10 rounded-lg bg-brand-50 text-brand-700">
-                  <c.icon className="w-5 h-5" />
-                </span>
-                <span class="u-data text-xs text-ink-500">0{i + 1}</span>
+          criterios.map((c) => (
+            <div class="card p-4 sm:p-5 flex gap-4 sm:block">
+              <span class="inline-flex items-center justify-center w-10 h-10 rounded-lg bg-brand-50 text-brand-700 shrink-0">
+                <c.icon className="w-5 h-5" />
+              </span>
+              <div>
+                <p class="font-display font-semibold text-ink sm:mt-4">{c.t}</p>
+                <p class="text-sm text-ink-700 mt-1">{c.d}</p>
               </div>
-              <p class="font-display font-semibold text-ink mt-4">{c.t}</p>
-              <p class="text-sm text-ink-700 mt-1">{c.d}</p>
             </div>
           ))
         }
       </div>
     </section>
 
-    <!-- ══ CATEGORÍAS / RUTAS ══ -->
-    <section class="max-w-6xl mx-auto px-4 py-16">
-      <div class="flex items-end justify-between gap-4 mb-8">
-        <div>
-          <p class="kicker">Explora</p>
-          <h2 class="font-display text-ink text-3xl sm:text-4xl mt-2">
-            Empieza por lo que buscas
-          </h2>
-        </div>
-        <a
-          href={SILOS.hidratacion.path}
-          class="hidden sm:inline-flex items-center gap-1 font-medium text-brand-700 hover:gap-2 transition-all"
-          >Toda la guía <ArrowRight className="w-4 h-4" /></a
-        >
-      </div>
-      <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
-        {
-          rutas.map((r) => (
-            <a href={r.href} class="card card-hover p-4 sm:p-5 group">
-              <span class="inline-flex items-center justify-center w-10 h-10 rounded-lg bg-brand-50 text-brand-700 mb-3">
-                <r.icon className="w-5 h-5" />
-              </span>
-              <span class="block font-display font-semibold text-ink leading-snug group-hover:text-brand-700 transition-colors">
-                {r.t}
-              </span>
-              <span class="block text-sm text-ink-700 mt-1">{r.d}</span>
-            </a>
-          ))
-        }
-      </div>
-    </section>
-
-    <!-- ══ DESTACADOS ══ -->
-    <section class="bg-ink text-white">
-      <div class="max-w-6xl mx-auto px-4 py-16">
-        <div class="flex items-end justify-between gap-4 mb-8">
-          <div>
-            <p class="kicker !text-brand-300">Ranking</p>
-            <h2 class="font-display text-white text-3xl sm:text-4xl mt-2">
-              Las tres con mejor nota
-            </h2>
-          </div>
-          <a
-            href="/mejores-fuentes-agua-para-gatos/"
-            class="hidden sm:inline-flex items-center gap-1 font-medium text-brand-300 hover:gap-2 transition-all"
-            >Ver comparativa <ArrowRight className="w-4 h-4" /></a
-          >
-        </div>
-        <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
-          {
-            destacados.map((p, i) => (
-              <ProductCard product={p} rank={i + 1} dark={true} />
-            ))
-          }
-        </div>
-      </div>
-    </section>
-
     <!-- ══ GUÍAS ══ -->
     <section class="max-w-6xl mx-auto px-4 py-16">
-      <div class="max-w-2xl">
-        <p class="kicker">Aprende</p>
-        <h2 class="font-display text-ink text-3xl sm:text-4xl mt-2">
-          Guías de hidratación
-        </h2>
-        <p class="text-ink-700 mt-3">
-          Con las cifras, los estudios de los que salen y cuándo toca ir al veterinario.
-        </p>
-      </div>
-      <div class="grid sm:grid-cols-3 gap-4 mt-8">
-        {
-          guias.map((g, i) => (
-            <a href={g.path} class="card card-hover p-6 group flex flex-col">
-              <span class="u-data text-xs text-brand-600">
-                {String(i + 1).padStart(2, "0")}
-              </span>
-              <p class="font-display font-semibold text-ink text-lg leading-snug mt-2 flex-1 group-hover:text-brand-700 transition-colors">
-                {g.title}
-              </p>
-              <span class="inline-flex items-center gap-1 text-sm font-medium text-brand-700 mt-4">
-                Leer guía{" "}
-                <ArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
-              </span>
-            </a>
-          ))
-        }
-      </div>
+      <h2 class="font-display text-ink text-3xl sm:text-4xl">Guías de hidratación</h2>
+      <p class="text-ink-700 mt-3 mb-10 max-w-2xl">
+        Con las cifras, los estudios de los que salen y cuándo toca ir al veterinario.
+      </p>
+      <GuideIndex />
     </section>
 
     <!-- ══ CTA FINAL ══ -->

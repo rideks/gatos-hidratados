@@ -18,3 +18,8 @@
 # Imágenes: caché razonable (ajústalo si versionas los nombres).
 /images/*
   Cache-Control: public, max-age=604800
+
+# Datos de la herramienta de dureza: se pueden usar, pero no son páginas.
+/datos/*
+  Cache-Control: public, max-age=604800
+  X-Robots-Tag: noindex

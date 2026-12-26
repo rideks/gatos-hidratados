@@ -7,7 +7,7 @@ export const ENTITIES = {
   acero: {
     type: "material",
     name: "Fuente de acero inoxidable",
-    tagline: "La más fácil de mantener limpia y la que más dura.",
+    tagline: "La más fácil de mantener limpia y la que menos se raya.",
     pros: [
       "No se raya con facilidad: el biofilm se forma igual, pero se va al lavarla",
       "Muy fácil de limpiar; muchas piezas van al lavavajillas",
@@ -87,10 +87,11 @@ export const COMPARISONS = [
     slug: "fuente-acero-vs-plastico-gatos",
     // Contenido de apoyo: "La diferencia clave" (HTML propio) y "Elige X si…".
     intro: [
-      "Lo que cambia entre una y otra es la <strong>superficie por la que bebe el gato</strong>. El plástico se raya con el uso y en esos microarañazos se agarra el biofilm, la película viscosa de bacterias que da mal sabor al agua y se asocia al <a href=\"/acne-felino-cuencos-plastico/\">acné felino</a>. El acero inoxidable apenas se raya, así que el biofilm (que también aparece en acero si no lo lavas) se va con agua y jabón. A cambio, el plástico es más barato y suele dejar ver el nivel del agua.",
+      "Lo que cambia entre una y otra es la <strong>superficie por la que bebe el gato</strong>. El plástico se raya con el uso, y en los arañazos cuesta más quitar el biofilm, esa película viscosa de bacterias. El acero inoxidable apenas se raya, así que el biofilm (que también aparece en acero si no lo lavas) se va con agua y jabón. A cambio, el plástico es más barato y suele dejar ver el nivel del agua.",
       "Ojo con un detalle: muchas fuentes «de acero» solo tienen de acero la bandeja superior, y el depósito y la bomba siguen siendo de plástico. Es normal y no es un problema, porque para la higiene lo que cuenta es la zona en contacto con la boca del gato. Lo que sí conviene mirar es el precio del filtro, que a la larga cuesta más que la propia fuente; lo calculamos en <a href=\"/mejores-fuentes-agua-para-gatos/\">mejores fuentes de agua</a>.",
+      "¿Cría menos bacterias el acero? <strong>No está demostrado.</strong> En un estudio de 2023 con 96 comederos de perro había <a href=\"https://pmc.ncbi.nlm.nih.gov/articles/PMC10701922/\" rel=\"noopener\" target=\"_blank\">más bacterias en los de metal que en los de plástico</a>. En otro, con cuencos de agua de seis perros, <a href=\"https://hartpuryresearchjournal.wordpress.com/2018/08/29/microbiological-assessment-of-canine-drinking-water-the-impact-of-construction-material-on-the-quantity-and-species-of-bacteria-present-in-water-bowls/\" rel=\"noopener\" target=\"_blank\">aumentaron con los días en todos los materiales</a>, sin diferencias claras. Cuenta más cada cuánto la lavas.",
     ],
-    chooseA: ["Vas a usar la fuente durante años y quieres la opción más higiénica.", "Tu gato tiene o ha tenido granitos o puntos negros en la barbilla.", "Prefieres meter las piezas en el lavavajillas en lugar de frotar a mano."],
+    chooseA: ["Vas a usar la fuente durante años y quieres la más fácil de mantener limpia.", "Tu gato tiene o ha tenido granitos o puntos negros en la barbilla.", "Prefieres meter las piezas en el lavavajillas en lugar de frotar a mano."],
     chooseB: ["Aún no sabes si tu gato aceptará una fuente y quieres probar gastando poco.", "Quieres ver el nivel del agua de un vistazo a través del depósito.", "Te comprometes a lavarla a fondo cada semana y a cambiarla cuando se raye."],
     seo: {
       title: "Fuente de acero vs plástico para gatos: cuál elegir",
@@ -100,14 +101,15 @@ export const COMPARISONS = [
     a: "acero",
     b: "plastico",
     rows: [
-      { label: "Higiene / biofilm", a: "Excelente", b: "Regular", winner: "a" },
-      { label: "Si tu gato tiene acné", a: "Material recomendado", b: "Mejor evitarlo", winner: "a" },
-      { label: "Mantenimiento", a: "Fácil", b: "Frecuente", winner: "a" },
-      { label: "Durabilidad", a: "Alta", b: "Media", winner: "a" },
+      { label: "Dejarla limpia", a: "Se raya poco", b: "Se raya y cuesta más", winner: "a" },
+      { label: "Lavavajillas", a: "El plato, casi siempre", b: "Casi nunca", winner: "a" },
+      { label: "Si tu gato tiene acné", a: "El que se suele aconsejar", b: "Mejor evitarlo", winner: "a" },
+      { label: "Duración del plato", a: "Alta", b: "Media", winner: "a" },
+      { label: "Averías de la bomba*", a: "25 % de opiniones", b: "22 % de opiniones", winner: null },
       { label: "Precio", a: "Medio", b: "Bajo", winner: "b" },
     ],
     verdict:
-      "Si vas a usarla a diario, el acero compensa: se limpia mejor, dura más y es el material que se suele aconsejar cuando el gato tiene acné en la barbilla. El plástico tiene sentido para comprobar si tu gato acepta una fuente gastando poco, siempre que la laves a menudo y la cambies cuando se raye.",
+      "Si vas a usarla a diario, el acero compensa: se deja limpio antes, el plato dura más y es el material que se suele aconsejar cuando el gato tiene acné en la barbilla. El plástico tiene sentido para comprobar si tu gato acepta una fuente gastando poco, siempre que la laves a menudo y la cambies cuando se raye.",
     cta: { label: "Ver las mejores fuentes de acero", path: "/fuentes-acero-inoxidable-gatos/" },
     subcategory: "fuentes-agua",
     faqs: [
@@ -118,6 +120,10 @@ export const COMPARISONS = [
       {
         q: "¿Cada cuánto hay que cambiar una fuente de plástico?",
         a: "No hay una fecha fija: cuando la superficie por la que bebe el gato esté rayada o mate y no recupere el brillo al lavarla, es momento de cambiarla, porque en esos arañazos se refugia el biofilm. En una de acero ese desgaste apenas se produce.",
+      },
+      {
+        q: "¿Se estropean menos las fuentes de acero?",
+        a: "*En las 613 opiniones de compradores que hemos analizado, no. Menciona una avería el 25 % en modelos de acero (26 de 105) y el 22 % en los de plástico (91 de 423). Lo que falla es la bomba, que se parece mucho en unas y otras.",
       },
       {
         q: "¿Una fuente de acero hace menos ruido que una de plástico?",

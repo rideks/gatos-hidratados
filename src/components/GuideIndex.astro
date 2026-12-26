@@ -1,0 +1,33 @@
+---
+// Índice de guías por temas: se lee de un vistazo y ocupa menos que una tarjeta
+// por guía. Se rellena solo con lo registrado en data/taxonomy.js.
+import { getGuidesByTopic } from "../data/taxonomy.js";
+const temas = getGuidesByTopic();
+const { headingLevel: H = "h3" } = Astro.props;
+---
+
+<div class="grid gap-x-12 gap-y-10 md:grid-cols-2">
+  {
+    temas.map((t) => (
+      <section class="border-t-2 border-ink pt-4">
+        <div class="flex items-start gap-3">
+          <t.icon className="w-6 h-6 text-brand-600 shrink-0 mt-0.5" aria-hidden="true" />
+          <div>
+            <H class="font-display font-semibold text-ink text-xl leading-tight">{t.title}</H>
+            <p class="text-sm text-ink-700 mt-1">{t.blurb}</p>
+          </div>
+        </div>
+        <ul class="mt-3" role="list">
+          {t.guides.map((g) => (
+            <li class="border-b border-line last:border-0">
+              <a href={g.path} class="group flex items-center justify-between gap-4 min-h-12 py-2.5 font-medium text-ink leading-snug hover:text-brand-700 transition-colors">
+                {g.title}
+                <svg class="w-4 h-4 shrink-0 text-brand-600 transition-transform group-hover:translate-x-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </section>
+    ))
+  }
+</div>

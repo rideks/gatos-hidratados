@@ -1,0 +1,212 @@
+---
+import GuideLayout from "../components/GuideLayout.astro";
+import KeyFacts from "../components/KeyFacts.astro";
+import Sources from "../components/Sources.astro";
+import BarList from "../components/BarList.astro";
+import PumpDiagram from "../components/PumpDiagram.astro";
+import WaterLevelDiagram from "../components/WaterLevelDiagram.astro";
+import {
+  ESTUDIO as E, QUEJAS, ELOGIOS, PLAZOS, CON_PLAZO, PRIMER_ANO, LARGA_VIDA,
+  REVIVIDAS, NIVEL_BAJO, CORTE_LUZ, ADAPTACION, POR_MODELO, OTROS_MODELOS, pct,
+} from "../data/opinionesFuentes.js";
+
+const n = (id) => QUEJAS.find((q) => q.id === id).n;
+const elogio = (id) => ELOGIOS.find((q) => q.id === id).n;
+
+const seo = {
+  title: "Opiniones de fuentes para gatos: qué falla y cuánto duran",
+  description: `Analizamos ${E.total} opiniones de compradores sobre ${E.modelos} fuentes para gatos: qué se estropea, cuándo, qué hacen quienes la conservan años y qué mirar antes.`,
+  canonical: E.path,
+};
+
+const breadcrumbs = [
+  { name: "Inicio", path: "/" },
+  { name: "Hidratación", path: "/hidratacion-felina/" },
+  { name: "Opiniones: qué falla y cuánto duran", path: seo.canonical },
+];
+
+const faqs = [
+  {
+    q: "¿Cuánto dura una fuente de agua para gatos?",
+    a: `Depende sobre todo de la bomba. De ${CON_PLAZO} compradores que cuentan cuándo les falló, ${PRIMER_ANO} hablan del primer año. En el otro extremo, ${LARGA_VIDA.total} llevaban dos años o más con la misma fuente, algunos cerca de diez, y algo más de la mitad menciona que la limpia con regularidad.`,
+  },
+  {
+    q: "¿Por qué ha dejado de funcionar la fuente de mi gato?",
+    a: "Lo primero es descartar suciedad: pelo enrollado en el eje, baba o cal en el hueco donde gira el imán. Desenchúfala, abre la bomba, límpiala y déjala un rato en vinagre. Si después de eso no arranca con el depósito lleno, prueba otro enchufe o cargador antes de darla por muerta.",
+  },
+  {
+    q: "¿Qué hay que mirar antes de comprar una fuente?",
+    a: "Que vendan la bomba y los filtros por separado, que la bomba se abra para limpiarla, que se vea el nivel del agua y que quede agua al alcance del gato si se va la luz. Son los puntos en los que más se tropiezan los compradores.",
+  },
+  {
+    q: "¿Las fuentes de acero se estropean menos?",
+    a: "En estas opiniones no se ve. En los modelos de acero menciona una avería el 25 % (26 de 105) y en los de plástico, el 22 % (91 de 423). La bomba es una pieza aparte, casi siempre de plástico. El acero ayuda a que el plato se lave mejor, no a que el motor dure más.",
+  },
+];
+
+const fuentes = [
+  ...[...POR_MODELO, ...OTROS_MODELOS].map((m) => ({
+    title: `Opiniones de ${m.modelo}`,
+    source: `zooplus.es, ${m.n} opiniones analizadas`,
+    url: m.url,
+  })),
+  {
+    authors: "TheCatSite",
+    year: 2024,
+    title: "How often do you change/clean your water fountain?",
+    source: "Foro en inglés, hilo de febrero de 2024",
+    url: "https://thecatsite.com/threads/how-often-do-you-change-clean-your-water-fountain.463040/",
+  },
+];
+---
+
+<GuideLayout
+  seo={seo}
+  breadcrumbs={breadcrumbs}
+  datePublished="2026-12-26"
+  dateModified="2026-12-26"
+  faqs={faqs}
+  fuentes={fuentes}
+>
+  <p>
+    Las fichas de producto cuentan lo que una fuente hace el primer día. Nosotros queríamos saber qué pasa seis meses después, así que analizamos <strong>{E.total} opiniones en español</strong> de compradores de Zooplus sobre {E.modelos} fuentes eléctricas y apuntamos qué menciona cada una. La queja más repetida no es el ruido: es que la bomba deja de funcionar.
+  </p>
+
+  <KeyFacts
+    title="Lo que hemos encontrado"
+    items={[
+      `<strong>Una de cada cinco</strong> cuenta que falló la bomba o el enchufe. Entre las de una o dos estrellas, el ${pct(E.bajasConAveria, E.bajas)} %.`,
+      `Cuando falla, falla pronto: <strong>${PRIMER_ANO} de las ${CON_PLAZO}</strong> que dan un plazo hablan del primer año.`,
+      `<strong>${LARGA_VIDA.total} personas</strong> llevaban dos años o más con la misma fuente. Algo más de la mitad menciona que la limpia o le quita la cal con regularidad.`,
+      `<strong>${REVIVIDAS} la daban por perdida</strong> y volvió a funcionar al abrir la bomba y limpiarla. Pruébalo antes de tirar la tuya.`,
+    ]}
+  />
+
+  <h2>De qué se quejan los compradores</h2>
+  <p>
+    Una misma opinión puede mencionar varias cosas, así que los porcentajes no suman 100.
+  </p>
+  <BarList
+    title="La bomba da más problemas que el ruido"
+    subtitle={`Porcentaje de ${E.total} opiniones que mencionan cada problema`}
+    items={QUEJAS} total={E.total} max={30}
+  />
+  <p>
+    Quien tiene un problema escribe más que quien está contento. Por eso estas cifras no dicen que una de cada cinco fuentes se rompa: dicen <strong>por qué se rompen las que se rompen</strong>, y eso sirve para elegir y para cuidarla.
+  </p>
+
+  <h2>Cuándo falla la bomba</h2>
+  <p>
+    De las {n("averia")} opiniones con avería, {CON_PLAZO} dicen cuánto había durado. Algo más de la mitad no pasó de los seis meses.
+  </p>
+  <BarList
+    title="La mayoría de averías llega en el primer año"
+    subtitle={`${CON_PLAZO} opiniones que dan un plazo hasta el primer fallo`}
+    items={PLAZOS} total={CON_PLAZO} max={60} unidad="n"
+  />
+  <p>
+    Ese plazo tiene una parte buena: entra de lleno en la garantía legal, que en España es de <strong>tres años</strong> para lo que compras nuevo. Guarda la factura y reclama al vendedor. Varios compradores cuentan que les mandaron otra bomba o una fuente nueva.
+  </p>
+
+  <h2>Antes de tirarla, abre la bomba</h2>
+  <p>
+    Muchas bombas «muertas» están atascadas. El rotor es un imán con aspas que gira dentro de un hueco estrecho, y basta un poco de pelo, baba o cal para frenarlo. {REVIVIDAS} compradores lo descubrieron cuando ya iban a cambiarla, aunque a uno de ellos le duró solo unos meses más.
+  </p>
+  <PumpDiagram />
+  <ol>
+    <li><strong>Desenchufa</strong> y saca la bomba del agua.</li>
+    <li><strong>Quita la tapa y saca el rotor</strong> tirando del imán con los dedos. Retira el pelo del eje.</li>
+    <li><strong>Limpia el hueco</strong> con un bastoncillo o un cepillo interdental, que entra mejor.</li>
+    <li><strong>Si hay cal</strong>, deja las piezas entre 15 y 30 minutos en agua con vinagre blanco. Aclara hasta que no huela.</li>
+    <li><strong>Móntala con el depósito lleno.</strong> Si arranca pero suena a aire, tapa la salida con el dedo unos segundos: así se purga.</li>
+  </ol>
+  <p>
+    Tienes el proceso completo, con el resto de piezas, en <a href="/como-limpiar-fuente-agua-gatos/">cómo limpiar la fuente de tu gato</a>. Si vives en una zona con mucha cal, mira <a href="/dureza-agua-fuente-gatos/">cuánta lleva el agua de tu municipio</a>.
+  </p>
+
+  <h2>Qué hacen quienes la conservan años</h2>
+  <p>
+    {LARGA_VIDA.total} personas llevaban dos años o más con su fuente, y varias rondaban los ocho o diez. No tienen un modelo secreto: son casi los mismos de los que otros se quejan. Lo que se repite en sus textos es la rutina.
+  </p>
+  <ul>
+    <li><strong>Lavan la fuente cada semana</strong> o cada dos, con el agua nueva.</li>
+    <li><strong>Abren la bomba</strong>, no solo el depósito. Quien da un plazo habla de una vez a la semana, al mes o cada dos meses.</li>
+    <li><strong>Le quitan la cal con vinagre</strong> de vez en cuando, sobre todo donde el agua es dura.</li>
+    <li><strong>No dejan bajar el agua del mínimo</strong>, porque en seco la bomba se calienta y se desgasta.</li>
+  </ul>
+  <p>
+    En los foros en inglés pasa lo mismo. En un hilo de TheCatSite de 2024 sobre cada cuánto limpian la fuente, todas las personas que dieron su rutina la lavan a fondo una vez por semana. Una contaba que tardó meses en enterarse de que la bomba se abría, y que al hacerlo la hélice estaba llena de baba. Otra se pone un aviso en el calendario, que es buena idea.
+  </p>
+
+  <h2>El ruido: lo primero, mira el nivel del agua</h2>
+  <p>
+    {elogio("silenciosa")} opiniones ({pct(elogio("silenciosa"))} %) dicen que su fuente es silenciosa o casi, y {n("ruido")} ({pct(n("ruido"))} %) se quejan del ruido. A veces hablan del mismo modelo. La diferencia suele estar en el nivel: {NIVEL_BAJO} compradores explican que <strong>empieza a sonar cuando baja el agua</strong> y se calla al rellenarla.
+  </p>
+  <WaterLevelDiagram />
+  <p>
+    Más de uno lo usa de aviso: cuando suena, toca rellenar. Si la tuya zumba con el depósito lleno, sigue los pasos de <a href="/como-silenciar-fuente-agua-gatos/">cómo silenciar la fuente</a>.
+  </p>
+
+  <h2>Lo que más gusta</h2>
+  <BarList
+    title="Silenciosa, fácil de limpiar y con el gato bebiendo"
+    subtitle={`Porcentaje de ${E.total} opiniones, recuento aproximado`}
+    items={ELOGIOS} total={E.total} max={30}
+  />
+  <p>
+    {elogio("bebe")} dueños creen que su gato bebe más desde que tiene fuente. Tómalo como lo que es, una impresión: casi nadie mide el agua, y en los estudios que sí la midieron <a href="/fuente-de-agua-vs-cuenco-gatos/">la media apenas cambia</a>. Puede ser cierto en tu gato y no en la mayoría.
+  </p>
+
+  <h2>Diferencias entre modelos</h2>
+  <p>
+    Estos son los seis modelos con 30 opiniones o más. No es un ranking: sirve para ver que cada fuente falla por un sitio distinto.
+  </p>
+  <table class="tabla-tarjetas tabla-compacta">
+    <thead>
+      <tr><th>Fuente</th><th class="num">Opiniones</th><th class="num">Avería</th><th class="num">Ruido</th><th class="num">Sin recambio</th></tr>
+    </thead>
+    <tbody>
+      {POR_MODELO.map((m) => (
+        <tr>
+          <td><strong>{m.modelo}</strong> <span class="text-ink-500">({m.material})</span></td>
+          <td data-label="Opiniones" class="num">{m.n}</td>
+          <td data-label="Avería" class="num">{pct(m.averia, m.n)} %</td>
+          <td data-label="Ruido" class="num">{pct(m.ruido, m.n)} %</td>
+          <td data-label="Sin recambio" class="num">{pct(m.recambios, m.n)} %</td>
+        </tr>
+      ))}
+    </tbody>
+  </table>
+  <p>
+    La Cat Mate es un buen ejemplo de por qué conviene leer con cuidado: es de las que más averías acumula y también la que más dueños con años de uso tiene. Lleva mucho tiempo a la venta, así que hay de todo. En las dos últimas filas hay pocas opiniones, así que toma sus porcentajes como una pista.
+  </p>
+
+  <h2>Seis cosas que mirar antes de comprar</h2>
+  <ol>
+    <li><strong>Busca la bomba suelta.</strong> Si la marca no la vende, el día que falle tirarás la fuente entera.</li>
+    <li><strong>Busca los filtros.</strong> {n("recambios")} compradores no encontraban los suyos o la bomba. Comprueba que estén a la venta hoy y si sirven los de otra marca: lo tienes en la <a href="/filtros-recambio-fuentes-gatos/">tabla de filtros</a>.</li>
+    <li><strong>Que la bomba se abra.</strong> Si el manual no enseña cómo, mala señal.</li>
+    <li><strong>Que veas el nivel del agua</strong> sin levantar la tapa. Te ahorra el ruido y alarga la bomba.</li>
+    <li><strong>Que quede agua si se va la luz.</strong> Lo comentan {CORTE_LUZ} personas: en unas fuentes el plato sigue lleno y en otras el gato se queda sin nada. En cualquier caso, deja un cuenco cerca.</li>
+    <li><strong>El largo del cable y el cargador.</strong> Hay quien se encontró con un cable de 40 centímetros, y algunas fuentes vienen sin adaptador de corriente.</li>
+  </ol>
+  <p>
+    ¿Prefieres ir al grano? Responde a cinco preguntas en <a href="/fuentes-de-agua-para-gatos/">qué fuente te conviene</a> o ve a la <a href="/mejores-fuentes-agua-para-gatos/">comparativa completa</a>.
+  </p>
+
+  <h2>¿Y si el gato no la quiere?</h2>
+  <p>
+    Pasa: en {n("rechazo")} opiniones ({pct(n("rechazo"))} %) algún gato de la casa no la usó nunca. Otras {ADAPTACION} cuentan que al principio desconfiaba y luego la aceptó, casi siempre entre unas horas y tres días. Dale dos semanas con su cuenco al lado y, si no hay manera, repasa <a href="/mi-gato-no-bebe-de-la-fuente/">por qué tu gato no bebe de la fuente</a>.
+  </p>
+
+  <h2>Cómo lo hemos hecho y qué límites tiene</h2>
+  <ul>
+    <li><strong>Qué hemos analizado:</strong> las {E.total + E.repetidas} opiniones en español publicadas en zooplus.es entre {E.desde} y {E.hasta} sobre {E.modelos} fuentes con bomba. Quitamos {E.repetidas} repetidas y quedaron {E.total}. Las recogimos el {E.recogidas}.</li>
+    <li><strong>Cómo:</strong> clasificamos el texto completo de cada opinión por los temas que menciona, con ayuda de inteligencia artificial. Los elogios se contaron buscando expresiones y revisando las dudosas, así que son aproximados. Puede haber algún error de criterio: quédate con el orden y no con el decimal.</li>
+    <li><strong>Qué no demuestra:</strong> quien tiene un problema escribe más, algunos modelos han cambiado de bomba con los años y de otros hay pocas opiniones. No es una tasa de averías.</li>
+    <li><strong>Por qué estos modelos y no los que recomendamos:</strong> las normas de Amazon no permiten reutilizar sus reseñas, y las marcas que analizamos en la web apenas tienen opiniones en otras tiendas. Úsalo para saber qué mirar en cualquier fuente.</li>
+    <li><strong>Quién paga:</strong> nadie. No tenemos acuerdo con Zooplus ni con estas marcas, y los enlaces de abajo no nos dan comisión.</li>
+  </ul>
+
+  <Sources items={fuentes} note="Enlaces a las opiniones originales. Aquí solo hay recuentos: no copiamos textos ni nombres." reviewed="diciembre de 2026" />
+</GuideLayout>

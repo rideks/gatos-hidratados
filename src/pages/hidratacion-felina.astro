@@ -8,7 +8,8 @@ import TrustBanner from "../components/TrustBanner.astro";
 import KeyFacts from "../components/KeyFacts.astro";
 import VetDisclaimer from "../components/VetDisclaimer.astro";
 import Schema from "../components/Schema.astro";
-import { CATEGORIES, getActiveGuides } from "../data/taxonomy.js";
+import { CATEGORIES } from "../data/taxonomy.js";
+import GuideIndex from "../components/GuideIndex.astro";
 import { SITE } from "../config/site.js";
 import {
   buildArticle,
@@ -17,16 +18,12 @@ import {
   buildFaqPage,
   graph,
 } from "../utils/schema.js";
-import { ArrowRight, Droplets, AlertTriangle } from "lucide-react";
+import { ArrowRight, AlertTriangle } from "lucide-react";
 import Sources from "../components/Sources.astro";
 
 const canonical = "/hidratacion-felina/";
 const url = new URL(canonical, SITE.url).href;
 const categorias = CATEGORIES.filter((c) => c.silo === "hidratacion");
-const guias = getActiveGuides().filter((g) => {
-  const c = CATEGORIES.find((x) => x.id === g.category);
-  return !c || c.silo === "hidratacion";
-});
 
 const breadcrumbs = [
   { name: "Inicio", path: "/" },
@@ -277,23 +274,7 @@ const schema = graph(
       }
     </div>
 
-    <div class="not-prose mt-8">
-      <p class="eyebrow mb-3">Guías relacionadas</p>
-      <ul class="space-y-2">
-        {
-          guias.map((g) => (
-            <li>
-              <a
-                href={g.path}
-                class="inline-flex items-center gap-2 text-slate-700 hover:text-brand-700"
-              >
-                <Droplets className="w-4 h-4 text-brand-500" /> {g.title}
-              </a>
-            </li>
-          ))
-        }
-      </ul>
-    </div>
+    <div class="mt-12"><GuideIndex /></div>
 
     <Sources items={fuentes} reviewed="diciembre de 2026" />
 

@@ -1,0 +1,58 @@
+LICENCIA Y CONDICIONES DE REUTILIZACION
+Dureza del agua de consumo por municipio (España)
+
+Publicado por: https://elmapadelagua.com
+Dataset: https://elmapadelagua.com/datos
+
+Este fichero acompaña obligatoriamente a los datos. Si redistribuyes el
+dataset, redistribuye tambien este fichero: es la condicion 5 de las
+condiciones de reutilizacion del Ministerio de Sanidad.
+
+-----------------------------------------------------------------------
+1. FUENTES Y ATRIBUCION OBLIGATORIA
+-----------------------------------------------------------------------
+
+SINAC — Sistema de Información Nacional de Agua de Consumo
+  Aporta:      La dureza del agua de cada municipio, con su fecha de análisis.
+  Atribucion:  "Origen de los datos: Ministerio de Sanidad, Consumo y Bienestar Social"
+  Origen:      https://sinac.sanidad.gob.es/
+  Condiciones: https://www.sanidad.gob.es/avisoLegal/home.htm
+  Tambien:     https://sede.mscbs.gob.es/datosabiertos/condiciones.htm
+
+CartoCiudad — Instituto Geográfico Nacional
+  Aporta:      La correspondencia entre códigos postales y municipios.
+  Atribucion:  "CC BY 4.0 scne.es"
+  Origen:      https://www.cartociudad.es/
+  Condiciones: https://creativecommons.org/licenses/by/4.0/deed.es
+
+INE — Instituto Nacional de Estadística
+  Aporta:      El nombre oficial, el código y la población de los municipios.
+  Atribucion:  "Elaboración propia con datos extraídos del sitio web del INE: www.ine.es"
+  Origen:      https://www.ine.es/
+  Condiciones: https://www.ine.es/ss/Satellite?L=es_ES&c=Page&cid=1254735849170&p=1254735849170&pagename=Ayuda%2FINELayout
+
+-----------------------------------------------------------------------
+2. CONDICIONES DE USO
+-----------------------------------------------------------------------
+
+La reutilizacion, incluida la comercial, esta permitida cumpliendo:
+
+  1. No desnaturalizar el sentido de la información.
+  2. Citar la fuente de los documentos objeto de reutilización.
+  3. Mencionar la fecha de la última actualización de los documentos reutilizados.
+  4. No indicar, insinuar ni sugerir que el Ministerio de Sanidad o el INE participan, patrocinan o apoyan la reutilización.
+  5. Conservar, no alterar y no suprimir los metadatos sobre la fecha de actualización.
+
+-----------------------------------------------------------------------
+3. QUE NO GARANTIZA ESTE DATASET
+-----------------------------------------------------------------------
+
+  - No cubre todos los municipios. Solo estan los que tienen analitica
+    publicada; los huecos se declaran como huecos y no se estiman.
+  - La fecha del analisis varia mucho de un municipio a otro y viaja en
+    la columna `fecha_dato` de cada fila. Leela antes de comparar.
+  - Un municipio puede tener varias redes de abastecimiento con aguas
+    distintas. La cifra es la del registro mas reciente que publica el
+    SINAC para ese municipio, no la media de su termino.
+  - No es un dato sanitario ni sustituye al boletin oficial de tu
+    operadora. Es la dureza, es decir, cuanta cal lleva el agua.

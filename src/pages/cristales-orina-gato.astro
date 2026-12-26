@@ -20,6 +20,20 @@ const breadcrumbs = [
 
 const fuentes = [
   {
+    authors: "Albasan H, Lulich JP, Osborne CA y otros",
+    year: 2003,
+    title: "Effects of storage time and temperature on pH, specific gravity, and crystal formation in urine samples from dogs and cats",
+    source: "J Am Vet Med Assoc 222(2):176-179",
+    url: "https://pubmed.ncbi.nlm.nih.gov/12555980/",
+  },
+  {
+    authors: "Minnesota Urolith Center, Universidad de Minnesota",
+    year: 2020,
+    title: "Does water type matter?",
+    source: "vetmed.umn.edu",
+    url: "https://vetmed.umn.edu/urolith-center/advice-and-facts/does-water-type-matter",
+  },
+  {
     authors: "International Cat Care (ISFM)",
     title: "Feline lower urinary tract disease (FLUTD)",
     source: "icatcare.org",
@@ -50,11 +64,11 @@ const fuentes = [
 const faqs = [
   {
     q: "¿Los cristales en la orina del gato son graves?",
-    a: "Depende. Una pequeña cantidad de cristales puede no dar problemas, pero cuando se acumulan pueden irritar la vejiga, formar piedras o —en machos— taponar la uretra, que es una urgencia mortal. Siempre debe valorarlo el veterinario con un análisis de orina; no es algo para tratar en casa por tu cuenta.",
+    a: "Depende. Una pequeña cantidad de cristales puede no dar problemas, pero cuando se acumulan pueden irritar la vejiga, formar piedras o, sobre todo en machos, taponar la uretra, que es una urgencia mortal. Siempre debe valorarlo el veterinario con un análisis de orina; no es algo para tratar en casa por tu cuenta.",
   },
   {
     q: "¿Qué diferencia hay entre estruvita y oxalato cálcico?",
-    a: "Son los dos tipos más frecuentes. La estruvita se forma en orina más alcalina y muchas veces se disuelve con una dieta veterinaria específica, sin cirugía. El oxalato cálcico se forma en orina más ácida, es más común en gatos mayores y NO se disuelve con dieta: si forma piedras que obstruyen, hay que retirarlas. Solo un análisis de orina dice cuál tiene tu gato.",
+    a: "Son los dos tipos más frecuentes. La estruvita se forma en orina más alcalina y muchas veces se disuelve con una dieta veterinaria específica, sin cirugía. El oxalato cálcico se forma en orina más ácida, es más común en gatos mayores y no se disuelve con dieta: si forma piedras que obstruyen, hay que retirarlas. Solo un análisis de orina dice cuál tiene tu gato.",
   },
   {
     q: "¿Cuánto tarda en disolverse la estruvita con la dieta?",
@@ -66,7 +80,7 @@ const faqs = [
   },
   {
     q: "¿Puede el agua ayudar a prevenir los cristales?",
-    a: "Sí. Cuanto más líquido toma el gato, más diluida sale la orina y menos se concentran los minerales que forman cristales. Por eso el veterinario suele empezar por la comida húmeda. Una fuente puede sumar si a tu gato le gusta, pero en los estudios no diluyó la orina por sí sola.",
+    a: "Sí, sobre todo la que va en la comida. Cuanto más líquido toma el gato, más diluida sale la orina y menos se concentran los minerales que forman cristales. Por eso se suele recomendar comida húmeda. Una fuente puede sumar si a tu gato le gusta, pero en los estudios no diluyó la orina por sí sola.",
   },
   {
     q: "¿Se le pueden quitar los cristales con remedios caseros?",
@@ -86,189 +100,134 @@ const faqs = [
   noindex={false}
 >
   <p>
-    Ver «<strong>cristales</strong>» en el informe del veterinario o
-    sospecharlos porque tu gato orina raro asusta, y con razón. Pero conviene
-    entenderlos bien: no todos son iguales, no todos se tratan igual, y hay una
-    parte que <strong>sí depende de ti</strong>. Aquí va lo importante —qué son,
-    los tipos, síntomas, <strong>tratamiento</strong> y prevención—, con rigor y sin
-    alarmismo, pero marcando con claridad cuándo es una <strong>urgencia</strong
-    >.
+    Leer «cristales» en el informe del veterinario asusta. Lo primero que hay que saber es <strong>de qué tipo son</strong>, porque
+    los dos más comunes se tratan casi al revés. Aquí tienes qué significa cada uno, qué puedes hacer tú
+    en casa y cuándo hay que salir corriendo a urgencias.
   </p>
 
   <KeyFacts
     title="En resumen"
     items={[
-      "Los <strong>dos tipos</strong> más comunes son <strong>estruvita</strong> y <strong>oxalato cálcico</strong>; se tratan de forma distinta.",
-      "La <strong>estruvita se disuelve</strong> con dieta veterinaria; el <strong>oxalato no</strong> (se previene o se retira).",
-      "Solo un <strong>análisis de orina</strong> dice cuál es y cómo manejarlo: no se trata a ciegas.",
-      "Lo que puedes hacer en casa es que tome <strong>más líquido</strong>, sobre todo con comida húmeda: la orina sale más diluida.",
-      "En <strong>machos</strong>, un cristal que obstruye la uretra es una <strong>urgencia mortal</strong>.",
+      "Los dos tipos más comunes son la <strong>estruvita</strong> y el <strong>oxalato cálcico</strong>.",
+      "La estruvita se disuelve con dieta veterinaria. El oxalato, no.",
+      "Solo un <strong>análisis de orina</strong> dice cuál tiene tu gato.",
+      "Tu parte es que tome <strong>más líquido</strong>, sobre todo con comida húmeda.",
+      "Si un macho intenta orinar y no puede, es una <strong>urgencia</strong>.",
     ]}
   />
 
-  <EmergencyCallout title="Urgencia: si ves esto, ve al veterinario YA">
+  <EmergencyCallout title="Urgencia: si ves esto, ve al veterinario ya">
     <p>
-      Si tu gato —sobre todo un <strong>macho</strong>— <strong
-        >va al arenero e intenta orinar sin que salga nada</strong
-      >, se queja o maúlla al hacerlo, se lame mucho la zona, vomita o está
-      decaído, <strong>acude de inmediato a urgencias</strong>. Una obstrucción
-      urinaria por cristales puede ser mortal en cuestión de horas. No esperes.
+      Tu gato, sobre todo si es macho, <strong>va al arenero e intenta orinar sin que salga nada</strong>. Puede quejarse, lamerse mucho la zona, vomitar o estar decaído. Una uretra obstruida puede matarlo en cuestión de horas. No esperes a mañana.
     </p>
   </EmergencyCallout>
 
-  <h2>Qué son (y qué no)</h2>
+  <h2>Qué son los cristales</h2>
   <p>
-    Los cristales son <strong>minerales que precipitan en la orina</strong>{" "}
-    cuando están demasiado concentrados o el pH los favorece. En cantidades mínimas
-    pueden pasar desapercibidos; el problema llega cuando se acumulan:{" "}
-    <strong>irritan la vejiga</strong>, pueden agregarse en <strong
-      >piedras (urolitos)</strong
-    > o, en el peor caso, formar un tapón que <strong>obstruye la uretra</strong
-    >. Forman parte del conjunto de problemas que los veterinarios llaman <a
-      href="/agua-problemas-urinarios-gatos/"
-      >enfermedad del tracto urinario inferior felino (FLUTD)</a
-    >.
+    Son minerales que se solidifican cuando la orina está muy concentrada o su pH los favorece. Unos pocos
+    pueden no dar ningún problema. Si se acumulan irritan la vejiga, se unen y forman piedras (urolitos) o, en
+    el peor caso, hacen un tapón que cierra la uretra. Forman parte de lo que los veterinarios llaman <a href="/agua-problemas-urinarios-gatos/">enfermedad del tracto urinario inferior felino</a>.
   </p>
 
-  <h2>Los dos tipos más comunes</h2>
+  <h2>Estruvita y oxalato: en qué se diferencian</h2>
+  <table class="tabla-tarjetas tabla-compacta">
+    <thead><tr><th>Lo que cambia</th><th>Estruvita</th><th>Oxalato cálcico</th></tr></thead>
+    <tbody>
+      <tr>
+        <td><strong>Orina que lo favorece</strong></td>
+        <td data-label="Estruvita">Más alcalina</td>
+        <td data-label="Oxalato cálcico">Más ácida</td>
+      </tr>
+      <tr>
+        <td><strong>¿Se disuelve con dieta?</strong></td>
+        <td data-label="Estruvita">Muchas veces, sí</td>
+        <td data-label="Oxalato cálcico">No</td>
+      </tr>
+      <tr>
+        <td><strong>Si forma piedras</strong></td>
+        <td data-label="Estruvita">Dieta veterinaria y controles durante semanas</td>
+        <td data-label="Oxalato cálcico">Se retiran si dan problemas</td>
+      </tr>
+      <tr>
+        <td><strong>Más habitual en</strong></td>
+        <td data-label="Estruvita">Gatos de cualquier edad</td>
+        <td data-label="Oxalato cálcico">Gatos mayores</td>
+      </tr>
+    </tbody>
+  </table>
   <p>
-    No es un detalle técnico: de qué tipo sean cambia por completo el
-    tratamiento.
-  </p>
-  <ul>
-    <li>
-      <strong>Estruvita</strong> (fosfato amónico magnésico): se forma en orina más{
-        " "
-      }
-      <strong>alcalina</strong>. Es muy frecuente y muchas veces <strong
-        >se disuelve con una dieta veterinaria específica</strong
-      >, sin necesidad de cirugía.
-    </li>
-    <li>
-      <strong>Oxalato cálcico</strong>: se forma en orina más <strong
-        >ácida</strong
-      >, es más habitual en <strong>gatos mayores</strong> y <strong
-        >no se disuelve con dieta</strong
-      >: si forma piedras que dan problemas, hay que retirarlas. Se previene, no
-      se «deshace».
-    </li>
-  </ul>
-  <p>
-    Aquí está la clave: lo que ayuda contra un tipo puede favorecer el otro. Por
-    eso <strong>no se puede tratar a ciegas</strong>: hace falta el análisis de
-    orina que identifica el cristal.
+    Lo que ayuda contra uno puede empeorar el otro: acidificar la orina va bien para la estruvita y mal para el
+    oxalato. Por eso no se trata a ciegas.
   </p>
 
   <h2>Síntomas que debes vigilar</h2>
   <ul>
-    <li>
-      Va al arenero <strong>muchas veces</strong> y orina <strong
-        >poca cantidad</strong
-      >.
-    </li>
-    <li>Hace <strong>esfuerzo</strong> o se queja al orinar.</li>
-    <li><strong>Sangre</strong> en la orina (tono rosado o rojizo).</li>
-    <li>Se <strong>lame</strong> mucho los genitales.</li>
-    <li>
-      Orina <strong>fuera del arenero</strong>, en sitios raros o fríos (bañera,
-      suelo).
-    </li>
+    <li>Va al arenero muchas veces y deja poca orina.</li>
+    <li>Hace esfuerzo o se queja al orinar.</li>
+    <li>La orina sale rosada o rojiza.</li>
+    <li>Se lame mucho los genitales.</li>
+    <li>Orina fuera del arenero, a menudo en sitios fríos como la bañera.</li>
   </ul>
   <p>
-    Cualquiera de estos merece consulta. Y si además <strong
-      >no consigue orinar</strong
-    >, es urgencia (ver arriba).
+    Cualquiera de ellos merece una consulta. Y si no consigue orinar, es la urgencia de arriba.
   </p>
 
-  <h2>Por qué se forman, y qué controlas tú</h2>
+  <h2>Cómo se diagnostica</h2>
   <p>
-    Influyen la <strong>concentración de la orina</strong>, el <strong
-      >pH</strong
-    >, la dieta y la predisposición individual. De todo eso, lo que está en tu
-    mano es la <strong>hidratación</strong>: cuanta más agua bebe el gato, más
-    diluida está su orina y menos se «saturan» los minerales que forman
-    cristales — algo que la evidencia respalda (Buckley et al., 2011). El estrés
-    también cuenta, porque agrava la <a href="/agua-problemas-urinarios-gatos/"
-      >cistitis</a
-    > que a menudo acompaña a estos cuadros.
-  </p>
-
-  <h2>Diagnóstico: cómo se confirma</h2>
-  <p>
-    El punto de partida siempre es el <strong>análisis de orina</strong>, que
-    identifica el <strong>tipo de cristal</strong> y el pH. Si se sospechan piedras,
-    el veterinario añade <strong>ecografía o radiografía</strong>. Sin ese
-    diagnóstico no se puede elegir tratamiento, porque estruvita y oxalato piden
-    estrategias opuestas.
+    Con un análisis de orina, que identifica el cristal y mide el pH. Si el veterinario sospecha que hay
+    piedras, añadirá una ecografía o una radiografía. Pregunta <strong>cuánto tiempo ha pasado entre la recogida y el
+    análisis</strong>: en la nevera o con el paso de las horas pueden formarse cristales que en la vejiga no estaban. Lo ideal es
+    analizarla en menos de una hora.
   </p>
 
   <h2>Tratamiento según el tipo</h2>
-  <p>Una vez identificado el cristal, el manejo lo dirige el veterinario:</p>
   <ul>
     <li>
-      <strong>Estruvita:</strong> suele tratarse con una <strong
-        >dieta veterinaria disolvente</strong
-      > que acidifica la orina y reduce sus componentes. Bajo control, los cristales
-      y cálculos <strong>se disuelven en unas semanas</strong>, normalmente sin
-      cirugía.
+      <strong>Estruvita:</strong> una dieta veterinaria específica que acidifica la orina y aporta menos de
+      sus componentes. Suele tardar unas semanas y se comprueba con controles.
     </li>
     <li>
-      <strong>Oxalato cálcico:</strong> no se disuelve. Los cálculos que dan problemas{" "}
-      <strong>se retiran</strong> (cirugía u otras técnicas) y, a partir de ahí, el
-      trabajo es <strong>de prevención</strong> para que no vuelvan.
+      <strong>Oxalato cálcico:</strong> las piedras que dan problemas se retiran con cirugía u otra técnica.
+      Después, el trabajo es evitar que vuelvan.
     </li>
     <li>
-      <strong>Manejo del episodio:</strong> si hay dolor, sangre o infección, el veterinario
-      trata también los síntomas. Y si hay <strong>obstrucción</strong>, es una
-      urgencia que se resuelve en clínica de inmediato.
+      <strong>Dolor, sangre, infección u obstrucción:</strong> se tratan aparte y, si está obstruido, de inmediato
+      en la clínica.
     </li>
   </ul>
   <p>
-    En todos los casos, el <strong>seguimiento</strong> (nuevos análisis) confirma
-    que los cristales desaparecen y no vuelven. <strong>No automediques</strong
-    >: un movimiento equivocado —por ejemplo, acidificar cuando es oxalato—
-    puede empeorarlo.
+    En casa no se disuelven. Ni el vinagre, ni los suplementos «para el pH», ni cambiar de pienso a ojo:
+    cualquiera de los tres puede empeorarlo.
   </p>
 
-  <h2>¿Se pueden disolver o eliminar en casa?</h2>
-  <p>
-    La respuesta corta es <strong
-      >no por tu cuenta</strong
-    >. La estruvita solo se disuelve con la dieta veterinaria adecuada y
-    control; el oxalato ni siquiera con eso. Ni el vinagre, ni los suplementos
-    «para el pH», ni cambiar de pienso a ojo: todo eso puede{" "}
-    <strong>empeorar</strong> el cuadro. Lo único útil que puedes hacer en casa, y
-    es mucho, es <strong>diluir la orina con hidratación</strong> y vigilar los síntomas.
-  </p>
-
-  <h2>Prevención (tu parte en casa)</h2>
+  <h2>Qué puedes hacer tú</h2>
   <ul>
     <li>
-      <strong>Sube la ingesta de agua:</strong> comida húmeda y agua siempre fresca.
-      Muchos gatos beben más de una <a href="/fuentes-de-agua-para-gatos/"
-        >fuente de agua</a
-      > que de un cuenco, sobre todo si <a href="/por-que-mi-gato-no-bebe-agua/"
-        >les cuesta beber</a
-      >.
+      <strong>Dale más líquido con la comida.</strong> Es lo que mejor funciona. En un estudio con seis gatos,
+      pasar de un pienso con un 6 % de agua al mismo pienso hidratado hasta el 73 % dejó la orina más diluida y menos
+      cargada de oxalato cálcico. Con la estruvita la diferencia no fue clara. Consulta antes si ya come una dieta veterinaria.
     </li>
     <li>
-      <strong>Sigue la dieta que prescriba tu veterinario</strong> — es la herramienta
-      principal frente al tipo concreto de cristal.
+      <strong>Pon agua limpia en varios sitios.</strong> Una <a href="/fuentes-de-agua-para-gatos/">fuente</a> ayuda si a tu
+      gato le gusta el agua en movimiento. De media, en los estudios <a href="/fuente-de-agua-vs-cuenco-gatos/">no ha
+      diluido la orina</a> por sí sola.
     </li>
+    <li><strong>Sigue la dieta que te hayan mandado</strong>, sin mezclarla con otros piensos ni premios.</li>
+    <li><strong>Mantén el arenero limpio y a mano.</strong> Si le da reparo usarlo, aguantará más.</li>
     <li>
-      <strong>Arenero limpio y accesible:</strong> si el gato aguanta por un arenero
-      sucio, orina menos y concentra más.
-    </li>
-    <li>
-      <strong>Controla el peso y el estrés:</strong> el sobrepeso y el ambiente tenso
-      empeoran el cuadro urinario.
+      <strong>Vigila el peso y el estrés.</strong> Los dos empeoran los problemas urinarios, y el estrés es clave en la <a href="/agua-problemas-urinarios-gatos/">cistitis</a>.
     </li>
   </ul>
   <p>
-    Para el fondo del asunto —cuánta agua necesita y cómo lograr que beba más—
-    tienes nuestra guía de <a href="/cuanta-agua-debe-beber-un-gato/"
-      >cuánta agua debe beber un gato</a
-    > y la <a href="/hidratacion-felina/">guía pilar de hidratación felina</a>.
+    Si no sabes por dónde empezar, mira <a href="/cuanta-agua-debe-beber-un-gato/">cuánta agua necesita según su peso</a>.
+  </p>
+
+  <h2>¿Influye el agua dura del grifo?</h2>
+  <p>
+    No hay pruebas de que provoque cristales. El Centro de Urolitos de la Universidad de Minnesota
+    reconoce que nadie lo ha estudiado en gatos con cálculos y, por lo que se sabe en personas, no
+    recomienda evitarla: apunta que podría ser preferible a la destilada. Pasarte al agua embotellada solo por esto no está justificado. La cal sí
+    da guerra en la fuente, y tienes la de tu zona en <a href="/dureza-agua-fuente-gatos/">dureza del agua por municipio</a>.
   </p>
 
   <VetDisclaimer />
