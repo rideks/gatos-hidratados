@@ -17,7 +17,7 @@ import {
   buildFaqPage,
   graph,
 } from "../utils/schema.js";
-import { ArrowRight, Trash2 } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 
 const canonical = "/higiene-del-gato/";
 const url = new URL(canonical, SITE.url).href;
@@ -83,17 +83,17 @@ const schema = graph(
   <HeaderApp />
 
   <PageHeader
-    eyebrow="Silo · Higiene"
     title="Higiene y areneros del gato"
     description="Arena y areneros elegidos por salud: menos polvo, sin perfumes y pensados para que tu gato quiera usarlos. Con rigor y fuentes, no con humo."
   >
     <Breadcrumbs slot="breadcrumbs" items={breadcrumbs} />
   </PageHeader>
 
-  <main class="max-w-3xl mx-auto px-4 py-12">
+  <main class="pagina py-10 sm:py-12">
+   <div class="columna">
     {
       !active && (
-        <div class="mb-8 rounded-xl border border-amber-300 bg-amber-50 p-4 text-sm text-amber-900">
+        <div class="aviso aviso-ojo mb-8">
           <strong>Sección en construcción.</strong> Este silo está montado pero
           apagado (no aparece en menús ni buscadores). Se activa con{" "}
           <code>SILOS.higiene.active = true</code>.
@@ -111,7 +111,7 @@ const schema = graph(
       ]}
     />
 
-    <article class="prose prose-slate max-w-none">
+    <article class="prose max-w-none">
       <p>
         El arenero es, junto con el agua, el rincón que más dice sobre la salud
         de un gato — y el que peor se elige, casi siempre guiándose por el
@@ -143,24 +143,21 @@ const schema = graph(
 
     {
       guias.length > 0 && (
-        <div class="not-prose mt-4">
-          <ul class="space-y-2">
-            {guias.map((g) => (
-              <li>
-                <a
-                  href={g.path}
-                  class="inline-flex items-center gap-2 text-slate-700 hover:text-brand-700"
-                >
-                  <Trash2 className="w-4 h-4 text-brand-500" /> {g.title}
-                </a>
-              </li>
-            ))}
-          </ul>
-        </div>
+        <ul class="filas mt-3 border-t border-line" role="list">
+          {guias.map((g) => (
+            <li>
+              <a href={g.path}>
+                {g.title}
+                <ArrowRight className="w-4 h-4" aria-hidden="true" />
+              </a>
+            </li>
+          ))}
+        </ul>
       )
     }
 
-    <div class="mt-12"><TrustBanner /></div>
+    <div class="mt-14"><TrustBanner /></div>
+   </div>
   </main>
 
   <FooterApp />

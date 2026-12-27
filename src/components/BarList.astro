@@ -16,7 +16,7 @@ const filas = items.map((it) => {
 
 <figure class:list={["not-prose bar-list", !plain && "card p-5 sm:p-6 my-8"]}>
   <figcaption>
-    <Title class="font-display font-semibold text-ink text-xl leading-snug">{title}</Title>
+    <Title class="font-semibold text-ink text-lg leading-snug">{title}</Title>
     {subtitle && <p class="text-sm text-ink-500 mt-1">{subtitle}</p>}
   </figcaption>
   <ul class="mt-5 space-y-3" role="list">
@@ -32,7 +32,7 @@ const filas = items.map((it) => {
       ))
     }
   </ul>
-  {note && <p class="text-xs text-ink-500 mt-5 leading-relaxed" set:html={note} />}
+  {note && <p class="text-sm text-ink-500 mt-5 leading-relaxed" set:html={note} />}
 </figure>
 
 <style>
@@ -40,8 +40,8 @@ const filas = items.map((it) => {
   .bar {
     flex: 0 0 auto;
     width: max(3px, calc((100% - 3.5rem) * var(--w) / 100));
-    height: 14px;
-    border-radius: 0 4px 4px 0;
+    height: 12px;
+    border-radius: 0 3px 3px 0;
     background: var(--color-brand-600);
   }
   @media (forced-colors: active) {

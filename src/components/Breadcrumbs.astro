@@ -1,20 +1,20 @@
 ---
-import { ChevronRight } from "lucide-react";
+// En móvil, la página actual no se repite: su título va justo debajo.
 const { items = [] } = Astro.props;
 ---
 
 <nav aria-label="Migas de pan" class="text-sm text-ink-500">
-  <ol class="flex flex-wrap items-center gap-1">
+  <ol class="flex flex-wrap items-center gap-x-2 gap-y-1">
     {
       items.map((it, i) => (
-        <li class="flex items-center gap-1">
-          {i > 0 && <ChevronRight className="w-3.5 h-3.5 text-slate-400" />}
+        <li class:list={["flex items-center gap-2 min-w-0", i > 1 && i === items.length - 1 && "max-sm:hidden"]}>
+          {i > 0 && <span aria-hidden="true">/</span>}
           {i < items.length - 1 ? (
-            <a href={it.path} class="hover:text-brand-700">
+            <a href={it.path} class="py-0.5 hover:text-brand-700 hover:underline underline-offset-3">
               {it.name}
             </a>
           ) : (
-            <span class="text-ink-700 font-medium">{it.name}</span>
+            <span class="text-ink-700" aria-current="page">{it.name}</span>
           )}
         </li>
       ))

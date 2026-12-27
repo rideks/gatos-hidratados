@@ -54,14 +54,13 @@ const schema = graph(
   <Schema schema={schema} />
   <HeaderApp />
   <PageHeader
-    eyebrow="Sobre el proyecto"
     title="Quiénes somos y cómo analizamos"
   >
     <Breadcrumbs slot="breadcrumbs" items={breadcrumbs} />
   </PageHeader>
 
-  <main class="max-w-3xl mx-auto px-4 py-12">
-    <div class="prose max-w-none">
+  <main class="pagina py-10 sm:py-12">
+    <div class="prose max-w-[44rem]">
       <p>
         {SITE.name} nació de una frustración concreta: buscar una fuente de agua para
         un gato y encontrar decenas de "rankings" que repiten la descripción de Amazon,
@@ -74,7 +73,7 @@ const schema = graph(
 
       <h2 id="author">Quién está detrás</h2>
       <div
-        class="not-prose flex items-center gap-4 my-5 p-4 rounded-2xl bg-brand-50 border border-brand-100"
+        class="not-prose flex items-center gap-4 my-5"
       >
         {
           person && AUTHOR.person.avatar ? (
@@ -84,7 +83,7 @@ const schema = graph(
               width="64"
               height="64"
               loading="lazy"
-              class="w-16 h-16 rounded-full object-cover border border-brand-200 shrink-0"
+              class="w-16 h-16 rounded-full object-cover shrink-0"
             />
           ) : (
             <img
@@ -93,15 +92,15 @@ const schema = graph(
               width="64"
               height="64"
               loading="lazy"
-              class="w-16 h-16 rounded-2xl shrink-0"
+              class="w-14 h-14 rounded-xl shrink-0"
             />
           )
         }
         <div>
-          <p class="font-display font-semibold text-ink text-lg leading-tight">
+          <p class="font-semibold text-ink text-lg leading-tight">
             {person ? AUTHOR.person.name : AUTHOR.team}
           </p>
-          <p class="text-sm text-brand-700 font-medium">
+          <p class="text-ink-500">
             {person ? AUTHOR.person.jobTitle : "Redacción y análisis de producto"}
           </p>
         </div>

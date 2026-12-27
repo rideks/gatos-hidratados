@@ -12,17 +12,15 @@ import { ArrowRight } from "lucide-react";
 
 const enlaces = [
   {
-    eyebrow: "Comparativa",
     title: "Mejores fuentes de agua para gatos",
     href: "/mejores-fuentes-agua-para-gatos/",
   },
-  { eyebrow: "Todo", title: "Catálogo completo", href: "/catalogo/" },
+  { title: "Catálogo completo", href: "/catalogo/" },
   {
-    eyebrow: "Guía",
     title: "Hidratación felina",
     href: "/hidratacion-felina/",
   },
-  { eyebrow: "Inicio", title: "Volver a la portada", href: "/" },
+  { title: "Volver a la portada", href: "/" },
 ];
 ---
 
@@ -33,39 +31,25 @@ const enlaces = [
 >
   <HeaderApp />
 
-  <main class="max-w-2xl mx-auto px-4 pt-28 pb-20 text-center">
-    <p
-      class="font-display font-extrabold text-brand-600 text-7xl sm:text-8xl tracking-tight"
-    >
-      404
-    </p>
-    <h1 class="font-display font-extrabold text-ink text-2xl sm:text-3xl mt-3">
-      Esta página se ha escapado
-    </h1>
-    <p class="text-ink-500 mt-3 max-w-md mx-auto">
-      Como los gatos, a veces un enlace se va de paseo. La página que buscas no
-      existe o ha cambiado de sitio. Prueba por aquí:
-    </p>
-
-    <div class="mt-8 grid sm:grid-cols-2 gap-3 text-left">
-      {
-        enlaces.map((e) => (
-          <a
-            href={e.href}
-            class="group flex items-center gap-3 rounded-xl border border-brand-200 p-4 hover:border-brand-300 hover:shadow-md transition"
-          >
-            <ArrowRight className="w-5 h-5 text-brand-600 shrink-0" />
-            <span>
-              <span class="block text-xs font-bold text-brand-700 uppercase">
-                {e.eyebrow}
-              </span>
-              <span class="block font-semibold text-ink group-hover:text-brand-700">
+  <main class="pagina pt-16 pb-24 sm:pt-24">
+    <div class="columna">
+      <h1 class="t-pagina">Esta página se ha escapado</h1>
+      <p class="text-ink-700 text-lg mt-3 leading-relaxed">
+        Como los gatos, a veces un enlace se va de paseo. La página que buscas no
+        existe o ha cambiado de sitio (error 404). Prueba por aquí:
+      </p>
+      <ul class="filas mt-7 border-t border-line" role="list">
+        {
+          enlaces.map((e) => (
+            <li>
+              <a href={e.href}>
                 {e.title}
-              </span>
-            </span>
-          </a>
-        ))
-      }
+                <ArrowRight className="w-4 h-4" aria-hidden="true" />
+              </a>
+            </li>
+          ))
+        }
+      </ul>
     </div>
   </main>
 

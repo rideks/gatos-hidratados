@@ -12,7 +12,7 @@ export const SITE = {
     "Comparamos fuentes de agua y filtros para gatos con los mismos criterios y decimos también lo malo. Guías de hidratación con fuentes veterinarias.",
   locale: "es_ES",
   lang: "es",
-  themeColor: "#221f1b",
+  themeColor: "#ffffff",
   defaultOgImage: "/og-default.jpg",
 };
 

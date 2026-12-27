@@ -2,14 +2,18 @@
 import { SITE, SILOS } from "../config/site.js";
 import { megaMenus, primaryLinks } from "../config/navigationData.js";
 import MobileDrawer from "./react/MobileDrawer.jsx";
-import { ArrowRight } from "lucide-react";
+
+const aqui = Astro.url.pathname.replace(/\/?$/, "/");
+const activo = (href) => aqui === href || (href !== "/" && aqui.startsWith(href));
+const enlace =
+  "inline-flex items-center gap-1 py-2 font-medium text-ink-700 hover:text-brand-700 transition-colors aria-[current]:text-brand-700 aria-[current]:font-semibold";
 ---
 
 <header
-  class="sticky top-0 z-40 bg-paper/85 backdrop-blur-md border-b border-line"
+  class="sticky top-0 z-40 bg-paper/95 backdrop-blur-sm border-b border-line"
 >
   <div
-    class="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between gap-6"
+    class="pagina h-16 flex items-center justify-between gap-3 sm:gap-6"
   >
     <a
       href="/"
@@ -17,7 +21,7 @@ import { ArrowRight } from "lucide-react";
       aria-label={`${SITE.name} — inicio`}
     >
       <span
-        class="inline-flex items-center justify-center w-9 h-9 rounded-lg bg-ink text-white"
+        class="inline-flex items-center justify-center w-9 h-9 rounded-lg bg-brand-700 text-white"
       >
         <!-- marca: felino minimal (orejas) -->
         <svg
@@ -35,7 +39,7 @@ import { ArrowRight } from "lucide-react";
         </svg>
       </span>
       <span
-        class="font-display font-semibold text-ink text-[1.15rem] leading-none tracking-tight"
+        class="font-display font-semibold text-ink text-[1.3rem] leading-none tracking-tight"
         >{SITE.name}</span
       >
     </a>
@@ -49,7 +53,8 @@ import { ArrowRight } from "lucide-react";
           <div class="relative group">
             <a
               href={menu.path}
-              class="inline-flex items-center gap-1 font-medium text-ink-700 hover:text-ink py-2 transition-colors"
+              aria-current={activo(menu.path) ? "page" : undefined}
+              class={enlace}
             >
               {menu.label}
               <svg
@@ -66,7 +71,7 @@ import { ArrowRight } from "lucide-react";
             <div class="absolute left-0 top-full pt-3 opacity-0 invisible translate-y-1 group-hover:opacity-100 group-hover:visible group-hover:translate-y-0 group-focus-within:opacity-100 group-focus-within:visible group-focus-within:translate-y-0 transition-all duration-150">
               <div
                 class:list={[
-                  "rounded-xl border border-line bg-surface shadow-[0_24px_60px_-24px_rgba(22,21,20,.35)] p-6 grid gap-6",
+                  "card shadow-[0_20px_48px_-20px_rgb(23_33_29_/_.35)] p-6 grid gap-6",
                   menu.columns.length >= 3
                     ? "w-[640px] grid-cols-3"
                     : menu.columns.length === 2
@@ -76,22 +81,21 @@ import { ArrowRight } from "lucide-react";
               >
                 {menu.columns.map((col) => (
                   <div>
-                    <p class="kicker mb-3">{col.title}</p>
-                    <ul class="space-y-2.5">
+                    <p class="text-sm text-ink-500 mb-2">{col.title}</p>
+                    <ul class="space-y-0.5">
                       {col.links.map((l) => (
                         <li>
                           <a
                             href={l.href}
                             class:list={[
-                              "text-sm transition-colors",
+                              "block py-1.5 text-[0.9375rem] leading-snug transition-colors",
                               l.more
-                                ? "font-medium text-brand-700 hover:text-brand-800"
-                                : "text-ink-700 hover:text-brand-700",
-                              l.bold && "font-semibold text-ink",
+                                ? "font-semibold text-brand-700 hover:underline underline-offset-3"
+                                : "text-ink hover:text-brand-700",
+                              l.bold && "font-semibold",
                             ]}
                           >
                             {l.name}
-                            {l.more && " →"}
                           </a>
                         </li>
                       ))}
@@ -107,7 +111,8 @@ import { ArrowRight } from "lucide-react";
         primaryLinks.map((l) => (
           <a
             href={l.href}
-            class="font-medium text-ink-700 hover:text-ink transition-colors"
+            aria-current={activo(l.href) ? "page" : undefined}
+            class={enlace}
           >
             {l.name}
           </a>
@@ -118,10 +123,9 @@ import { ArrowRight } from "lucide-react";
     <div class="flex items-center gap-2">
       <a
         href="/mejores-fuentes-agua-para-gatos/"
-        class="btn btn-accent !py-2.5 !px-4 !text-sm whitespace-nowrap"
+        class="btn btn-accent btn-corto whitespace-nowrap max-[359px]:px-3"
       >
-        <span>Ver mejores<span class="max-[379px]:sr-only"> fuentes</span></span>{" "}
-        <ArrowRight className="w-4 h-4 shrink-0 max-sm:hidden" />
+        <span>Ver mejores<span class="max-[379px]:sr-only"> fuentes</span></span>
       </a>
       <div class="lg:hidden">
         <MobileDrawer client:load menus={megaMenus} links={primaryLinks} />

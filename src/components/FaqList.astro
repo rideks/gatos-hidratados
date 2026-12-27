@@ -1,6 +1,6 @@
 ---
-import { ChevronDown } from "lucide-react";
-const { faqs = [], title = "Preguntas frecuentes" } = Astro.props;
+// Preguntas frecuentes: el mismo acordeón en toda la web.
+const { faqs = [], title = "Preguntas frecuentes", id = "preguntas-frecuentes" } = Astro.props;
 const items = faqs
   .map((f) => ({ q: f.q || f.question, a: f.a || f.answer }))
   .filter((f) => f.q && f.a);
@@ -8,20 +8,16 @@ const items = faqs
 
 {
   items.length > 0 && (
-    <section class="not-prose">
-      {title && (
-        <h2 class="font-display font-semibold text-ink text-2xl mb-5">
-          {title}
-        </h2>
-      )}
-      <div class="rounded-xl border border-brand-200 overflow-hidden bg-surface divide-y divide-brand-100">
+    <section class="not-prose" id={id}>
+      {title && <h2 class="t-apartado">{title}</h2>}
+      <div class="mt-4 border-y border-line divide-y divide-line">
         {items.map((f) => (
-          <details class="group">
-            <summary class="faq-summary flex items-center justify-between gap-4 p-4 cursor-pointer select-none font-semibold text-ink hover:bg-brand-50/50 transition-colors">
+          <details>
+            <summary class="faq-summary flex items-center justify-between gap-4 min-h-14 py-3.5 cursor-pointer font-semibold text-ink leading-snug hover:text-brand-700 transition-colors">
               <span>{f.q}</span>
-              <ChevronDown className="faq-chevron w-4 h-4 text-brand-500 shrink-0" />
+              <svg class="faq-chevron w-5 h-5 text-brand-600 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
             </summary>
-            <p class="px-4 pb-4 -mt-1 text-ink-700 leading-relaxed">{f.a}</p>
+            <p class="pb-5 pr-9 text-ink-700 leading-relaxed">{f.a}</p>
           </details>
         ))}
       </div>

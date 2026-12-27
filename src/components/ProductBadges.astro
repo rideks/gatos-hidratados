@@ -9,13 +9,11 @@ const { product, class: cls = "" } = Astro.props;
 
 {
   product?.editorsPick && (
-    <span class:list={["inline-flex flex-wrap items-center gap-1.5", cls]}>
-      <span
-        class="inline-flex items-center gap-1 rounded-md btn-accent text-white text-[11px] font-semibold px-2 py-0.5 leading-none"
-        title="Entre las mejores notas de nuestro análisis"
-      >
-        <BadgeCheck className="w-3 h-3" /> Selección FelinLab
-      </span>
+    <span
+      class:list={["inline-flex items-center gap-1 text-sm font-semibold text-brand-700", cls]}
+      title="Entre las mejores notas de nuestro análisis"
+    >
+      <BadgeCheck className="w-4 h-4 shrink-0" aria-hidden="true" /> Selección FelinLab
     </span>
   )
 }

@@ -17,13 +17,10 @@ const {
   data-affiliate-location={location}
   data-product-name={productName}
   data-product-price={price}
-  class:list={["btn btn-honey group/cta", full && "w-full"]}
+  class:list={["btn btn-honey whitespace-nowrap", full && "w-full"]}
 >
   {label}
-  <ArrowUpRight
-    size={16}
-    className="opacity-90 group-hover/cta:translate-x-0.5 group-hover/cta:-translate-y-0.5 transition-transform"
-  />
+  <ArrowUpRight size={16} aria-hidden="true" />
 </a>
 <script>
   // Script procesado (no is:inline): Astro lo incluye UNA vez por página aunque

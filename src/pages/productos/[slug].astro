@@ -5,7 +5,9 @@ import FooterApp from "../../components/FooterApp.astro";
 import Breadcrumbs from "../../components/Breadcrumbs.astro";
 import Schema from "../../components/Schema.astro";
 import ProsCons from "../../components/ProsCons.astro";
-import StarRating from "../../components/StarRating.astro";
+import Nota from "../../components/Nota.astro";
+import FaqList from "../../components/FaqList.astro";
+import ProductImage from "../../components/ProductImage.astro";
 import AffiliateButton from "../../components/AffiliateButton.astro";
 import ProductCard from "../../components/ProductCard.astro";
 import SpecTable from "../../components/SpecTable.astro";
@@ -15,6 +17,7 @@ import BundleBox from "../../components/BundleBox.astro";
 import AuthorByline from "../../components/AuthorByline.astro";
 import StickyBuyBar from "../../components/StickyBuyBar.astro";
 import {
+  sinCortes,
   getMainImage,
   getPros,
   getCons,
@@ -22,7 +25,6 @@ import {
   formatEUR,
 } from "../../utils/product.js";
 import {
-  getReadableTags,
   productos,
   getRelated,
   getBySubcategory,
@@ -53,14 +55,7 @@ import {
   buildFaqPage,
   graph,
 } from "../../utils/schema.js";
-import {
-  ArrowRight,
-  Star,
-  Target,
-  Sparkles,
-  RefreshCw,
-  FlaskConical,
-} from "lucide-react";
+import { ArrowRight, Star } from "lucide-react";
 
 export function getStaticPaths() {
   return productos.map((product) => ({
@@ -191,11 +186,29 @@ const related = esFiltro
   : tabla.length
     ? []
     : getRelated(product, 2);
-const tags = getReadableTags(product.tags, 4);
 // Valoraciones de Amazon: apagadas (ver SHOW_AMAZON_RATINGS en config/commerce.js).
 const reviewsFmt = SHOW_AMAZON_RATINGS && product.reviews
   ? Number(product.reviews).toLocaleString("es-ES")
   : null;
+
+// Lo que decide la compra, junto al botón. En un filtro, los campos significan
+// otra cosa (ver SpecTable).
+const sp = product.specs || {};
+const claves = (
+  esFiltro
+    ? [["Contenido", sp.capacity || product.capacity], ["Cambio", sp.cats], ["Compatible con", sp.filter], ["Capas", sp.material]]
+    : [["Capacidad", sp.capacity || product.capacity], ["Material", sp.material || product.material], ["Ruido declarado", sp.noise], ["Alimentación", sp.power]]
+)
+  .map(([t, v]) => [t, corto(v)])
+  .filter(([, v]) => v && v !== "—");
+
+const indice = [
+  { id: "opinion", titulo: "Nuestra opinión" },
+  hasProsCons(product) && { id: "pros-y-contras", titulo: "A favor y en contra" },
+  product.specs && { id: "ficha-tecnica", titulo: "Ficha técnica" },
+  tabla.length > 1 && { id: "alternativas", titulo: "Frente a sus alternativas" },
+  faqs.length > 0 && { id: "preguntas-frecuentes", titulo: "Preguntas frecuentes" },
+].filter(Boolean);
 
 // null si el producto no tiene review editorial y los precios están apagados.
 const productNode = buildProductNode(product, { pageUrl: absoluteUrl });
@@ -228,176 +241,104 @@ const schema = graph(
   <Schema schema={schema} />
   <HeaderApp />
 
-  <main class="max-w-3xl mx-auto px-4 pt-8 sm:pt-12 pb-28 lg:pb-16">
+  <main class="pagina pt-8 sm:pt-10 pb-28 lg:pb-20">
     <Breadcrumbs items={dedupedBreadcrumbs} />
 
     <article>
-      <!-- Cabecera SEO (estática): marca, título, sellos, estrellas y tags.
-           No cambia con la variante, así que se renderiza en servidor. -->
-      <header class="mt-4">
-        <p class="text-xs font-bold text-brand-700 uppercase tracking-wide">
-          {product.brand}
-        </p>
-        <h1
-          class="font-display font-extrabold text-ink text-2xl sm:text-3xl leading-tight mt-1"
-        >
-          {product.name}
-        </h1>
-        <ProductBadges product={product} class="mt-2" />
-
-        <div class="flex flex-wrap items-center gap-x-3 gap-y-1 mt-2">
-          <StarRating slug={product.slug} label={true} size={15} />
+      <!-- Dibujo, título, nota, datos clave y compra. La isla solo cambia la foto y
+           el precio según la variante; el resto va en HTML dentro de ella. -->
+      <ProductMedia product={product} client:load>
+        <header>
+          <ProductBadges product={product} class="mb-2" />
+          <h1 class="t-pagina !text-[clamp(1.75rem,1.4rem+1.6vw,2.5rem)]">{sinCortes(product.name)}</h1>
+          <div class="flex flex-wrap items-center gap-x-4 gap-y-1 mt-4">
+            <Nota slug={product.slug} grande texto />
+            {
+              reviewsFmt && (
+                <span class="inline-flex items-center gap-1 text-sm text-ink-500">
+                  <Star className="w-3.5 h-3.5" /> {product.rating} · {reviewsFmt} valoraciones en Amazon
+                </span>
+              )
+            }
+          </div>
           {
-            reviewsFmt && (
-              <span class="inline-flex items-center gap-1 text-xs text-slate-500">
-                <Star className="w-3.5 h-3.5 fill-amber-400 text-amber-400" />{" "}
-                {product.rating} · {reviewsFmt} valoraciones en Amazon
-              </span>
+            product.bestFor && (
+              <p class="mt-4 text-lg text-ink-700 leading-relaxed">
+                <strong class="font-semibold text-ink">Ideal para:</strong> {product.bestFor}
+              </p>
             )
           }
-        </div>
+          {
+            claves.length > 0 && (
+              <dl class="mt-5 grid grid-cols-2 gap-x-6 gap-y-3.5 border-t border-line pt-4">
+                {claves.map(([t, v]) => (
+                  <div>
+                    <dt class="text-sm text-ink-500">{t}</dt>
+                    <dd class="font-medium text-ink leading-snug mt-0.5">{v}</dd>
+                  </div>
+                ))}
+              </dl>
+            )
+          }
+        </header>
+      </ProductMedia>
 
-        {
-          tags.length > 0 && (
-            <ul class="mt-3 flex flex-wrap gap-1.5">
-              {tags.map((t) => (
-                <li class="text-[11px] font-semibold text-brand-700 bg-brand-50 rounded-full px-2.5 py-1">
-                  {t}
-                </li>
-              ))}
-            </ul>
-          )
-        }
-
-      </header>
-
-      <!-- Bloque interactivo: galería + variante + precio + descuento + CTA.
-           Isla React con estado único; Astro renderiza el HTML inicial (SEO ok). -->
-      <div class="mt-5">
-        <ProductMedia product={product} client:load />
-        <div class="mt-5">
-          <AuthorByline
-            datePublished={product.datePublished}
-            dateModified={product.updatedAt}
-          />
-        </div>
-      </div>
-
+     <div class="con-lateral mt-12 sm:mt-16">
+      <div class="min-w-0 columna">
       <!-- Aviso: existe un modelo más reciente -->
       {
         product.newerModel && (
           <section class="mt-6">
-            <div class="flex items-start gap-3 rounded-xl border border-amber-300 bg-amber-50 p-4">
-              <span class="inline-flex bg-amber-400 text-ink p-2 rounded-lg shrink-0">
-                <Sparkles className="w-4 h-4" />
-              </span>
-              <div>
-                <p class="font-semibold text-ink">Hay un modelo más reciente</p>
-                <p class="text-sm text-ink-700/80 mt-0.5">
-                  {product.newerModel.name}
-                  {product.newerModel.note
-                    ? ` — ${product.newerModel.note}`
-                    : ""}
-                  .
-                  {formatEUR(product.newerModel.price)
-                    ? ` Desde ${formatEUR(product.newerModel.price)}.`
-                    : ""}
-                </p>
-                {newerInternal ? (
-                  <a
-                    href={newerInternal}
-                    class="inline-flex items-center gap-1 text-sm font-semibold text-brand-700 hover:text-brand-800 mt-1.5"
-                  >
-                    Ver nuestro análisis del modelo nuevo{" "}
-                    <ArrowRight className="w-4 h-4" />
-                  </a>
-                ) : newerAmazon ? (
-                  <a
-                    href={newerAmazon}
-                    target="_blank"
-                    rel="sponsored nofollow noopener"
-                    class="inline-flex items-center gap-1 text-sm font-semibold text-brand-700 hover:text-brand-800 mt-1.5"
-                  >
-                    Ver el modelo nuevo en Amazon{" "}
-                    <ArrowRight className="w-4 h-4" />
-                  </a>
-                ) : null}
-              </div>
-            </div>
-          </section>
-        )
-      }
-
-      <!-- Comprados juntos: recomienda su recambio compatible -->
-      <div class="mt-8">
-        <BundleBox
-          main={product.slug}
-          auto
-          title={esFiltro ? "Junto con su fuente" : "Complétalo con su recambio"}
-        />
-      </div>
-
-      <!-- Mantenimiento: enlace contextual a la guía de frecuencia (solo filtros) -->
-      {
-        product.subcategory === "filtros-fuente" && guia && (
-          <section class="mt-6">
-            <div class="flex items-start gap-3 rounded-xl border border-brand-200 bg-brand-50 p-5">
-              <span class="inline-flex bg-brand-600 text-white p-2 rounded-lg shrink-0">
-                <RefreshCw className="w-5 h-5" />
-              </span>
-              <div>
-                <p class="text-xs font-bold text-brand-700 uppercase tracking-wide">
-                  Mantenimiento
-                </p>
-                <p class="text-slate-800 mt-0.5">
-                  <strong>{product.specs?.cats?.split(" · ")[0] || "Cada 2-4 semanas"}</strong>, según la marca. Con
-                  varios gatos, quédate con el plazo corto. Más en{" "}
-                  <a
-                    href={guia.path}
-                    class="font-semibold text-brand-700 underline underline-offset-2"
-                  >
-                    cada cuánto cambiar el filtro de la fuente
-                  </a>
-                  .
-                </p>
-              </div>
+            <div class="aviso aviso-ojo">
+              <p class="aviso-titulo">Hay un modelo más reciente</p>
+              <p class="mt-0.5">
+                {product.newerModel.name}
+                {product.newerModel.note
+                  ? ` — ${product.newerModel.note}`
+                  : ""}
+                .
+                {formatEUR(product.newerModel.price)
+                  ? ` Desde ${formatEUR(product.newerModel.price)}.`
+                  : ""}
+              </p>
+              {newerInternal ? (
+                <a href={newerInternal} class="inline-block mt-1.5">Ver nuestro análisis del modelo nuevo</a>
+              ) : newerAmazon ? (
+                <a
+                  href={newerAmazon}
+                  target="_blank"
+                  rel="sponsored nofollow noopener"
+                  class="inline-block mt-1.5">Ver el modelo nuevo en Amazon</a
+                >
+              ) : null}
             </div>
           </section>
         )
       }
 
       <!-- Reseña editorial -->
-      <section class="mt-10">
-        <h2 class="font-display font-extrabold text-ink text-2xl mb-3">
-          Nuestra opinión
-        </h2>
-        <p class="text-ink-700 leading-relaxed">{product.dynamicReview}</p>
-        <p class="mt-4 flex items-start gap-2 text-sm text-ink-500">
-          <FlaskConical className="w-4 h-4 mt-0.5 shrink-0 text-brand-600" />
-          <span>
-            Aún no hemos tenido {esFiltro ? "este recambio" : "esta unidad"} en casa:
-            es un análisis a partir de los datos que publica el fabricante,
-            comparados con los del resto del catálogo.{" "}
-            <a href="/quienes-somos/" class="font-semibold text-brand-700 underline underline-offset-2">Cómo analizamos</a>.
-          </span>
+      <section class=" [section+&]:mt-10" id="opinion">
+        <h2 class="t-apartado">Nuestra opinión</h2>
+        <p class="mt-3 text-[1.0625rem] text-ink-700 leading-[1.7]">{product.dynamicReview}</p>
+        <p class="aviso mt-6 text-[0.9688rem]">
+          Aún no hemos tenido {esFiltro ? "este recambio" : "esta unidad"} en casa:
+          es un análisis a partir de los datos que publica el fabricante,
+          comparados con los del resto del catálogo. <a href="/quienes-somos/">Cómo analizamos</a>.
         </p>
+        <div class="mt-6">
+          <AuthorByline
+            datePublished={product.datePublished}
+            dateModified={product.updatedAt}
+          />
+        </div>
       </section>
 
-      <!-- Ideal para -->
+      <!-- Pros / contras -->
       {
-        product.bestFor && (
-          <section class="mt-6">
-            <div class="flex items-start gap-3 rounded-xl border border-brand-200 bg-brand-50 p-5">
-              <span class="inline-flex bg-brand-600 text-white p-2 rounded-lg shrink-0">
-                <Target className="w-5 h-5" />
-              </span>
-              <div>
-                <p class="text-xs font-bold text-brand-700 uppercase tracking-wide">
-                  Ideal para
-                </p>
-                <p class="text-slate-800 mt-0.5">{product.bestFor}</p>
-              </div>
-            </div>
+        hasProsCons(product) && (
+          <section class="mt-14" id="pros-y-contras">
+            <h2 class="t-apartado mb-5">A favor y en contra</h2>
+            <ProsCons pros={getPros(product)} cons={getCons(product)} />
           </section>
         )
       }
@@ -405,35 +346,46 @@ const schema = graph(
       <!-- Ficha técnica -->
       {
         product.specs && (
-          <section class="mt-8">
+          <section class="mt-14" id="ficha-tecnica">
+            <h2 class="t-apartado mb-4">Ficha técnica</h2>
             <SpecTable specs={product.specs} tipo={esFiltro ? "filtro" : "fuente"} />
+            {
+              esFiltro && guia && (
+                <p class="mt-4 text-ink-700">
+                  <strong class="font-semibold text-ink">{product.specs?.cats?.split(" · ")[0] || "Cada 2-4 semanas"}</strong>, según la marca. Con
+                  varios gatos, quédate con el plazo corto. Más en <a
+                    href={guia.path}
+                    class="font-semibold text-brand-700 underline decoration-brand-300 underline-offset-3"
+                    >cada cuánto cambiar el filtro de la fuente</a
+                  >.
+                </p>
+              )
+            }
           </section>
         )
       }
 
-      <!-- Pros / contras -->
-      {
-        hasProsCons(product) && (
-          <section class="mt-8">
-            <ProsCons pros={getPros(product)} cons={getCons(product)} />
-          </section>
-        )
-      }
+      <!-- Comprados juntos: recomienda su recambio compatible -->
+      <div class="mt-14">
+        <BundleBox
+          main={product.slug}
+          auto
+          title={esFiltro ? "Junto con su fuente" : "Complétalo con su recambio"}
+        />
+      </div>
 
       <!-- Frente a sus alternativas: datos del catálogo, misma vara para todas -->
       {
         tabla.length > 1 && (
-          <section class="mt-10">
-            <h2 class="font-display font-extrabold text-ink text-2xl mb-2">
-              Frente a sus alternativas
-            </h2>
-            <p class="text-ink-700 mb-4">
+          <section class="mt-14" id="alternativas">
+            <h2 class="t-apartado">Frente a sus alternativas</h2>
+            <p class="text-ink-700 mt-2 mb-5">
               Las más parecidas de las que tenemos analizadas, por tipo ({
                 inalambrica(product) ? "sin cable" : "con cable"
               }) y por nota. El ruido es el que declara cada fabricante. Los filtros al
               año, contando un cambio al mes.
             </p>
-            <div class="prose prose-slate max-w-none overflow-x-auto">
+            <div class="prose max-w-none overflow-x-auto" tabindex="0" role="region" aria-label="Tabla de alternativas">
               <table class="tabla-tarjetas tabla-compacta !my-0">
                 <thead>
                   <tr>
@@ -474,71 +426,24 @@ const schema = graph(
       <!-- FAQ dinámica -->
       {
         faqs.length > 0 && (
-          <section class="mt-10">
-            <h2 class="font-display font-extrabold text-ink text-2xl mb-5">
-              Preguntas frecuentes
-            </h2>
-            <div class="space-y-4">
-              {faqs.map((f) => (
-                <details class="rounded-xl border border-brand-200 p-4">
-                  <summary class="font-bold text-ink cursor-pointer">
-                    {f.question}
-                  </summary>
-                  <p class="text-slate-700 mt-2">{f.answer}</p>
-                </details>
-              ))}
-            </div>
-          </section>
+          <div class="mt-14">
+            <FaqList faqs={faqs} />
+          </div>
         )
       }
-
-      <!-- CTA final (usa el enlace por defecto del producto) -->
-      <section class="mt-10">
-        <AffiliateButton
-          href={product.amazonUrl}
-          productName={product.name}
-          location="ficha-final"
-          full={true}
-        />
-      </section>
-
-      <!-- Sigue leyendo -->
-      <section class="mt-10 border-t border-brand-200 pt-8">
-        <h2 class="font-display font-extrabold text-ink text-2xl mb-4">
-          Sigue leyendo
-        </h2>
-        <div class="space-y-3">
-          {sigueLeyendo.map((l) => (
-            <a
-              href={l.path}
-              class="group flex items-center gap-3 rounded-xl border border-brand-200 p-4 hover:border-brand-300 hover:shadow-md transition"
-            >
-              <ArrowRight className="w-5 h-5 text-brand-600 shrink-0" />
-              <span>
-                <span class="block text-xs font-bold text-brand-700 uppercase">
-                  {l.label}
-                </span>
-                <span class="block font-semibold text-ink group-hover:text-brand-700">
-                  {l.title}
-                </span>
-              </span>
-            </a>
-          ))}
-        </div>
-      </section>
 
       <!-- Relacionados -->
       {
         related.length > 0 && (
-          <section class="mt-12">
-            <h2 class="font-display font-extrabold text-ink text-2xl mb-5">
+          <section class="mt-14">
+            <h2 class="t-apartado mb-5">
               {esFiltro
                 ? related.length > 1
                   ? "Las fuentes con las que encaja"
                   : "La fuente con la que encaja"
                 : "Alternativas que hemos analizado"}
             </h2>
-            <div class="grid gap-6 sm:grid-cols-2">
+            <div class="grid gap-4 sm:gap-5 sm:grid-cols-2">
               {related.map((p) => (
                 <ProductCard product={p} />
               ))}
@@ -546,6 +451,50 @@ const schema = graph(
           </section>
         )
       }
+
+      <!-- Sigue leyendo -->
+      <section class="mt-14">
+        <h2 class="t-apartado">Sigue leyendo</h2>
+        <ul class="filas mt-3 border-t border-line" role="list">
+          {sigueLeyendo.map((l) => (
+            <li>
+              <a href={l.path}>
+                <span><span class="text-ink-500 font-normal">{l.label}:</span> {l.title}</span>
+                <ArrowRight className="w-4 h-4" aria-hidden="true" />
+              </a>
+            </li>
+          ))}
+        </ul>
+      </section>
+      </div>
+
+      <!-- En escritorio, el botón de compra y el índice acompañan al leer -->
+      <aside class="hidden lg:block">
+        <div class="sticky top-24">
+          <div class="card p-4">
+            <div class="lamina h-32 flex items-center justify-center">
+              <ProductImage src={getMainImage(product)} slug={product.slug} alt="" />
+            </div>
+            <p class="font-semibold text-ink leading-snug mt-3">{shortName(product)}</p>
+            <Nota slug={product.slug} texto class="mt-2" />
+            {
+              product.availability !== "OutOfStock" && (
+                <div class="mt-4">
+                  <AffiliateButton href={product.amazonUrl} productName={product.name} location="ficha-lateral" label="Ver en Amazon" full />
+                </div>
+              )
+            }
+          </div>
+          <nav aria-label="En esta ficha" class="mt-6">
+            <ul class="border-l border-line text-sm">
+              {indice.map((i) => (
+                <li><a href={`#${i.id}`} class="block -ml-px border-l-2 border-transparent pl-4 py-1.5 leading-snug text-ink-700 hover:border-brand-600 hover:text-brand-700 transition-colors">{i.titulo}</a></li>
+              ))}
+            </ul>
+          </nav>
+        </div>
+      </aside>
+     </div>
     </article>
   </main>
   <StickyBuyBar product={product} />

@@ -2,63 +2,53 @@
 @plugin "@tailwindcss/typography";
 
 /* ============================================================================
-   Felinlab — SISTEMA DE DISEÑO v2 · "El laboratorio felino independiente"
+   Felinlab — SISTEMA DE DISEÑO v3
    ----------------------------------------------------------------------------
-   Producto digital de confianza (banco de pruebas), no una web "cute" de gatos.
-   Personalidad felina con restricción: tipografía técnica, sistema de puntuación
-   y un único felino gráfico fuerte. Nada de texturas ni adornos decorativos.
+   Fondo blanco, un gris verdoso claro para separar zonas y color con significado:
+     · verde (brand)  → navegar y destacar
+     · ámbar (honey)  → SOLO el botón de compra en Amazon y los avisos
+     · rojo           → SOLO urgencias veterinarias y «en contra»
+   Serif en los títulos de página y de sección (h1, h2); lo demás, en sans.
+   Todas las páginas empiezan en el mismo borde izquierdo que el logo.
    ============================================================================ */
 @theme {
-  /* Tipografía: serif editorial cálida (display) + humanista (texto) + datos mono */
   --font-display: "Newsreader Variable", Georgia, "Times New Roman", serif;
   --font-sans: "Hanken Grotesk Variable", ui-sans-serif, system-ui, sans-serif;
-  --font-mono: "JetBrains Mono Variable", ui-monospace, "SFMono-Regular", monospace;
 
-  /* Marca — verde PINO (confianza/vet/natural), algo más cálido que el teal anterior */
-  --color-brand-50: #e9f0ea;
-  --color-brand-100: #cfe2d5;
+  /* Marca: verde pino */
+  --color-brand-50: #edf5f0;
+  --color-brand-100: #d6e8dd;
   --color-brand-200: #a6cab2;
   --color-brand-300: #72ab88;
   --color-brand-400: #3d8a64;
-  /* acento vivo */
   --color-brand-500: #2f7657;
   --color-brand-600: #276b52;
-  /* primario (pino) */
-  --color-brand-700: #1f5641;
+  --color-brand-700: #1f5641; /* primario */
   --color-brand-800: #1a4838;
   --color-brand-900: #143a2d;
 
-  /* Acento MIEL — la calidez humana / llamadas a la acción (nuevo) */
-  --color-honey-50: #f8ead2;
-  --color-honey-400: #e7a556;
-  --color-honey-500: #e0913a;
-  /* acento */
-  --color-honey-600: #c2761f;
-  /* hover */
-  --color-honey-700: #9e5f16;
+  /* Ámbar: comprar y avisar */
+  --color-honey-50: #fdf5e6;
+  --color-honey-400: #f3bf6d;
+  --color-honey-500: #f0a93f;
+  --color-honey-600: #e2972b; /* hover, siempre con texto oscuro */
+  --color-honey-700: #8a530e; /* texto */
 
-  /* Ink cálido (marrón casi negro) para texto y superficies oscuras */
-  --color-ink: #241d16;
-  --color-ink-800: #2f271e;
-  --color-ink-700: #4a4033;
-  --color-ink-500: #6f6454;
-  --color-ink-400: #8a7f6d;
-  /* texto secundario cálido */
+  /* Texto: casi negro con un punto de verde */
+  --color-ink: #17211d;
+  --color-ink-800: #24302a;
+  --color-ink-700: #3f4b45;
+  --color-ink-500: #5b6761;
+  --color-ink-400: #7d8983;
 
-  /* Lienzo papel avena (más cálido que el hueso anterior) */
-  --color-paper: #f4ecdf;
-  --color-paper-200: #ebe0d0;
-  --color-surface: #fbf7ee;
-  /* superficie de tarjetas (cálida, no blanco puro) */
-  --color-line: #e6dcc8;
-  /* hairline cálida */
-  --color-blush: #efdccb;
-  /* relleno cálido suave (placeholders, fondos) */
+  /* Superficies */
+  --color-paper: #ffffff;
+  --color-surface: #ffffff;
+  --color-paper-200: #f3f6f4; /* zonas, fondos de dibujo, avisos neutros */
+  --color-blush: #e8edea; /* desactivado, agotado */
+  --color-line: #dde4e0;
 
-  /* Acento de puntuación (estrellas) — se mantiene */
-  --color-amber-rating: #e0a340;
-
-  --radius: 14px;
+  --radius: 12px;
 }
 
 *,
@@ -91,7 +81,7 @@ body {
   color: var(--color-ink);
   font-family: var(--font-sans);
   font-size: 1rem;
-  line-height: 1.65;
+  line-height: 1.6;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeLegibility;
@@ -106,118 +96,235 @@ body {
   }
 }
 
-/* Titulares: display técnica, tracking ceñido, peso medio-alto */
-h1,
-h2,
-h3,
-.font-display {
-  font-family: var(--font-display);
-  font-weight: 600;
-  letter-spacing: -0.005em;
-  line-height: 1.08;
+/* Titulares. Solo h1 y h2 van en serif; el tamaño lo pone cada clase .t-*. */
+@layer base {
+  h1,
+  h2 {
+    font-family: var(--font-display);
+    font-weight: 560;
+    letter-spacing: -0.014em;
+    line-height: 1.12;
+  }
+
+  h3,
+  h4 {
+    font-weight: 650;
+    letter-spacing: -0.006em;
+    line-height: 1.3;
+  }
 }
 
-/* Etiqueta estructural (kicker) en mono */
-.kicker,
-.eyebrow {
-  font-family: var(--font-mono);
-  font-weight: 600;
-  font-size: 0.7rem;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: var(--color-brand-600);
+/* Foco visible, el mismo en toda la web. */
+:where(a:any-link, button, summary, input, select, [tabindex="0"]):focus-visible {
+  outline: 3px solid var(--color-brand-500);
+  outline-offset: 3px;
+  border-radius: 4px;
 }
 
-.u-data {
-  font-family: var(--font-mono);
-  font-variant-numeric: tabular-nums;
-}
+/* Todo esto va en capa: una utilidad de Tailwind siempre puede matizarlo. */
+@layer components {
+  /* Tamaños de título: página, sección de portada, sección de artículo */
+  .t-pagina {
+    font-size: clamp(2rem, 1.55rem + 1.9vw, 2.75rem);
+    line-height: 1.08;
+    color: var(--color-ink);
+  }
+  .t-seccion {
+    font-size: clamp(1.7rem, 1.45rem + 1vw, 2.2rem);
+    color: var(--color-ink);
+  }
+  .t-apartado {
+    font-size: 1.6rem;
+    color: var(--color-ink);
+  }
 
-/* ── Botones (sistema consistente, estados hover/active/focus) ─────────────── */
-.btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: .5rem;
-  font-weight: 600;
-  font-size: .95rem;
-  line-height: 1;
-  padding: .8rem 1.25rem;
-  border-radius: 10px;
-  transition: transform .12s ease, background-color .15s ease, border-color .15s ease, box-shadow .15s ease;
-  cursor: pointer;
-  white-space: nowrap;
-  text-decoration: none;
-}
+  /* Ancho y columnas. .con-lateral: texto a la izquierda e índice a la derecha. */
+  .pagina {
+    max-width: 72rem;
+    margin-inline: auto;
+    padding-inline: 1rem;
+  }
+  .columna {
+    max-width: 44rem;
+  }
+  @media (min-width: 64rem) {
+    .con-lateral {
+      display: grid;
+      grid-template-columns: minmax(0, 44rem) 15rem;
+      justify-content: space-between;
+    }
+  }
 
-.btn:active {
-  transform: translateY(1px);
-}
+  .kicker,
+  .eyebrow {
+    font-weight: 600;
+    font-size: 0.875rem;
+    line-height: 1.4;
+    color: var(--color-brand-700);
+  }
 
-.btn:focus-visible {
-  outline: none;
-  box-shadow: 0 0 0 3px var(--color-brand-200);
-}
+  /* Cifras: misma anchura para que las columnas cuadren. */
+  .u-data {
+    font-variant-numeric: tabular-nums;
+  }
 
-.btn-primary {
-  background: var(--color-ink);
-  color: #fff;
-}
+  /* Nuestra nota. No son estrellas a propósito: no se confunde con Amazon. */
+  .nota {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 0.05em;
+    border-radius: 6px;
+    background: var(--color-brand-700);
+    color: #fff;
+    font-weight: 700;
+    font-size: 0.9375rem;
+    line-height: 1;
+    padding: 0.36em 0.5em;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+  .nota small {
+    font-size: 0.74em;
+    font-weight: 500;
+    color: var(--color-brand-100);
+  }
+  .nota-grande {
+    font-size: 1.5rem;
+    border-radius: 8px;
+  }
 
-.btn-primary:hover {
-  background: var(--color-ink-800);
-}
+  /* ── Botones ─────────────────────────────────────────────────────────── */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 2.875rem;
+    padding: 0.5rem 1.15rem;
+    border: 1px solid transparent;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 0.975rem;
+    line-height: 1.2;
+    text-align: center;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+  }
+  .btn > svg {
+    flex: none;
+  }
+  .btn-corto {
+    min-height: 2.5rem;
+    padding: 0.35rem 0.9rem;
+    font-size: 0.9rem;
+  }
+  .btn-accent {
+    background: var(--color-brand-700);
+    color: #fff;
+  }
+  .btn-accent:hover {
+    background: var(--color-brand-900);
+  }
+  /* Solo para ir a comprar a Amazon. */
+  .btn-honey {
+    background: var(--color-honey-500);
+    color: var(--color-ink);
+  }
+  .btn-honey:hover {
+    background: var(--color-honey-600);
+  }
+  .btn-ghost {
+    background: var(--color-paper);
+    color: var(--color-ink);
+    border-color: var(--color-ink-400);
+  }
+  .btn-ghost:hover {
+    border-color: var(--color-brand-700);
+    color: var(--color-brand-700);
+  }
 
-.btn-accent {
-  background: var(--color-brand-700);
-  color: #fff;
-}
+  /* ── Tarjetas y fondos ───────────────────────────────────────────────── */
+  .card {
+    background: var(--color-surface);
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius);
+  }
+  .card-hover {
+    transition: border-color 0.15s ease, box-shadow 0.2s ease;
+  }
+  .card-hover:hover {
+    border-color: var(--color-brand-400);
+    box-shadow: 0 6px 20px -12px rgb(23 33 29 / 0.35);
+  }
+  /* Fondo de un dibujo o una foto de producto. */
+  .lamina {
+    background: var(--color-paper-200);
+    border-radius: 8px;
+    overflow: hidden;
+  }
 
-.btn-honey {
-  background: var(--color-honey-500);
-  color: #2b1c08;
-  border: 1px solid var(--color-honey-600);
-}
+  /* ── Avisos: uno solo, con tres tonos ────────────────────────────────── */
+  .aviso {
+    border-radius: var(--radius);
+    background: var(--color-paper-200);
+    color: var(--color-ink-700);
+    padding: 1.15rem 1.25rem;
+    line-height: 1.6;
+  }
+  .aviso strong,
+  .aviso-titulo {
+    color: var(--color-ink);
+    font-weight: 650;
+  }
+  .aviso a:not(.btn) {
+    color: var(--color-brand-700);
+    font-weight: 600;
+    text-decoration: underline;
+    text-decoration-color: var(--color-brand-300);
+    text-underline-offset: 3px;
+  }
+  .aviso-ojo {
+    background: var(--color-honey-50);
+  }
+  .aviso-urgente {
+    background: #fdf0ef;
+    color: #6d1d18;
+  }
+  .aviso-urgente :is(strong, .aviso-titulo, a):not(.btn) {
+    color: #8f1d16;
+  }
 
-.btn-honey:hover {
-  background: var(--color-honey-600);
-  color: #fff;
-}
-
-.btn-ghost {
-  background: transparent;
-  color: var(--color-ink);
-  border: 1px solid var(--color-line);
-}
-
-.btn-ghost:hover {
-  border-color: var(--color-ink);
-  background: #fff;
-}
-
-.btn-onink {
-  background: rgba(255, 255, 255, .1);
-  color: #fff;
-  border: 1px solid rgba(255, 255, 255, .22);
-}
-
-.btn-onink:hover {
-  background: rgba(255, 255, 255, .16);
-  border-color: rgba(255, 255, 255, .4);
-}
-
-/* ── Tarjeta base ──────────────────────────────────────────────────────────── */
-.card {
-  background: var(--color-surface);
-  border: 1px solid var(--color-line);
-  border-radius: var(--radius);
-  transition: border-color .15s ease, box-shadow .2s ease, transform .2s ease;
-}
-
-.card-hover:hover {
-  border-color: var(--color-brand-300);
-  box-shadow: 0 12px 30px -18px rgba(22, 21, 20, .35);
-  transform: translateY(-2px);
+  /* ── Lista de enlaces con filete ─────────────────────────────────────── */
+  .filas > li {
+    border-bottom: 1px solid var(--color-line);
+  }
+  .filas > li:last-child {
+    border-bottom: 0;
+  }
+  .filas > li > a {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    min-height: 3rem;
+    padding-block: 0.7rem;
+    font-weight: 500;
+    line-height: 1.35;
+    color: var(--color-ink);
+    transition: color 0.15s ease;
+  }
+  .filas > li > a:hover {
+    color: var(--color-brand-700);
+  }
+  .filas > li > a > svg:last-child {
+    flex: none;
+    color: var(--color-brand-600);
+    transition: transform 0.15s ease;
+  }
+  .filas > li > a:hover > svg:last-child {
+    transform: translateX(2px);
+  }
 }
 
 .hairline {
@@ -262,41 +369,70 @@ h3,
   }
 }
 
-/* Prose editorial (guías) */
+/* Texto de las guías */
 .prose {
-  --tw-prose-body: #2b2926;
+  --tw-prose-body: #2c3732;
   --tw-prose-headings: var(--color-ink);
   --tw-prose-links: var(--color-brand-700);
   --tw-prose-bold: var(--color-ink);
-  --tw-prose-counters: var(--color-brand-600);
-  --tw-prose-bullets: var(--color-brand-300);
-  --tw-prose-quote-borders: var(--color-brand-400);
-  font-size: 1.06rem;
-  line-height: 1.75;
+  --tw-prose-counters: var(--color-brand-700);
+  --tw-prose-bullets: var(--color-brand-400);
+  --tw-prose-quote-borders: var(--color-line);
+  --tw-prose-th-borders: var(--color-ink-400);
+  --tw-prose-td-borders: var(--color-line);
+  font-size: 1.0625rem;
+  line-height: 1.7;
 }
 
 /* Sin tocar lo que va en bloques .not-prose (tarjetas, herramientas…). */
-.prose :is(h2, h3):not(.not-prose *) {
-  font-family: var(--font-display);
-  letter-spacing: -0.005em;
-  scroll-margin-top: 1rem;
-}
-
 .prose h2:not(.not-prose *) {
-  margin-top: 2.4em;
+  font-size: 1.6rem;
+  font-weight: 560;
+  line-height: 1.18;
+  margin-top: 2.1em;
+  margin-bottom: 0.6em;
+}
+.prose > h2:first-child:not(.not-prose *),
+.prose > .aviso:first-child {
+  margin-top: 0;
+}
+.prose h3:not(.not-prose *) {
+  font-size: 1.175rem;
+  font-weight: 650;
+  margin-top: 1.7em;
 }
 
-.prose a {
+.prose a:not(.not-prose *) {
   font-weight: 600;
   text-underline-offset: 3px;
   text-decoration-color: var(--color-brand-300);
 }
 
-.prose a:hover {
-  text-decoration-color: var(--color-brand-600);
+.prose a:not(.not-prose *):hover {
+  text-decoration-color: currentColor;
 }
 
-/* ── Tablas responsive ───────────────────────────────────────────────── */
+/* ── Tablas ──────────────────────────────────────────────────────────── */
+.prose table:not(.not-prose *) {
+  font-size: 0.9688rem;
+  line-height: 1.5;
+}
+.prose thead th:not(.not-prose *) {
+  font-weight: 600;
+  font-size: 0.875rem;
+  color: var(--color-ink-700);
+  vertical-align: bottom;
+}
+.prose tbody td:not(.not-prose *) {
+  padding-block: 0.7rem;
+}
+
+/* Una tabla detrás de su título va pegada a él. */
+.prose h2 + table:not(.not-prose *),
+.prose h2 + div > table:first-child {
+  margin-top: 0.9rem;
+}
+
 /* Celdas numéricas: no se parten ("≈ 28 €" en una línea) y alinean cifras. */
 .prose :is(th, td).num {
   text-align: right;
@@ -315,6 +451,12 @@ h3,
     padding-left: 0.45em;
     padding-right: 0.45em;
   }
+  .prose table:not(.tabla-tarjetas) :is(th, td):first-child {
+    padding-left: 0;
+  }
+  .prose table:not(.tabla-tarjetas) :is(th, td):last-child {
+    padding-right: 0;
+  }
   .prose table.tabla-tarjetas,
   .prose table.tabla-tarjetas :is(tbody, tr, td) {
     display: block;
@@ -330,7 +472,7 @@ h3,
   }
   .prose table.tabla-tarjetas tr {
     border: 1px solid var(--color-line);
-    border-radius: 0.75rem;
+    border-radius: var(--radius);
     background: var(--color-surface);
     padding: 0.75rem 1rem;
     margin-bottom: 0.75rem;
@@ -346,11 +488,8 @@ h3,
   .prose table.tabla-tarjetas td[data-label]::before {
     content: attr(data-label);
     display: block;
-    font-size: 0.7rem;
-    font-weight: 600;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-    color: var(--color-brand-700);
+    font-size: 0.875rem;
+    color: var(--color-ink-500);
     margin-bottom: 0.1rem;
   }
   /* .tabla-compacta: datos cortos (una cifra, un sí/no). Etiqueta a la izquierda y
@@ -363,5 +502,211 @@ h3,
   }
   .prose table.tabla-tarjetas.tabla-compacta td[data-label]::before {
     margin-bottom: 0;
+  }
+}
+
+/* ── Comparador de los rankings (react/ProductComparison.jsx) ────────────── */
+.comparador {
+  container-type: inline-size;
+}
+.comparador table {
+  width: 100%;
+  margin-top: 0.75rem;
+  border-collapse: collapse;
+  font-size: 0.9375rem;
+  line-height: 1.4;
+  text-align: left;
+}
+.comparador thead th {
+  padding: 0 0.75rem 0.6rem 0;
+  border-bottom: 1px solid var(--color-ink-400);
+  font-weight: 600;
+  font-size: 0.875rem;
+  color: var(--color-ink-700);
+}
+.comparador tbody tr {
+  border-bottom: 1px solid var(--color-line);
+}
+.comparador tbody :is(th, td) {
+  padding: 0.8rem 0.75rem 0.8rem 0;
+  vertical-align: middle;
+  color: var(--color-ink-700);
+}
+.comparador tbody :is(th, td):last-child {
+  padding-right: 0;
+  text-align: right;
+}
+.comparador .modelo {
+  width: 40%;
+  font-weight: 600;
+  color: var(--color-ink);
+}
+.comparador .modelo > * {
+  vertical-align: middle;
+}
+.comparador .modelo a {
+  display: inline-block;
+  max-width: calc(100% - 4.5rem);
+}
+.comparador .miniatura {
+  display: inline-block;
+  width: 3.5rem;
+  height: 3.5rem;
+  padding: 0.15rem;
+  margin-right: 0.8rem;
+}
+.comparador .etiqueta,
+.comparador .en-amazon {
+  display: none;
+}
+
+@container (max-width: 38rem) {
+  .comparador table,
+  .comparador tbody {
+    display: block;
+  }
+  .comparador thead {
+    display: none;
+  }
+  .comparador tbody {
+    border-top: 1px solid var(--color-line);
+  }
+  .comparador tbody tr {
+    display: grid;
+    grid-template-columns: 4.5rem auto minmax(0, 1fr) auto;
+    column-gap: 0.9rem;
+    row-gap: 0.15rem;
+    padding-block: 1.1rem;
+  }
+  .comparador tbody :is(th, td) {
+    padding: 0;
+    grid-column: 2 / -1;
+  }
+  .comparador .modelo {
+    display: contents;
+  }
+  .comparador .miniatura {
+    grid-row: 1 / span 5;
+    grid-column: 1;
+    width: 4.5rem;
+    height: 4.5rem;
+    margin: 0;
+  }
+  .comparador .modelo a {
+    grid-column: 2 / 4;
+    grid-row: 1;
+    max-width: none;
+    font-size: 1rem;
+    line-height: 1.3;
+    padding-bottom: 0.25rem;
+  }
+  .comparador tbody .puntos {
+    grid-column: 4;
+    grid-row: 1;
+  }
+  /* Ruido y capacidad comparten línea: el dato ya se entiende sin su rótulo, que
+     queda solo para lectores de pantalla. */
+  .comparador tbody .dato-noise {
+    grid-column: 2;
+  }
+  .comparador tbody .dato-noise + .dato-capacity {
+    grid-column: 3 / -1;
+  }
+  .comparador tbody .dato-noise + .dato-capacity::before {
+    content: "·";
+    margin-right: 0.4rem;
+    margin-left: -0.5rem;
+  }
+  .comparador .etiqueta {
+    display: inline-block;
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  .comparador tbody td.compra:last-child {
+    text-align: left;
+    padding-top: 0.7rem;
+  }
+  .comparador .en-amazon {
+    display: inline;
+  }
+}
+
+/* ── Cara a cara (comparativas/[slug].astro) ─────────────────────────────── */
+.duelo {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+  text-align: left;
+  line-height: 1.4;
+}
+.duelo thead th {
+  position: sticky;
+  top: 4rem;
+  z-index: 1;
+  background: var(--color-paper);
+  padding: 0.9rem 1rem 0.8rem;
+  border-bottom: 1px solid var(--color-ink-400);
+  font-size: 1.0625rem;
+  font-weight: 650;
+  color: var(--color-ink);
+}
+.duelo thead th:first-child {
+  width: 30%;
+}
+.duelo tbody :is(th, td) {
+  padding: 0.85rem 1rem;
+  border-bottom: 1px solid var(--color-line);
+  vertical-align: top;
+  color: var(--color-ink-700);
+}
+.duelo tbody th {
+  padding-left: 0;
+  font-weight: 500;
+  color: var(--color-ink-500);
+}
+.duelo .gana {
+  background: var(--color-brand-50);
+  color: var(--color-ink);
+  font-weight: 600;
+}
+.duelo .gana svg {
+  display: inline-block;
+  vertical-align: -0.2em;
+  margin-right: 0.3rem;
+  color: var(--color-brand-600);
+}
+@media (max-width: 639px) {
+  .duelo,
+  .duelo :is(thead, tbody) {
+    display: block;
+  }
+  .duelo thead {
+    position: sticky;
+    top: 4rem;
+    z-index: 1;
+  }
+  .duelo tr {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+  .duelo thead th {
+    position: static;
+    padding-inline: 0.75rem;
+  }
+  .duelo thead th:first-child {
+    display: none;
+  }
+  .duelo tbody th {
+    grid-column: 1 / -1;
+    padding: 0.9rem 0 0.35rem;
+    border-bottom: 0;
+    font-size: 0.875rem;
+  }
+  .duelo tbody td {
+    padding: 0.6rem 0.75rem 0.75rem;
   }
 }

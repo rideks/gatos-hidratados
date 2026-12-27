@@ -6,7 +6,7 @@ const fechaTxt = (iso) =>
   new Date(`${iso}T00:00:00Z`).toLocaleDateString("es-ES", { month: "long", year: "numeric", timeZone: "UTC" });
 
 const campo =
-  "mt-1.5 block w-full min-h-12 rounded-lg border border-ink-500 bg-white px-3 text-base text-ink " +
+  "mt-1.5 block w-full min-h-12 rounded-lg border border-ink-400 bg-white px-3 text-base text-ink " +
   "focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-brand-600 disabled:opacity-55";
 
 // provincias: [{ slug, nombre, mediana }]   cortes: dureza en los percentiles 1-99
@@ -44,7 +44,7 @@ export default function HardnessLookup({ provincias, cortes }) {
 
   return (
     <div className="card p-5 sm:p-7">
-      <h2 className="font-display font-semibold text-ink text-2xl">¿Cuánta cal lleva tu agua?</h2>
+      <h2 className="t-apartado">¿Cuánta cal lleva tu agua?</h2>
       <div className="grid sm:grid-cols-2 gap-4 mt-4">
         <label className="block text-sm font-semibold text-ink-700">
           Provincia
@@ -71,7 +71,7 @@ export default function HardnessLookup({ provincias, cortes }) {
 
       <div aria-live="polite">
         {estado === "error" && (
-          <p className="mt-4 rounded-lg border border-honey-400 bg-honey-50 p-3 text-sm text-ink">
+          <p className="aviso aviso-ojo mt-4">
             No se han podido cargar los municipios. Comprueba la conexión y{" "}
             <button type="button" onClick={() => cargar(prov)} className="font-semibold text-brand-700 underline underline-offset-2">
               vuelve a intentarlo
@@ -83,9 +83,9 @@ export default function HardnessLookup({ provincias, cortes }) {
           <div className="mt-6 border-t border-line pt-6">
             <p className="text-sm text-ink-700">{m[0]}{p && p.nombre !== m[0] ? ` (${p.nombre})` : ""}</p>
             <p className="mt-1 flex flex-wrap items-baseline gap-x-3">
-              <span className="font-sans text-5xl font-semibold text-ink leading-none">{fhTxt(m[1])}</span>
+              <span className="u-data text-5xl font-semibold text-ink leading-none">{fhTxt(m[1])}</span>
               <span className="text-lg text-ink-700">°fH</span>
-              <span className="font-display text-2xl font-semibold text-brand-700">Agua {banda.nombre.toLowerCase()}</span>
+              <span className="text-2xl font-semibold text-brand-700">Agua {banda.nombre.toLowerCase()}</span>
             </p>
 
             <div className="relative mt-7" aria-hidden="true">
@@ -105,7 +105,7 @@ export default function HardnessLookup({ provincias, cortes }) {
                   />
                 ))}
               </div>
-              <div className="relative h-5 mt-1 text-xs text-ink-500 u-data">
+              <div className="relative h-5 mt-1 text-sm text-ink-500 u-data">
                 <span className="absolute left-0">0</span>
                 {[7, 15, 30].map((c) => (
                   <span key={c} className="absolute -translate-x-1/2" style={{ left: `${(100 * c) / FIN}%` }}>{c}</span>
@@ -114,23 +114,23 @@ export default function HardnessLookup({ provincias, cortes }) {
               </div>
             </div>
 
-            <dl className="grid sm:grid-cols-2 gap-4 mt-5">
-              <div className="rounded-xl border border-brand-200 bg-brand-50 p-4">
+            <dl className="grid sm:grid-cols-2 gap-x-8 gap-y-5 mt-7">
+              <div className="border-t border-line pt-3">
                 <dt className="text-sm text-ink-700">Quitar la cal a la bomba</dt>
-                <dd className="font-display font-semibold text-ink text-xl mt-1">{banda.cada}</dd>
+                <dd className="font-semibold text-ink text-xl mt-0.5">{banda.cada}</dd>
               </div>
-              <div className="rounded-xl border border-line bg-paper/60 p-4">
+              <div className="border-t border-line pt-3">
                 <dt className="text-sm text-ink-700">Comparada con España</dt>
-                <dd className="font-display font-semibold text-ink text-xl mt-1">
+                <dd className="font-semibold text-ink text-xl mt-0.5">
                   {masBlandos >= 50 ? `Más dura que el ${masBlandos} %` : `Más blanda que el ${Math.min(99, 100 - masBlandos)} %`}
                 </dd>
-                <dd className="text-xs text-ink-500 mt-1">
+                <dd className="text-sm text-ink-500 mt-1">
                   de los municipios con dato{p?.mediana != null && lista.length > 1 ? `. Mediana de ${p.nombre}: ${fhTxt(p.mediana)} °fH` : ""}
                 </dd>
               </div>
             </dl>
             <p className="mt-4 text-ink-700">{banda.texto}</p>
-            <p className="mt-3 text-xs text-ink-500 leading-relaxed">
+            <p className="mt-3 text-sm text-ink-500 leading-relaxed">
               Análisis de {fechaTxt(m[2])}. Un municipio puede tener varias redes con aguas distintas, así que en tu calle puede cambiar.
               La frecuencia es orientativa y es criterio nuestro. Origen de los datos: Ministerio de Sanidad, Consumo y Bienestar Social.
             </p>

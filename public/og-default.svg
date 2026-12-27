@@ -1,58 +1,19 @@
-<svg width="1200" height="630" viewBox="0 0 1200 630" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="FelinLab — El laboratorio felino independiente">
-  <defs>
-    <linearGradient id="paper" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#F7F2EA"/>
-      <stop offset="1" stop-color="#F1EADD"/>
-    </linearGradient>
-    <clipPath id="frame"><rect width="1200" height="630" rx="0"/></clipPath>
-  </defs>
-
-  <!-- Fondo papel cálido -->
-  <g clip-path="url(#frame)">
-    <rect width="1200" height="630" fill="url(#paper)"/>
-
-    <!-- Acento de profundidad: círculo verde muy suave tras el matraz -->
-    <circle cx="965" cy="315" r="230" fill="#166f5a" opacity="0.07"/>
-
-    <!-- Rejilla técnica sutil (aire de "laboratorio") -->
-    <g stroke="#166f5a" stroke-width="1" opacity="0.06">
-      <line x1="88" y1="150" x2="1112" y2="150"/>
-      <line x1="88" y1="480" x2="1112" y2="480"/>
-    </g>
-
-    <!-- Barra de marca lateral -->
-    <rect x="0" y="0" width="14" height="630" fill="#166f5a"/>
-
-    <!-- ── Columna de texto ── -->
-    <!-- Kicker -->
-    <g>
-      <rect x="88" y="118" width="12" height="12" rx="6" fill="#166f5a"/>
-      <text x="112" y="129" font-family="'Space Grotesk', system-ui, sans-serif" font-size="24" font-weight="700" letter-spacing="3" fill="#166f5a">ANÁLISIS INDEPENDIENTE · GATOS</text>
-    </g>
-
-    <!-- Wordmark: Felin (tinta) + Lab (verde) -->
-    <text x="84" y="330" font-family="'Space Grotesk', system-ui, sans-serif" font-size="148" font-weight="800" letter-spacing="-3" fill="#1C1712">Felin<tspan fill="#166f5a">Lab</tspan></text>
-
-    <!-- Tagline -->
-    <text x="88" y="400" font-family="'Space Grotesk', system-ui, sans-serif" font-size="40" font-weight="500" fill="#6B6157">El laboratorio felino independiente</text>
-
-    <!-- Pie: dominio -->
-    <g>
-      <circle cx="94" cy="556" r="7" fill="#166f5a"/>
-      <text x="112" y="565" font-family="'Space Grotesk', system-ui, sans-serif" font-size="30" font-weight="700" fill="#1C1712">felinlab.com</text>
-    </g>
-
-    <!-- ── Marca: matraz (lab) con gota (agua) ── -->
-    <g transform="translate(858 168) scale(3.05)">
-      <!-- líquido -->
-      <path d="M26,62 L70,62 L77,86 C80,91 76,95 70,95 L26,95 C20,95 16,91 19,86 Z" fill="#166f5a" opacity="0.22"/>
-      <!-- contorno del matraz -->
-      <path d="M42,10 L42,36 L19,86 C16,91 20,95 26,95 L70,95 C76,95 80,91 77,86 L54,36 L54,10 Z"
-            fill="none" stroke="#166f5a" stroke-width="5.5" stroke-linejoin="round"/>
-      <!-- boca del matraz -->
-      <line x1="37" y1="10" x2="59" y2="10" stroke="#166f5a" stroke-width="5.5" stroke-linecap="round"/>
-      <!-- gota (guiño a hidratación) -->
-      <path d="M48,40 C48,40 40,50 40,57 a8,8 0 0 0 16,0 C56,50 48,40 48,40 Z" fill="#166f5a"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-label="FelinLab: qué fuente de agua comprar para tu gato, y cuándo no hace falta">
+  <!-- Origen de og-default.png y og-default.jpg (se exportan con las tipografías de la web). -->
+  <rect width="1200" height="630" fill="#ffffff"/>
+  <rect x="724" width="476" height="630" fill="#f3f6f4"/>
+  <g transform="translate(72 72) scale(1.75)">
+    <rect width="32" height="32" rx="7" fill="#1f5641"/>
+    <g transform="translate(4 4.2)" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M4 4l4 5h8l4-5v9a8 8 0 0 1-16 0z"/><path d="M9 15h.01M15 15h.01"/>
     </g>
   </g>
+  <text x="146" y="113" font-family="'Newsreader Variable', Georgia, serif" font-size="40" font-weight="600" letter-spacing="-0.6" fill="#17211d">FelinLab</text>
+  <g font-family="'Newsreader Variable', Georgia, serif" font-size="61" font-weight="560" letter-spacing="-1.2" fill="#17211d">
+    <text x="70" y="272">Qué fuente de agua</text>
+    <text x="70" y="340">comprar para tu gato,</text>
+    <text x="70" y="408" fill="#276b52">y cuándo no hace falta</text>
+  </g>
+  <text x="72" y="552" font-family="'Hanken Grotesk Variable', system-ui, sans-serif" font-size="28" font-weight="500" fill="#5b6761">felinlab.com</text>
+  <svg x="752" y="115" width="420" height="400" viewBox="0 0 200 200"   ><ellipse cx="102" cy="169" rx="74" ry="6" fill="#17211d" opacity=".08"></ellipse><path d="M32 98 L40 158 Q41 168 52 168 H148 Q159 168 160 158 L168 98 Z" fill="#ffffff" stroke="#33423b" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"></path><path d="M50 77 H150 Q154 77 156 80 L168 95 Q170 100 164 100 H36 Q30 100 32 95 L44 80 Q46 77 50 77 Z" fill="#dbe2de" stroke="#33423b" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"></path><path d="M55 82 H145 L155 95 H45 Z" fill="#9fd0df"></path><path d="M100 74 V90" stroke="#6db4c9" stroke-width="7" stroke-linecap="round"></path><rect x="80" y="40" width="40" height="36" rx="7" fill="#4c5653" stroke="#33423b" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"></rect><circle cx="100" cy="58" r="5" fill="#ffffff"></circle><g><rect x="136" y="148" width="22" height="12" rx="2.5" fill="#2f7657" stroke="#fff" stroke-width="2"></rect><rect x="159" y="151.5" width="3" height="5" fill="#2f7657"></rect><path d="M148 150 L143.5 155 H150 L146 159" fill="none" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"></path></g></svg>
 </svg>

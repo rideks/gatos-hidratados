@@ -93,21 +93,20 @@ const schema = graph(
   <HeaderApp />
 
   <PageHeader
-    eyebrow="Categoría · Hidratación"
     title="Fuentes de agua para gatos: cómo elegir la tuya"
     description="Responde a cinco preguntas y verás cuáles encajan, por qué, y en qué flojea cada una."
   >
     <Breadcrumbs slot="breadcrumbs" items={breadcrumbs} />
   </PageHeader>
 
-  <main class="max-w-6xl mx-auto px-4 py-10 sm:py-12">
+  <main class="pagina py-10 sm:py-14">
     <h2 class="sr-only">Selector de fuentes</h2>
     <FountainFinder client:load fuentes={paraElegir} />
 
     <!-- Cómo elegir (contenido editorial del hub) -->
-    <div class="mt-16 pt-12 border-t border-line grid lg:grid-cols-[minmax(0,1fr)_18rem] gap-x-16 gap-y-10">
-      <section class="prose prose-slate max-w-none min-w-0">
-        <h2 class="!mt-0">Antes de nada: ¿la necesitas?</h2>
+    <div class="mt-16 pt-12 sm:pt-14 border-t border-line grid lg:grid-cols-[minmax(0,44rem)_18rem] justify-between gap-y-10">
+      <section class="prose max-w-none min-w-0">
+        <h2>Antes de nada: ¿la necesitas?</h2>
         <p>
           Si tu gato bebe de un cuenco limpio y no tiene problemas de salud, puedes
           ahorrártela. Los estudios que han comparado fuente y cuenco no ven, de
@@ -202,7 +201,7 @@ const schema = graph(
       <aside>
         <div class="lg:sticky lg:top-24 space-y-6">
           <nav aria-label="Comparativas por tipo" class="card p-5">
-            <p class="font-display font-semibold text-ink text-lg">Ir directo a un tipo</p>
+            <p class="font-semibold text-ink text-lg">Ir directo a un tipo</p>
             <ul class="mt-2" role="list">
               {rutas.map((r) => (
                 <li class="border-b border-line last:border-0">
@@ -213,29 +212,28 @@ const schema = graph(
               ))}
             </ul>
           </nav>
-          <a href={ESTUDIO.path} class="block rounded-xl border border-honey-400/60 bg-honey-50/60 p-5 hover:border-honey-500 transition-colors">
-            <MessagesSquare className="w-5 h-5 text-honey-700" aria-hidden="true" />
-            <span class="block font-display font-semibold text-ink text-lg leading-snug mt-2">Lo que más falla es la bomba</span>
-            <span class="block text-sm text-ink-700 mt-1">{`Lo mencionan ${pct(128)} de cada 100 opiniones de las ${ESTUDIO.total} que hemos analizado. Mira qué comprobar antes de comprar.`}</span>
+          <a href={ESTUDIO.path} class="card card-hover block p-5">
+            <MessagesSquare className="w-6 h-6 text-brand-600" strokeWidth={1.75} aria-hidden="true" />
+            <span class="block font-semibold text-ink text-lg leading-snug mt-2">Lo que más falla es la bomba</span>
+            <span class="block text-[0.9375rem] text-ink-700 mt-1 leading-snug">{`Lo mencionan ${pct(128)} de cada 100 opiniones de las ${ESTUDIO.total} que hemos analizado. Mira qué comprobar antes de comprar.`}</span>
           </a>
         </div>
       </aside>
     </div>
 
-    <section class="mt-14">
-      <p class="eyebrow">Todas las fuentes</p>
-      <h2 class="font-display font-extrabold text-ink text-2xl mt-2 mb-4">
+    <section class="mt-16 pt-12 sm:pt-14 border-t border-line">
+      <h2 class="t-seccion mb-2">
         Los modelos que hemos analizado, por nota
       </h2>
-      <div class="mb-6"><BadgeLegend /></div>
-      <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      <div class="mb-7 columna"><BadgeLegend /></div>
+      <div class="grid gap-3 sm:gap-5 sm:grid-cols-2 lg:grid-cols-3">
         {products.map((p) => <ProductCard product={p} />)}
       </div>
     </section>
 
-    <div class="mt-14 max-w-3xl"><FaqList faqs={faqs} /></div>
+    <div class="mt-16 columna"><FaqList faqs={faqs} /></div>
 
-    <div class="mt-14 max-w-3xl"><TrustBanner /></div>
+    <div class="mt-16 columna"><TrustBanner /></div>
   </main>
 
   <FooterApp />

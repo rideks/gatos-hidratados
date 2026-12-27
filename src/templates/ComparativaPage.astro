@@ -14,7 +14,8 @@ import { getEditorialScore } from "../data/EditorialScores.js";
 import { SHOW_PRICES } from "../config/commerce.js";
 import { AUTHOR } from "../config/site.js";
 import { CONTENT_INDEX } from "../data/content.js";
-import { RefreshCw } from "lucide-react";
+import Toc from "../components/Toc.astro";
+import { conIndice } from "../utils/toc.js";
 
 // props: seo {title, description, canonical}, breadcrumbs[], products[], faqs[]
 const {
@@ -47,6 +48,17 @@ const rows = products.map((p) => ({
   availability: p.availability || null,
 }));
 
+// El índice sale de los <h2> de los dos bloques de texto, como en las guías. Los
+// títulos de las fichas (data-sin-indice) no entran.
+const intro = conIndice(Astro.slots.has("intro") ? await Astro.slots.render("intro") : "");
+const fichas = conIndice(Astro.slots.has("fichas") ? await Astro.slots.render("fichas") : "");
+const indice = [
+  ...intro.items,
+  ...(rows.length ? [{ id: "comparativa", titulo: "Comparativa rápida" }] : []),
+  ...fichas.items,
+  ...(faqs.length ? [{ id: "preguntas-frecuentes", titulo: "Preguntas frecuentes" }] : []),
+];
+
 const schema = buildCategorySchemas({ seo, breadcrumbs, products, faqs });
 ---
 
@@ -61,16 +73,13 @@ const schema = buildCategorySchemas({ seo, breadcrumbs, products, faqs });
   <Schema schema={schema} />
   <HeaderApp />
 
-  <main class="max-w-3xl mx-auto px-4 pt-8 sm:pt-12 pb-16">
+  <main class="pagina con-lateral pt-8 sm:pt-10 pb-16 sm:pb-20">
+   <div class="min-w-0 columna">
     <Breadcrumbs items={breadcrumbs} />
-    <h1
-      class="font-display font-semibold text-ink text-3xl sm:text-[2.6rem] mt-4 leading-[1.08] tracking-tight"
-    >
-      {seo.title}
-    </h1>
+    <h1 class="t-pagina mt-6">{seo.title}</h1>
 
     <!-- Firma, fecha y afiliación a la vista, antes de la primera recomendación -->
-    <div class="flex flex-wrap items-center gap-x-4 gap-y-1 mt-4 text-sm text-ink-500">
+    <div class="flex flex-wrap items-center gap-x-2 gap-y-0.5 mt-4 text-[0.9375rem] text-ink-500">
       <span
         >Por <a href={AUTHOR.authorPath} class="font-semibold text-ink hover:text-brand-700"
           >{AUTHOR.person?.name || `el ${AUTHOR.team}`}</a
@@ -78,9 +87,10 @@ const schema = buildCategorySchemas({ seo, breadcrumbs, products, faqs });
       >
       {
         fechaLegible && (
-          <span class="inline-flex items-center gap-1.5">
-            <RefreshCw className="w-3.5 h-3.5" /> Actualizado en {fechaLegible}
-          </span>
+          <>
+            <span class="max-sm:hidden" aria-hidden="true">·</span>
+            <span>Actualizado en {fechaLegible}</span>
+          </>
         )
       }
     </div>
@@ -88,18 +98,19 @@ const schema = buildCategorySchemas({ seo, breadcrumbs, products, faqs });
       Los botones «Ver en Amazon» son enlaces de afiliado: si compras,
       recibimos una comisión sin coste para ti. No influye en la nota. <a
         href="/quienes-somos/"
-        class="font-semibold text-brand-700 underline underline-offset-2">Cómo analizamos</a
+        class="font-semibold text-brand-700 underline decoration-brand-300 underline-offset-3">Cómo analizamos</a
       >.
     </p>
-    <div class="mt-4 hairline"></div>
+    <Toc items={indice} modo="movil" title="En esta página" />
+    <div class="mt-6 hairline"></div>
 
-    <div class="prose prose-slate max-w-none mt-5">
-      <slot name="intro" />
+    <div class="prose max-w-none mt-7">
+      <Fragment set:html={intro.html} />
     </div>
 
     {
       showPick && products.length > 0 && (
-        <div class="mt-8">
+        <div class="mt-10">
           <BestPick products={products} />
         </div>
       )
@@ -107,23 +118,25 @@ const schema = buildCategorySchemas({ seo, breadcrumbs, products, faqs });
 
     {
       rows.length > 0 && (
-        <div class="mt-8">
+        <div class="mt-12" id="comparativa">
           <ProductComparison client:visible products={rows} />
         </div>
       )
     }
 
-    <slot name="fichas" />
+    <Fragment set:html={fichas.html} />
 
     {
       faqs.length > 0 && (
-        <section class="mt-12">
+        <div class="mt-14">
           <FaqList faqs={faqs} />
-        </section>
+        </div>
       )
     }
 
-    <div class="mt-12"><TrustBanner /></div>
+    <div class="mt-14"><TrustBanner /></div>
+   </div>
+   <aside class="pt-14"><Toc items={indice} modo="fijo" title="En esta página" /></aside>
   </main>
 
   <FooterApp />
