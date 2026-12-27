@@ -1,21 +1,45 @@
 import { useState } from "react";
 
 const CLAMP = (n, lo, hi) => Math.min(hi, Math.max(lo, n));
+const kilos = (n) => String(n).replace(".", ",");
+
+// Calorías al día de un gato adulto en su peso ideal: tabla de la WSAVA (julio de
+// 2020), que llega hasta 7 kg. Por eso el peso va de 2 a 7.
+const KCAL = {
+  2: [160, 170], 2.5: [180, 190], 3: [200, 210], 3.5: [215, 230], 4: [225, 250],
+  4.5: [240, 270], 5: [250, 290], 5.5: [260, 310], 6: [265, 330], 6.5: [275, 350], 7: [280, 370],
+};
 
 export default function CatCalculator({ linkTomas = true }) {
   const [peso, setPeso] = useState(4);
   const [dieta, setDieta] = useState("seco");
+  // Calorías por 100 g de la etiqueta. Los valores iniciales son solo un ejemplo.
+  const [kcalSeco, setKcalSeco] = useState("380");
+  const [kcalHumeda, setKcalHumeda] = useState("90");
 
-  const p = CLAMP(Number(peso) || 0, 0.5, 12);
+  const p = CLAMP(Number(peso) || 0, 2, 7);
   const aguaLow = Math.round(p * 50);
   const aguaHigh = Math.round(p * 60);
-  const comidaLow = Math.round(p * 12);
-  const comidaHigh = Math.round(p * 14);
+  const [kcalLow, kcalHigh] = KCAL[p];
+  const parte = dieta === "mixta" ? 0.5 : 1; // en la mixta, mitad de calorías de cada comida
+  const gramos = (kcal100) => {
+    const k = Number(kcal100);
+    if (!(k >= 30 && k <= 700)) return null;
+    return [kcalLow, kcalHigh].map((x) => Math.round(((x * parte) / k) * 100));
+  };
+  const comidas = [
+    dieta !== "humeda" && {
+      id: "seco", nombre: "Pienso seco", g: gramos(kcalSeco), valor: kcalSeco, cambiar: setKcalSeco,
+    },
+    dieta !== "seco" && {
+      id: "humeda", nombre: "Comida húmeda", g: gramos(kcalHumeda), valor: kcalHumeda, cambiar: setKcalHumeda,
+    },
+  ].filter(Boolean);
 
   // Mismas cifras que la tabla de /cuanta-agua-debe-beber-un-gato/.
   const cuencoLow = Math.round(p * 23);
   const cuencoHigh = Math.round(p * 27);
-  const aviso = Math.round(p * 45);
+  const aviso = Math.round((p * 45) / 5) * 5;
 
   const notaDieta = {
     seco: `Con pienso seco, casi todo el líquido sale del cuenco. En los estudios con gatos sanos, uno de este peso bebía de media unos ${cuencoLow}-${cuencoHigh} ml al día, menos que la referencia: es habitual. Para subirlo, lo que mejor funciona es añadir comida húmeda.`,
@@ -36,22 +60,27 @@ export default function CatCalculator({ linkTomas = true }) {
       </h2>
 
       <label htmlFor="peso" className="block font-semibold text-ink mb-1">
-        Peso de tu gato: <span className="u-data text-brand-700">{p} kg</span>
+        Peso de tu gato: <span className="u-data text-brand-700">{kilos(p)} kg</span>
       </label>
       <input
         id="peso"
         type="range"
-        min="0.5"
-        max="12"
+        min="2"
+        max="7"
         step="0.5"
+        aria-valuetext={`${kilos(p)} kilos`}
+        aria-describedby="peso-ayuda"
         value={p}
         onChange={(e) => setPeso(e.target.value)}
         className="w-full h-6 accent-brand-700"
       />
       <div className="flex justify-between text-sm text-ink-500 u-data">
-        <span>0,5 kg</span>
-        <span>12 kg</span>
+        <span>2 kg</span>
+        <span>7 kg</span>
       </div>
+      <p id="peso-ayuda" className="text-sm text-ink-500 mt-1">
+        Si le sobran kilos, pon el peso que debería tener.
+      </p>
 
       <p className="font-semibold text-ink mt-5 mb-2">Tipo de comida</p>
       <div className="grid grid-cols-3 gap-2" role="group" aria-label="Tipo de comida">
@@ -73,6 +102,31 @@ export default function CatCalculator({ linkTomas = true }) {
         ))}
       </div>
 
+      <div className="grid sm:grid-cols-2 gap-x-6 gap-y-4 mt-5">
+        {comidas.map((c) => (
+          <div key={c.id}>
+            <label htmlFor={`kcal-${c.id}`} className="block font-semibold text-ink mb-1">
+              {c.nombre}: kcal por 100 g
+            </label>
+            <input
+              id={`kcal-${c.id}`}
+              type="text"
+              inputMode="numeric"
+              autoComplete="off"
+              maxLength={3}
+              value={c.valor}
+              onChange={(e) => c.cambiar(e.target.value.replace(/\D/g, ""))}
+              aria-describedby="kcal-ayuda"
+              className="w-full min-h-11 rounded-lg border border-ink-400 bg-surface px-3 u-data text-ink"
+            />
+          </div>
+        ))}
+      </div>
+      <p id="kcal-ayuda" className="text-sm text-ink-500 mt-2">
+        Cámbialo por el dato de tu comida: suele venir en el envase o en la web de la marca. El
+        número que ves es un ejemplo.
+      </p>
+
       <dl className="grid sm:grid-cols-3 gap-x-6 gap-y-5 mt-7 border-t border-line pt-6">
         <div>
           <dt className="text-ink-700">Agua al día</dt>
@@ -82,25 +136,41 @@ export default function CatCalculator({ linkTomas = true }) {
           <dd className="text-sm text-ink-500 mt-2 leading-snug">Líquido total, incluyendo el que aporta la comida.</dd>
         </div>
         <div>
-          <dt className="text-ink-700">Pienso seco al día</dt>
+          <dt className="text-ink-700">Energía al día</dt>
           <dd className="u-data text-3xl font-semibold text-ink mt-1 leading-none">
-            {comidaLow}–{comidaHigh} <span className="text-base font-medium text-ink-500">g</span>
+            {kcalLow}–{kcalHigh} <span className="text-base font-medium text-ink-500">kcal</span>
           </dd>
-          <dd className="text-sm text-ink-500 mt-2 leading-snug">Orientativo. Manda la tabla del saco para su peso.</dd>
+          <dd className="text-sm text-ink-500 mt-2 leading-snug">Empieza por abajo si está castrado y no sale de casa.</dd>
         </div>
         <div>
-          <dt className="text-ink-700">Tomas al día</dt>
-          <dd className="u-data text-3xl font-semibold text-ink mt-1 leading-none">2–4</dd>
+          <dt className="text-ink-700">Comida al día</dt>
+          {comidas.map((c) => (
+            <dd key={c.id} className={comidas.length > 1 ? "mt-1 mb-3" : "mt-1"}>
+              {c.g ? (
+                <span
+                  className={
+                    "u-data font-semibold text-ink leading-none " +
+                    (comidas.length > 1 ? "text-2xl" : "text-3xl")
+                  }
+                >
+                  {c.g[0]}–{c.g[1]} <span className="text-base font-medium text-ink-500">g</span>
+                </span>
+              ) : (
+                <span className="text-ink-700">Escribe las kcal por 100 g</span>
+              )}
+              {comidas.length > 1 && (
+                <span className="block text-sm text-ink-500 mt-0.5">{c.nombre.toLowerCase()}</span>
+              )}
+            </dd>
+          ))}
           <dd className="text-sm text-ink-500 mt-2 leading-snug">
-            Reparte la ración en varias tomas.
-            {linkTomas && (
-              <>
-                {" "}
-                <a href="/cuantas-veces-come-un-gato/" className="text-brand-700 underline underline-offset-3">
-                  Cómo repartirlas
-                </a>
-                .
-              </>
+            {comidas.length > 1 ? "Mitad de las calorías de cada una. " : "Ración de todo el día. "}
+            {linkTomas ? (
+              <a href="/cuantas-veces-come-un-gato/" className="text-brand-700 underline underline-offset-3">
+                Cómo repartirla
+              </a>
+            ) : (
+              "Repártela en varias tomas."
             )}
           </dd>
         </div>
@@ -114,9 +184,8 @@ export default function CatCalculator({ linkTomas = true }) {
       </p>
 
       <p className="text-sm text-ink-500 mt-4">
-        Cifras orientativas para un gato adulto sano. La edad, la actividad, la
-        castración o cualquier enfermedad las cambian: úsalas como guía, no como
-        norma, y consúltalo con tu veterinario.
+        Cifras orientativas para un gato adulto sano en su peso. No valen para gatitos, gatas preñadas o
+        lactantes ni gatos enfermos. Para saber si aciertas, pésalo cada pocas semanas y ajusta.
       </p>
     </div>
   );

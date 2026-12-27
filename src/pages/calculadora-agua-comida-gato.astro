@@ -1,6 +1,7 @@
 ---
 import GuideLayout from "../components/GuideLayout.astro";
 import CatCalculator from "../components/react/CatCalculator.jsx";
+import Sources from "../components/Sources.astro";
 import { SILOS } from "../data/taxonomy.js";
 
 const seo = {
@@ -16,6 +17,29 @@ const breadcrumbs = [
   { name: "Calculadora de agua y comida", path: seo.canonical },
 ];
 
+const fuentes = [
+  {
+    authors: "World Small Animal Veterinary Association (WSAVA)",
+    year: 2020,
+    title: "Calorie Needs for Healthy Adult Cats",
+    source: "wsava.org",
+    url: "https://wsava.org/wp-content/uploads/2020/07/Calorie-Needs-for-Healthy-Adult-Cats-updated-July-2020.pdf",
+  },
+  {
+    authors: "Royal Canin Academy",
+    title: "The water requirements and drinking habits of cats",
+    source: "academy.royalcanin.com",
+    url: "https://academy.royalcanin.com/en/veterinary/the-water-requirements-and-drinking-habits-of-cats",
+  },
+  {
+    authors: "Revisión de 32 estudios",
+    year: 2025,
+    title: "Diet format, protein, amino acids, salt, and osmolytes, as well as water viscosity, affect water consumption in domestic cats: a scoping review of 32 publications",
+    source: "PubMed Central, PMC12893781",
+    url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC12893781/",
+  },
+];
+
 const faqs = [
   {
     q: "¿Cómo se calcula el agua que necesita un gato?",
@@ -23,11 +47,11 @@ const faqs = [
   },
   {
     q: "¿Y la cantidad de comida?",
-    a: "La comida es más variable porque depende de la energía concreta de cada pienso, así que damos una horquilla orientativa por peso (en torno a 12-14 g de pienso seco por kilo al día). La referencia buena siempre es la tabla de tu saco para el peso de tu gato y el criterio de tu veterinario.",
+    a: "Primero calculamos las calorías con la tabla de la Asociación Mundial de Veterinarios de Pequeños Animales (WSAVA): 225-250 kcal al día para un gato adulto de 4 kg. Después las pasamos a gramos con las calorías de tu comida. Con un pienso de 380 kcal por cada 100 g salen unos 60-65 g al día.",
   },
   {
     q: "¿Es fiable esta calculadora?",
-    a: "Como orientación rápida, sí; como norma exacta, no. Ningún cálculo genérico sustituye la tabla del fabricante ni al veterinario, sobre todo en gatitos, gatos castrados, gestantes o con alguna enfermedad. Úsala para hacerte una idea y ajusta con tu veterinario.",
+    a: "Como punto de partida, sí. La propia WSAVA avisa de que cada gato puede necesitar más o menos. Los castrados y los que no salen de casa suelen quedarse en la parte baja. Si en unas semanas gana peso, baja la ración; si lo pierde sin que lo busques, ve al veterinario. No sirve para gatitos, gestantes ni gatos enfermos.",
   },
 ];
 ---
@@ -36,8 +60,9 @@ const faqs = [
   seo={seo}
   breadcrumbs={breadcrumbs}
   datePublished="2026-09-24"
-  dateModified="2026-12-26"
+  dateModified="2026-12-27"
   faqs={faqs}
+  fuentes={fuentes}
   section="Hidratación"
   noindex={false}
 >
@@ -46,8 +71,7 @@ const faqs = [
       >tipo de dieta</strong
     >{" "}
     y te decimos, de forma orientativa, cuánta <strong>agua</strong> y cuánta{" "}
-    <strong>comida</strong> necesita al día. Es una guía rápida: la referencia final
-    siempre es la tabla del saco y tu veterinario.
+    <strong>comida</strong> necesita al día. Si pones las calorías de tu comida, los gramos salen ajustados a ella.
   </p>
 
   <div class="not-prose my-6">
@@ -58,9 +82,9 @@ const faqs = [
   <p>
     Para el <strong>agua</strong> usamos la referencia habitual de{" "}
     <strong>50-60 ml de líquido por kilo y día</strong>, contando el agua de la
-    comida. Para la <strong>comida</strong>, una horquilla orientativa de{" "}
-    <strong>12-14 g de pienso seco por kilo y día</strong>. Lo explicamos a
-    fondo en <a href="/cuanta-agua-debe-beber-un-gato/">cuánta agua debe beber un gato</a>{SILOS.comederos.active && (
+    comida. Para la <strong>comida</strong>, las calorías diarias que da la WSAVA para un gato adulto
+    en su peso ideal, divididas entre las de tu pienso o tu lata. Un gato de 6 kg no necesita el doble que uno de 3: cuanto más pesa, menos le hace
+    falta por kilo. Lo explicamos a fondo en <a href="/cuanta-agua-debe-beber-un-gato/">cuánta agua debe beber un gato</a>{SILOS.comederos.active && (
       <>{" y en "}<a href="/cuanta-comida-darle-a-un-gato/">cuánta comida darle a un gato</a></>
     )}.
   </p>
@@ -73,11 +97,10 @@ const faqs = [
     </li>
     <li>
       <strong>Edad y castración:</strong> un gatito necesita más energía por kilo;
-      tras castrar, las necesidades bajan (y es cuando más engordan).
+      tras castrar, las necesidades bajan y es fácil que engorde si come lo mismo.
     </li>
     <li>
-      <strong>Actividad y clima:</strong> un gato activo o con calor necesita más
-      agua.
+      <strong>Actividad y clima:</strong> un gato activo necesita más comida, y con calor bebe más.
     </li>
   </ul>
 
@@ -90,4 +113,6 @@ const faqs = [
       href="/por-que-mi-gato-no-bebe-agua/">por qué tu gato no bebe agua</a
     >.
   </p>
+
+  <Sources items={fuentes} reviewed="diciembre de 2026" />
 </GuideLayout>

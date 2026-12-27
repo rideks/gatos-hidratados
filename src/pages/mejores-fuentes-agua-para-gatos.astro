@@ -9,23 +9,24 @@
 // ============================================================================
 import ComparativaPage from "../templates/ComparativaPage.astro";
 import { getBySubcategory, getRecommendedFilter } from "../data/ProductData.js";
-import { PACK_UNITS } from "../data/filterPacks.js";
+import { getPackInfo } from "../data/filterPacks.js";
 import { SHOW_PRICES } from "../config/commerce.js";
 import { shortName } from "../utils/names.js";
 
 // Todas las fuentes de agua (orden curado en el data file: destacados primero).
 const products = getBySubcategory("fuentes-agua");
 
-// Mantenimiento anual de filtros: 12 cambios al año ÷ unidades del pack = packs
-// al año (unidades en data/filterPacks.js). Con SHOW_PRICES (precios de la API)
-// se añade el coste: precio del pack ÷ unidades × 12.
+// Mantenimiento anual de filtros: packs al año según el plazo de cambio que da
+// cada marca (data/filterPacks.js). Con SHOW_PRICES (precios de la API) se añade
+// el coste: precio del pack ÷ unidades × filtros al año.
 const num = (v) => Number(String(v ?? "").replace(",", "."));
 const eur = (n) => n.toFixed(2).replace(".", ",");
 const filterCosts = products
   .map((f) => {
     const filter = getRecommendedFilter(f);
-    const units = filter && PACK_UNITS[filter.slug];
-    if (!units) return null;
+    const pack = filter && getPackInfo(filter.slug);
+    if (!pack) return null;
+    const { units } = pack;
     if (SHOW_PRICES && !num(filter.price)) return null;
     const perUnit = SHOW_PRICES ? num(filter.price) / units : null;
     return {
@@ -33,17 +34,20 @@ const filterCosts = products
       label: shortName(f),
       filter,
       units,
-      packsYear: Math.ceil(12 / units),
+      packs: pack.packs,
+      packsMax: pack.packsMax,
+      packsMin: pack.packsMin,
       perUnit: SHOW_PRICES ? eur(perUnit) : null,
-      perYear: SHOW_PRICES ? Math.round(perUnit * 12) : null,
+      yearMin: SHOW_PRICES ? Math.round(perUnit * pack.filtrosMin) : null,
+      yearMax: SHOW_PRICES ? Math.round(perUnit * pack.filtrosMax) : null,
     };
   })
   .filter(Boolean)
   .sort((a, b) =>
-    SHOW_PRICES ? a.perYear - b.perYear : a.packsYear - b.packsYear || b.units - a.units,
+    SHOW_PRICES ? a.yearMax - b.yearMax : a.packsMax - b.packsMax || a.packsMin - b.packsMin,
   );
-const minYear = SHOW_PRICES ? Math.min(...filterCosts.map((r) => r.perYear)) : null;
-const maxYear = SHOW_PRICES ? Math.max(...filterCosts.map((r) => r.perYear)) : null;
+const minYear = SHOW_PRICES ? Math.min(...filterCosts.map((r) => r.yearMin)) : null;
+const maxYear = SHOW_PRICES ? Math.max(...filterCosts.map((r) => r.yearMax)) : null;
 
 const link = (slug) => `/productos/${slug}/`;
 
@@ -94,8 +98,8 @@ const faqs = [
   {
     q: "¿Cuánto cuesta mantener una fuente al año?",
     a: SHOW_PRICES
-      ? `Lo que más pesa es el filtro: cambiándolo cada mes, entre unos ${minYear} y ${maxYear} € al año según la marca, a veces más que la propia fuente. La electricidad es casi despreciable: una bomba de 1,5 W gasta en torno a 13 kWh al año, unos 2-3 €.`
-      : "Lo que más pesa es el filtro: cambiándolo cada mes necesitas 12 al año, es decir, 2 o 3 packs según la marca, y en las fuentes baratas eso puede superar lo que pagaste por ella. La electricidad es casi despreciable: una bomba de 1,5 W gasta en torno a 13 kWh al año, unos 2-3 €.",
+      ? `Lo que más pesa es el filtro: con los plazos que piden las marcas, entre unos ${minYear} y ${maxYear} € al año según la marca, a veces más que la propia fuente. La electricidad es casi despreciable: una bomba de 1,5 W gasta en torno a 13 kWh al año, unos 2-3 €.`
+      : "Lo que más pesa es el filtro: las marcas piden cambiarlo cada 2 a 4 semanas, y eso son entre 13 y 26 al año. En packs pequeños, de 2 a 6 según el modelo, y en las fuentes baratas puede superar lo que pagaste por ella. La electricidad es casi despreciable: una bomba de 1,5 W gasta en torno a 13 kWh al año, unos 2-3 €.",
   },
   {
     q: "¿Cada cuánto hay que cambiar el filtro?",
@@ -248,7 +252,7 @@ const faqs = [
       <h2>Cuántos filtros gasta cada una al año</h2>
       <p> Cada fuente usa su <strong
           >filtro específico</strong
-        >, y cambiándolo cada mes (lo habitual con un gato) necesitas 12 al año.
+        >, y las marcas piden cambiarlo cada 2 a 4 semanas: entre 13 y 26 al año.
         {
           SHOW_PRICES
             ? ` Eso son entre ${minYear} y ${maxYear} € al año; en las baratas, más que la propia fuente. Precios del pack más pequeño, orientativos:`
@@ -284,10 +288,10 @@ const faqs = [
                   {SHOW_PRICES ? (
                     <>
                       <td class="num">{r.perUnit} €</td>
-                      <td class="num">≈ {r.perYear} €</td>
+                      <td class="num">{r.yearMin === r.yearMax ? `≈ ${r.yearMax}` : `${r.yearMin}-${r.yearMax}`} €</td>
                     </>
                   ) : (
-                    <td class="num">{r.packsYear}</td>
+                    <td class="num">{r.packs}</td>
                   )}
                 </tr>
               ))
@@ -296,8 +300,9 @@ const faqs = [
         </table>
       </div>
       <p class="text-sm">
-        * Con 12 cambios al año. Con varios gatos o agua muy dura toca cambiarlo
-        más a menudo; los PETKIT en modo inteligente pueden durar más. La
+        * Con el plazo que da cada marca. El número bajo sirve para un solo gato; el
+        alto, para varios o con agua muy dura. Donde solo hay uno, la marca pide
+        cambiarlo cada dos semanas. La PETKIT Solo 2 en modo inteligente puede gastar menos. La
         electricidad apenas cuenta: una bomba de 1,5 W gasta unos 13 kWh al año
         (2-3 €). Más detalle en <a
           href="/cada-cuanto-cambiar-filtro-fuente-gato/"

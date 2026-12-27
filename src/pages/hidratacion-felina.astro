@@ -99,7 +99,7 @@ const fuentes = [
     title:
       "Comparison of feline water consumption between still and flowing water sources: a pilot study",
     source: "J Vet Behav 5(3):130-133",
-    url: "https://www.sciencedirect.com/science/article/pii/S155878781000002X",
+    url: "https://doi.org/10.1016/j.jveb.2010.01.001",
   },
 ];
 
@@ -111,7 +111,7 @@ const schema = graph(
     description:
       "Cuánta agua necesita un gato al día, cómo reconocer la deshidratación, qué funciona para que tome más líquido y cuándo ir al veterinario.",
     datePublished: "2026-08-01",
-    dateModified: "2026-12-26",
+    dateModified: "2026-12-27",
     section: "Hidratación",
     citations: fuentes,
   }),
@@ -122,7 +122,7 @@ const schema = graph(
     breadcrumbId: `${url}#breadcrumb`,
     mainEntityId: `${url}#article`,
     datePublished: "2026-08-01",
-    dateModified: "2026-12-26",
+    dateModified: "2026-12-27",
   }),
   buildBreadcrumb(breadcrumbs, { id: `${url}#breadcrumb` }),
   buildFaqPage(faqs, { id: `${url}#faq` }),
@@ -143,7 +143,7 @@ const indice = [
   canonical={canonical}
   type="article"
   datePublished="2026-08-01"
-  dateModified="2026-12-26"
+  dateModified="2026-12-27"
 >
   <Schema schema={schema} />
   <HeaderApp />
@@ -161,7 +161,7 @@ const indice = [
     <KeyFacts
       items={[
         "Un gato adulto necesita <strong>~50-60 ml de agua por kg y día</strong>, contando la comida. Un gato de 4 kg: <strong>200-240 ml</strong>.",
-        "Los gatos beben en <strong>10-12 tomas pequeñas</strong> al día, no de un trago.",
+        "Del cuenco beben <strong>menos que eso</strong>: unos 23-27 ml por kilo de media si comen pienso, y menos aún si comen húmedo.",
         "La <strong>comida húmeda</strong> (hasta un 80 % de agua) es la forma mejor demostrada de que tome más líquido.",
         "Una <strong>fuente</strong> puede gustarle a un gato que ya bebe del grifo, pero de media no beben más que con un cuenco limpio.",
         "Señal de alarma: varios días bebiendo <strong>claramente más que antes</strong>. No esperes a una cifra concreta.",
@@ -196,12 +196,6 @@ const indice = [
         sugiere la referencia. Tienes la tabla completa y un método para medirlo en <a
           href="/cuanta-agua-debe-beber-un-gato/">cuánta agua debe beber un gato</a
         >.
-      </p>
-      <p>
-        Los gatos sanos beben en <strong
-          >10-12 tomas pequeñas</strong
-        >{" "}
-        repartidas por el día, no de un trago. Por eso es tan difícil juzgarlo a ojo.
       </p>
 
       <h2 id="por-que-importa">Por qué importa: riñón y vías urinarias</h2>

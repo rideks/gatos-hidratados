@@ -21,15 +21,15 @@ const breadcrumbs = [
 const faqs = [
   {
     q: "¿Cuánta comida necesita un gato de 4 kg?",
-    a: "Como orientación, un gato adulto de interior de unos 4 kg necesita alrededor de 50-55 g de pienso seco al día. Es una guía, no una regla: la cantidad exacta depende de su edad, actividad, si está castrado y de la energía concreta de tu pienso. La referencia buena siempre es la tabla del saco para su peso y el criterio de tu veterinario.",
+    a: "Unas 225-250 kcal al día, según la tabla de la Asociación Mundial de Veterinarios de Pequeños Animales (WSAVA). Con un pienso de 380 kcal por cada 100 g son unos 60-65 g. Si está castrado y no sale de casa, empieza por la parte baja o algo menos, y ajusta según cómo evolucione su peso.",
   },
   {
     q: "¿Es mejor dejarle la comida siempre puesta o darle raciones?",
-    a: "Para la mayoría de gatos de interior, por raciones. El acceso libre al pienso favorece el picoteo constante y el sobrepeso, que es uno de los problemas de salud más comunes en gatos. Repartir la cantidad diaria en tomas medidas controla el peso; un comedero automático lo hace al gramo por ti.",
+    a: "Si vive dentro de casa, mejor por raciones. La comida siempre puesta les va bien a algunos gatos, pero en otros acaba en sobrepeso, como avisa el centro felino de Cornell. Con tomas medidas sabes cuánto come; un comedero automático puede repartirlas por ti.",
   },
   {
     q: "¿Cuántas veces al día debe comer?",
-    a: "Lo habitual es 2-4 tomas al día repartiendo la ración total; los gatos prefieren comer poco y a menudo. Lo vemos a fondo en nuestra guía de cuántas veces al día debe comer un gato.",
+    a: "Una o dos bastan en la mayoría de los adultos, según Cornell. International Cat Care aconseja más: al menos cinco porciones pequeñas repartidas en 24 horas, porque los gatos comen poco y a menudo por naturaleza. Lo vemos a fondo en nuestra guía de cuántas veces al día debe comer un gato.",
   },
   {
     q: "Mi gato siempre parece tener hambre, ¿le doy más?",
@@ -41,16 +41,17 @@ const faqs = [
 const fuentes = [
   {
     authors: "World Small Animal Veterinary Association (WSAVA)",
-    title: "Global Nutrition Guidelines",
+    year: 2020,
+    title: "Calorie Needs for Healthy Adult Cats",
     source: "wsava.org",
-    url: "https://wsava.org/global-guidelines/global-nutrition-guidelines/",
+    url: "https://wsava.org/wp-content/uploads/2020/07/Calorie-Needs-for-Healthy-Adult-Cats-updated-July-2020.pdf",
   },
   {
-    authors: "American Animal Hospital Association (AAHA)",
-    year: 2021,
-    title: "2021 AAHA Nutrition and Weight Management Guidelines for Dogs and Cats",
-    source: "aaha.org",
-    url: "https://www.aaha.org/resources/2021-aaha-nutrition-and-weight-management-guidelines/prevention-of-obesity/",
+    authors: "Witzel Rollins A, Murphy M",
+    year: 2019,
+    title: "Nutritional assessment in the cat: Practical recommendations for better medical care",
+    source: "J Feline Med Surg 21(5):442-448",
+    url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC10814421/",
   },
   {
     authors: "Association for Pet Obesity Prevention",
@@ -69,7 +70,7 @@ const fuentes = [
     year: 2018,
     title: "Feline feeding programs: Addressing behavioural needs to improve feline health and wellbeing",
     source: "J Feline Med Surg 20:1049-1055",
-    url: "https://doi.org/10.1177/1098612X18791877",
+    url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC11343346/",
   },
 ];
 ---
@@ -78,49 +79,52 @@ const fuentes = [
   seo={seo}
   breadcrumbs={breadcrumbs}
   datePublished="2026-09-24"
-  dateModified="2026-10-01T00:00:00.000Z"
+  dateModified="2026-12-27T00:00:00.000Z"
   faqs={faqs}
   section="Alimentación"
   noindex={!SILOS.comederos.active}
   fuentes={fuentes}
 >
   <p>
-    La pregunta no tiene un número único, porque la cantidad correcta depende de
-    varios factores. Pero sí se puede dar una <strong
-      >orientación fiable por peso</strong
-    > y, sobre todo, entender de qué depende para no pasarte ni quedarte corto. Aquí
-    tienes la tabla y las claves, sin liarte.
+    Depende de su peso, de su edad y de las calorías de su comida, que cambian mucho de un
+    pienso a otro. Aquí tienes las <strong>calorías al día según el peso</strong>, cómo pasarlas a gramos con la
+    etiqueta de tu saco y cómo comprobar si has acertado.
   </p>
 
   <KeyFacts
     title="En resumen"
     items={[
       "La ración depende de <strong>peso + edad + actividad + si está castrado</strong>, no solo del peso.",
-      "Orientación para un adulto de interior de ~4 kg: <strong>50-55 g de pienso seco al día</strong>.",
-      "Repártelo en <strong>2-4 tomas</strong>; un comedero automático lo dosifica al gramo.",
-      "Manda siempre <strong>la tabla del saco</strong> (según su peso) y tu <strong>veterinario</strong>, no una tabla genérica.",
+      "Un adulto de 4 kg necesita unas <strong>225-250 kcal al día</strong>: 60-65 g de un pienso de 380 kcal/100 g.",
+      "Repártelo en <strong>varias tomas pequeñas</strong> a lo largo del día.",
+      "Lo que te dice si aciertas es <strong>su peso</strong>: pésalo cada pocas semanas y ajusta.",
     ]}
   />
 
-  <h2>Tabla orientativa por peso (pienso seco)</h2>
+  <h2>Tabla por peso</h2>
   <p>
-    Cifras <strong>de referencia</strong> para un gato adulto, castrado y de interior,
-    con un pienso seco estándar. Ajusta según lo que indique tu saco:
+    Las calorías son las de la tabla de la WSAVA para un gato adulto sano <strong>en su peso ideal</strong>. Los
+    gramos están calculados para un pienso de 380 kcal por cada 100 g:
   </p>
-  <table>
+  <table class="tabla-tarjetas tabla-compacta">
     <thead>
-      <tr><th>Peso del gato</th><th>Pienso seco al día (orientativo)</th></tr>
+      <tr><th>Peso ideal</th><th>Calorías al día</th><th>Pienso de 380 kcal/100 g</th></tr>
     </thead>
     <tbody>
-      <tr><td>3 kg</td><td>40-45 g</td></tr>
-      <tr><td>4 kg</td><td>50-55 g</td></tr>
-      <tr><td>5 kg</td><td>60-65 g</td></tr>
-      <tr><td>6 kg</td><td>65-75 g</td></tr>
+      <tr><td><strong>3 kg</strong></td><td data-label="Calorías al día">200-210 kcal</td><td data-label="Pienso de 380 kcal/100 g">53-55 g</td></tr>
+      <tr><td><strong>4 kg</strong></td><td data-label="Calorías al día">225-250 kcal</td><td data-label="Pienso de 380 kcal/100 g">59-66 g</td></tr>
+      <tr><td><strong>5 kg</strong></td><td data-label="Calorías al día">250-290 kcal</td><td data-label="Pienso de 380 kcal/100 g">66-76 g</td></tr>
+      <tr><td><strong>6 kg</strong></td><td data-label="Calorías al día">265-330 kcal</td><td data-label="Pienso de 380 kcal/100 g">70-87 g</td></tr>
     </tbody>
   </table>
   <p>
-    Son gramos, no "puñados": pésalos. Un vaso medidor engaña muchísimo, y 10 g
-    de más al día son cientos de gramos al mes.
+    ¿Tu pienso tiene otras calorías? Divide las del día entre las de 100 g y multiplica por 100. Si no quieres hacer
+    la cuenta, usa la <a href="/calculadora-agua-comida-gato/">calculadora de agua y comida</a>. La propia WSAVA
+    avisa de que son cifras orientativas y de que hay gatos que necesitan más o menos.
+  </p>
+  <p>
+    Pésalo con una báscula de cocina. Con vaso medidor es fácil equivocarse, y 10 g
+    de más al día son 300 g al mes.
   </p>
 
   <h2>De qué depende (más allá del peso)</h2>
@@ -134,8 +138,7 @@ const fuentes = [
       joven y activo o con acceso al exterior.
     </li>
     <li>
-      <strong>Castración:</strong> tras castrar, las necesidades de energía bajan
-      (a menudo un 20-30 %). Es cuando más gatos engordan.
+      <strong>Castración:</strong> tras castrar necesita menos energía. Una revisión de la Universidad de Tennessee calcula para los castrados entre un 12 y un 14 % menos que para los que no lo están. Si sigue comiendo lo mismo, es fácil que engorde.
     </li>
     <li>
       <strong>Gestación o lactancia:</strong> necesidades muy aumentadas; ahí manda
@@ -159,13 +162,11 @@ const fuentes = [
 
   <h2>¿Comida libre o por raciones?</h2>
   <p>
-    Para la mayoría de gatos de interior, <strong>por raciones</strong>. El
-    cuenco siempre lleno favorece el picoteo y el sobrepeso. Dividir la cantidad
+    Si vive dentro de casa, mejor <strong>por raciones</strong>. Con el cuenco siempre lleno no sabes cuánto come, y algunos gatos engordan. Dividir la cantidad
     diaria en tomas medidas es la forma más simple de controlar el peso, y es
     justo donde un <a href="/mejores-comederos-automaticos-gatos/"
       >comedero automático programable</a
-    > ayuda: reparte <strong>la ración exacta a horas fijas</strong>, aunque no
-    estés en casa. Si dudas si te compensa, lee{" "}
+    > ayuda: reparte la ración a horas fijas, aunque no estés en casa. Si dudas si te compensa, lee{" "}
     <a href="/merecen-la-pena-comederos-automaticos-gatos/"
       >si merecen la pena</a
     >.
@@ -183,8 +184,7 @@ const fuentes = [
 
   <h2>Cómo repartir la ración</h2>
   <p>
-    Una vez sabes la cantidad diaria, repártela en <strong>2-4 tomas</strong>{" "}
-    (los gatos comen mejor poco y a menudo). Cómo distribuirlas según su edad y rutina
+    Una vez sabes la cantidad diaria, repártela en <strong>varias tomas</strong>. Cómo distribuirlas según su edad y rutina
     lo tienes en <a href="/cuantas-veces-come-un-gato/"
       >cuántas veces al día debe comer un gato</a
     >.
@@ -192,5 +192,5 @@ const fuentes = [
 
   <VetDisclaimer />
 
-  <Sources items={fuentes} reviewed="octubre de 2026" />
+  <Sources items={fuentes} reviewed="diciembre de 2026" />
 </GuideLayout>

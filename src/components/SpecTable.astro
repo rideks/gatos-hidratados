@@ -6,7 +6,7 @@ const LABELS = {
 // En los filtros los mismos campos significan otra cosa (capacity = lo que trae
 // el pack, cats = cada cuánto se cambia), así que llevan su propia etiqueta.
 const LABELS_FILTRO = {
-  material: "Capas", capacity: "Contenido", filter: "Compatible con", cats: "Cambio",
+  material: "Capas", capacity: "Contenido", filter: "Compatible con", cats: "Cambio", soak: "Antes de ponerlo",
 };
 const { specs = {}, tipo = "fuente" } = Astro.props;
 const etiquetas = tipo === "filtro" ? { ...LABELS, ...LABELS_FILTRO } : LABELS;

@@ -22,7 +22,7 @@ const breadcrumbs = [
 const faqs = [
   {
     q: "¿Beber más agua cura la cistitis de mi gato?",
-    a: "No es una cura, pero diluir la orina ayuda: una orina menos concentrada irrita menos la vejiga y reduce las recaídas de la cistitis idiopática, además de bajar el riesgo de cristales. Lo que mejor funciona para conseguirlo es la comida húmeda. Siempre con el diagnóstico y el seguimiento de tu veterinario.",
+    a: "No es una cura, pero diluir la orina ayuda: una orina menos concentrada irrita menos la vejiga y hace más difícil que se formen cristales. En la cistitis idiopática puede reducir las recaídas, aunque los estudios no son concluyentes: lo que mejor ha funcionado es combinarlo con menos estrés en casa. Para que tome más líquido, empieza por la comida húmeda. Siempre con el diagnóstico y el seguimiento de tu veterinario.",
   },
   {
     q: "¿Los cristales o piedras se disuelven bebiendo agua?",
@@ -30,11 +30,11 @@ const faqs = [
   },
   {
     q: "¿Una fuente de agua previene los problemas urinarios?",
-    a: "Puede ayudar al gato que bebe más cuando el agua está en movimiento, pero la evidencia es mixta y una fuente no es un tratamiento. Para las vías urinarias pesan más la comida húmeda y el control del estrés. La fuente es una herramienta útil para el gato adecuado, no una solución médica.",
+    a: "No está demostrado. Las guías veterinarias la incluyen entre las cosas que puedes probar para que beba más, pero en los estudios que lo midieron la orina no salió más diluida. Para las vías urinarias pesan más la comida húmeda y el control del estrés.",
   },
   {
     q: "¿Cómo sé si es una urgencia?",
-    a: "Si tu gato (sobre todo si es macho) intenta orinar y no sale nada o solo unas gotas, maúlla de dolor, se lame mucho la zona genital, está apático o vomita, ve al veterinario de inmediato: puede ser una obstrucción de la uretra, que es potencialmente mortal en 1-2 días.",
+    a: "Si tu gato (sobre todo si es macho) intenta orinar y no sale nada o solo unas gotas, maúlla de dolor, se lame mucho la zona genital, está apático o vomita, ve al veterinario de inmediato: puede ser una obstrucción de la uretra, que sin tratamiento puede ser mortal en dos o tres días.",
   },
 ];
 
@@ -59,12 +59,6 @@ const fuentes = [
     url: "https://icatcare.org/articles/feline-idiopathic-cystitis-fic-in-cats",
   },
   {
-    authors: "American Veterinary Medical Association (AVMA)",
-    title: "Feline lower urinary tract disease",
-    source: "avma.org",
-    url: "https://www.avma.org/resources-tools/pet-owners/petcare/feline-lower-urinary-tract-disease",
-  },
-  {
     authors: "Buckley CM, Hawthorne A, Colyer A, Stevenson AE",
     year: 2011,
     title:
@@ -75,10 +69,9 @@ const fuentes = [
   {
     authors: "Taylor S, Boysen S, Buffington T, et al.",
     year: 2025,
-    title:
-      "iCatCare consensus guidelines on the diagnosis and management of lower urinary tract diseases in cats",
-    source: "J Feline Med Surg",
-    url: "https://journals.sagepub.com/doi/10.1177/1098612X241309176",
+    title: "iCatCare consensus guidelines on the diagnosis and management of lower urinary tract diseases in cats",
+    source: "J Feline Med Surg 27(2)",
+    url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC11816079/",
   },
 ];
 ---
@@ -87,7 +80,7 @@ const fuentes = [
   seo={seo}
   breadcrumbs={breadcrumbs}
   datePublished="2026-08-17"
-  dateModified="2026-12-26"
+  dateModified="2026-12-27"
   faqs={faqs}
   fuentes={fuentes}
 >
@@ -115,8 +108,8 @@ const fuentes = [
       La complicación más grave de los problemas urinarios es la{" "}
       <strong>obstrucción de la uretra</strong>, que impide orinar. Ocurre casi
       siempre en <strong>machos</strong> (uretra más larga y estrecha) y es{" "}
-      <strong>potencialmente mortal en 1-2 días</strong> si no se trata. Acude de
-      inmediato si tu gato:
+      <strong>mortal en dos o tres días</strong> si no se trata; en las primeras 24-48 horas ya se
+      acumulan toxinas en la sangre. Acude de inmediato si tu gato:
     </p>
     <ul>
       <li>
@@ -140,12 +133,11 @@ const fuentes = [
   <p>
     Bajo el término FLUTD (enfermedad del tracto urinario inferior felino) caben
     varias causas distintas que dan síntomas casi idénticos, por eso solo tu
-    veterinario puede distinguirlas. Las más habituales son:
+    veterinario puede distinguirlas. Verás esas siglas en muchas webs y en algún informe; las guías de 2025 ya no las usan, porque no son un diagnóstico. Las más habituales son:
   </p>
   <ul>
     <li>
-      <strong>Cistitis idiopática felina (FIC).</strong> La causa más frecuente en
-      gatos jóvenes. «Idiopática» significa que no hay una causa infecciosa ni una
+      <strong>Cistitis idiopática felina (FIC).</strong> La causa más frecuente: entre el 60 y el 70 % de los casos, según International Cat Care. «Idiopática» significa que no hay una causa infecciosa ni una
       piedra detrás; el <strong>estrés</strong> juega un papel central y tiende a
       dar episodios que van y vienen.
     </li>
@@ -173,9 +165,8 @@ const fuentes = [
     ingesta total de líquido, la orina se vuelve <strong
       >menos concentrada</strong
     >: irrita menos la vejiga (clave en la cistitis idiopática) y reduce la{" "}
-    <strong>sobresaturación</strong> que precede a los cristales. En un estudio de
-    referencia, los gatos con una dieta de ~73&nbsp;% de humedad produjeron una orina
-    más diluida y con menor riesgo de oxalato cálcico que con dietas más secas.
+    <strong>sobresaturación</strong> que precede a los cristales. En un estudio con seis gatos, mojar el pienso hasta un 73&nbsp;% de humedad dejó la orina
+    más diluida y con menos riesgo de oxalato cálcico que darlo seco.
   </p>
   <p>De más a menos respaldo:</p>
   <ol>
@@ -187,11 +178,11 @@ const fuentes = [
       <strong
         >Varios puntos de agua, limpios y lejos de la comida y del arenero.</strong
       >{" "}
-      Es lo que aconseja International Cat Care.
+      Es lo que aconseja International Cat Care, que pide al menos un cuenco por gato y uno más.
     </li>
     <li>
       <strong>Una fuente de agua</strong>, si tu gato prefiere el agua en
-      movimiento. De media no hace que beban más ni diluye la orina frente a un cuenco limpio (<a
+      movimiento. Las guías veterinarias la citan como una opción más que probar, pero de media no hace que beban más ni diluye la orina frente a un cuenco limpio (<a
         href="/fuente-de-agua-vs-cuenco-gatos/">aquí están las cifras</a>), así que no la
       compres como remedio. Si te encaja por comodidad, mira nuestra <a
         href="/fuentes-de-agua-para-gatos/">guía de fuentes de agua</a

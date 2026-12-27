@@ -57,7 +57,10 @@ function filterFaqs(product) {
   if (pack) {
     out.push({
       question: "¿Cuánto dura el pack?",
-      answer: `El pack pequeño trae ${pack.units} filtros. Cambiándolos cada 4 semanas cubre unos ${Math.round((pack.units * 4) / 4.35)} meses; cada 2 semanas, la mitad. Con varios gatos o agua dura, cuenta con el plazo corto.`,
+      answer:
+        pack.corto === pack.largo
+          ? `El pack pequeño trae ${pack.units} filtros. La marca pide cambiarlos cada ${pack.corto} semanas, así que cubre unos ${Math.round((pack.units * pack.corto) / 4.35)} meses: son ${pack.packs} packs al año.`
+          : `El pack pequeño trae ${pack.units} filtros. Cambiándolos cada ${pack.largo} semanas cubre unos ${Math.round((pack.units * pack.largo) / 4.35)} meses; cada ${pack.corto} semanas, la mitad. Son entre ${pack.packsMin} y ${pack.packsMax} packs al año. Con varios gatos o agua dura, cuenta con el plazo corto.`,
     });
   }
   return out;

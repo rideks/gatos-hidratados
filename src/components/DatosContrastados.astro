@@ -3,7 +3,7 @@
 // confirmar. Los datos viven en src/data/fuentesProducto.js.
 import { getFuentesProducto } from "../data/fuentesProducto.js";
 
-const { slug } = Astro.props;
+const { slug, tipo = "fuente" } = Astro.props;
 const d = getFuentesProducto(slug);
 const fecha =
   d &&
@@ -27,7 +27,7 @@ const sep = (i, n) => (i === 0 ? "" : i === n - 1 ? " y " : ", ");
       ) : (
         <p class="mt-1.5">
           De los anuncios de la marca en Amazon, revisados el {fecha}. No hemos encontrado una web
-          oficial con la que contrastarlos: es lo que dice quien la vende.
+          oficial con la que contrastarlos: es lo que dice {tipo === "filtro" ? "quien los vende" : "quien la vende"}.
         </p>
       )}
       {d.dudas.length > 0 && (

@@ -32,27 +32,27 @@ const breadcrumbs = [
 
 const faqs = [
   {
-    q: "¿Cuál es la arena más sana para un gato?",
-    a: "No hay una única respuesta, pero sí criterios de salud claros: baja en polvo (mejor para las vías respiratorias del gato y las tuyas), sin perfume (los gatos rechazan los aromas fuertes) y de grano fino, que es la textura que la mayoría de gatos prefiere. Entre aglomerante, sílice y vegetal, cada una tiene ventajas; lo importante es que sea poco polvorienta y que a tu gato le guste usarla.",
+    q: "¿Qué arena prefieren los gatos?",
+    a: "La mayoría, una de grano fino, sin perfume y aglomerante, según International Cat Care y las guías veterinarias de 2025. Si la que usa tu gato es de otro tipo y le va bien, no hace falta cambiarla.",
   },
   {
     q: "¿Cuántos areneros debe haber en casa?",
-    a: "La regla veterinaria de referencia es 'un arenero por gato, más uno' (n+1). Con dos gatos, tres areneros, en sitios distintos. Tener pocos o mal colocados es una de las causas más frecuentes de que un gato deje de usar el arenero.",
+    a: "La regla veterinaria de referencia es 'un arenero por gato, más uno' (n+1). Con dos gatos, tres areneros, en sitios distintos. Tener pocos o mal colocados puede hacer que un gato deje de usarlos.",
   },
   {
     q: "¿El arenero tiene algo que ver con los problemas urinarios?",
-    a: "De forma indirecta, sí. Un arenero sucio, escaso o mal ubicado hace que el gato aguante y orine menos, y eso se relaciona con la cistitis y con problemas de vías urinarias. Además, una arena que aglomera bien te permite vigilar el tamaño y la frecuencia de las bolas de orina, señales tempranas de que algo va mal.",
+    a: "Puede influir. La falta de areneros adecuados es una fuente de estrés, y el estrés tiene mucho que ver con la cistitis idiopática. Además, una arena que aglomera bien te permite vigilar el tamaño y la frecuencia de las bolas de orina, señales tempranas de que algo va mal.",
   },
 ];
 
 const schema = graph(
   buildArticle({
     url,
-    headline: "Higiene y areneros del gato: arena, cajas y salud, sin humo",
+    headline: "Higiene y areneros del gato: qué arena y cuántas cajas",
     description:
-      "Qué arena y qué arenero son mejores para la salud de tu gato: polvo, olor, número de areneros y su relación con las vías urinarias.",
+      "Qué arena prefieren los gatos, qué tamaño de arenero necesitan, cuántos poner y qué relación tienen con las vías urinarias.",
     datePublished: "2026-09-13",
-    dateModified: "2026-09-13",
+    dateModified: "2026-12-27",
     section: "Higiene",
     citations: [],
   }),
@@ -63,7 +63,7 @@ const schema = graph(
     breadcrumbId: `${url}#breadcrumb`,
     mainEntityId: `${url}#article`,
     datePublished: "2026-09-13",
-    dateModified: "2026-09-13",
+    dateModified: "2026-12-27",
   }),
   buildBreadcrumb(breadcrumbs, { id: `${url}#breadcrumb` }),
   buildFaqPage(faqs, { id: `${url}#faq` }),
@@ -71,20 +71,20 @@ const schema = graph(
 ---
 
 <Layout
-  title="Higiene y areneros del gato: arena, cajas y salud, sin humo"
-  description="Qué arena y qué arenero son mejores para la salud de tu gato: polvo, olor, número de areneros y su relación con las vías urinarias. Con criterio, no marketing."
+  title="Higiene y areneros del gato: qué arena y cuántas cajas"
+  description="Qué arena prefieren los gatos, qué tamaño de arenero necesitan, cuántos poner y qué relación tienen con las vías urinarias."
   canonical={canonical}
   type="article"
   noindex={!active}
   datePublished="2026-09-13"
-  dateModified="2026-09-13"
+  dateModified="2026-12-27"
 >
   <Schema schema={schema} />
   <HeaderApp />
 
   <PageHeader
     title="Higiene y areneros del gato"
-    description="Arena y areneros elegidos por salud: menos polvo, sin perfumes y pensados para que tu gato quiera usarlos. Con rigor y fuentes, no con humo."
+    description="Qué arena suelen preferir, qué tamaño de arenero necesitan y cuántos poner en casa."
   >
     <Breadcrumbs slot="breadcrumbs" items={breadcrumbs} />
   </PageHeader>
@@ -94,46 +94,42 @@ const schema = graph(
     {
       !active && (
         <div class="aviso aviso-ojo mb-8">
-          <strong>Sección en construcción.</strong> Este silo está montado pero
-          apagado (no aparece en menús ni buscadores). Se activa con{" "}
-          <code>SILOS.higiene.active = true</code>.
+          <strong>Estamos preparando esta sección.</strong> De momento encontrarás
+          guías; todavía no hemos comparado arenas ni areneros.
         </div>
       )
     }
 
     <KeyFacts
-      title="Lo esencial en salud"
+      title="Lo esencial"
       items={[
-        "Prioriza arena <strong>baja en polvo</strong>: cuida las vías respiratorias del gato (y las tuyas).",
+        "Arena de <strong>grano fino</strong>: es la que prefieren la mayoría de los gatos.",
         "<strong>Sin perfume</strong>: los aromas fuertes hacen que muchos gatos dejen de usar el arenero.",
         "Regla <strong>n+1</strong>: un arenero por gato, más uno, en sitios distintos.",
-        "Una arena que <strong>aglomera bien</strong> te deja vigilar la orina — señal temprana de problemas urinarios.",
+        "Una arena que <strong>aglomera bien</strong> te deja vigilar la orina, donde se notan antes los problemas urinarios.",
       ]}
     />
 
     <article class="prose max-w-none">
       <p>
-        El arenero es, junto con el agua, el rincón que más dice sobre la salud
-        de un gato — y el que peor se elige, casi siempre guiándose por el
-        precio o por el olor para el humano. Aquí lo enfocamos al revés: <strong
-          >primero la salud del gato</strong
-        >, después la comodidad. Menos polvo, nada de perfumes, la textura que
-        prefieren y los areneros suficientes y bien colocados.
+        Solemos elegir el arenero por el precio o por cómo huele para nosotros. Aquí lo miramos
+        desde el otro lado: qué textura prefiere el gato, cuánto sitio necesita para girar y
+        escarbar, cuántos hacen falta y dónde ponerlos.
       </p>
 
       <h2>Las dos decisiones que importan</h2>
       <p>
         <strong>La arena (el sustrato).</strong> Aglomerante de bentonita, cristales
         de sílice o vegetal (tofu, maíz, madera): cambian en polvo, control de olor,
-        si se pueden tirar al váter, cuánto se pega a las patas y su impacto si el
-        gato la ingiere. Lo desglosamos, con salud por delante, en <a
+        si se pueden tirar al váter, y cuánto se pega a las patas. Lo desglosamos en <a
           href="/tipos-de-arena-para-gatos/">tipos de arena para gatos</a
         >.
       </p>
       <p>
         <strong>El arenero (la caja).</strong> Abierto, cerrado o autolimpiable; tamaño,
-        altura de entrada para gatos mayores, número por gato y —lo que más falla—
-        dónde se coloca. Un buen arenero mal ubicado no se usa.
+        altura de entrada para gatos mayores, número por gato y dónde se coloca. Empieza por <a href="/arenero-abierto-o-cerrado-gatos/">abierto o cerrado</a> y por <a
+          href="/cuantos-areneros-por-gato/">cuántos necesitas</a
+        >.
       </p>
 
       <VetDisclaimer />

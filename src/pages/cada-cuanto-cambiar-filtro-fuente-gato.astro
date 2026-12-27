@@ -12,7 +12,8 @@ const porMarca = getBySubcategory("filtros-fuente")
     slug: p.slug,
     nombre: shortName(p),
     cada: String(p.specs?.cats || "—").split(" · ")[0].replace(/^Carbón /, ""),
-    pack: getPackInfo(p.slug)?.units,
+    antes: p.specs?.soak || "No consta",
+    packs: getPackInfo(p.slug)?.packs,
   }))
   .sort((a, b) => a.nombre.localeCompare(b.nombre, "es"));
 const seo = {
@@ -42,7 +43,7 @@ const faqs = [
   },
   {
     q: "¿Por qué el filtro nuevo tiñe el agua de gris o negro?",
-    a: "Es polvo de carbón del filtro nuevo, no es peligroso pero da mal aspecto y puede echar atrás al gato. Enjuaga el filtro bajo el grifo 20-30 segundos antes de montarlo y el agua saldrá limpia desde el primer día.",
+    a: "Es polvo de carbón del filtro nuevo, no es peligroso pero da mal aspecto y puede echar atrás al gato. Un enjuague rápido se queda corto: las marcas que lo detallan piden entre 3 y 10 minutos en agua, y luego aclarar bajo el grifo.",
   },
 ];
 ---
@@ -51,7 +52,7 @@ const faqs = [
   seo={seo}
   breadcrumbs={breadcrumbs}
   datePublished="2026-08-06"
-  dateModified="2026-12-26"
+  dateModified="2026-12-27"
   faqs={faqs}
 >
   <p>
@@ -87,8 +88,8 @@ const faqs = [
 
   <h2>Cada cuánto cambiar el filtro, según tu caso</h2>
   <p>
-    Esta es la tabla de referencia. Ajústala a la baja si notas el agua turbia
-    antes de tiempo:
+    Es una orientación nuestra, sacada de los plazos que dan las marcas; no hay un estudio detrás.
+    Si la tuya pide menos tiempo, hazle caso, y acórtalo también si notas el agua turbia:
   </p>
   <table>
     <thead>
@@ -114,25 +115,27 @@ const faqs = [
   <h2>Lo que indica cada marca</h2>
   <p>
     Hemos juntado el plazo que recomienda cada fabricante para los recambios que tenemos
-    fichados. Hay más diferencia de la que parece: el mismo pack de seis filtros dura el doble en una
-    marca que en otra.
+    fichados. Hay más diferencia de la que parece: un pack de seis filtros dura tres meses en
+    las que piden cambio cada dos semanas y casi seis en las que admiten cuatro. Los packs al año son del
+    tamaño más pequeño que vende cada una.
   </p>
   <table class="tabla-tarjetas tabla-compacta">
-    <thead><tr><th>Recambio</th><th>Cambio según la marca</th><th>Filtros por pack</th></tr></thead>
+    <thead><tr><th>Recambio</th><th>Cambio según la marca</th><th>Antes de ponerlo</th><th>Packs al año</th></tr></thead>
     <tbody>
       {porMarca.map((f) => (
         <tr>
           <td><a href={`/productos/${f.slug}/`}>{f.nombre}</a></td>
           <td data-label="Cambio según la marca">{f.cada.replace(/^./, (c) => c.toUpperCase())}</td>
-          <td data-label="Filtros por pack">{f.pack}</td>
+          <td data-label="Antes de ponerlo">{f.antes}</td>
+          <td data-label="Packs al año">{f.packs}</td>
         </tr>
       ))}
     </tbody>
   </table>
   <p>
     El fabricante gana dinero con los recambios, así que tómate el plazo corto como
-    prudente y el largo como máximo. Con un gato y agua blanda, cuatro semanas suelen
-    bastar. Si tu fuente tiene app te avisará; si no, apunta la fecha en el propio filtro con un
+    prudente y el largo como máximo. Ninguna pasa de cuatro semanas, salvo PETKIT, que
+    con el filtro 3.0 en modo inteligente llega a 60 días. Si tu fuente tiene app te avisará; si no, apunta la fecha en el propio filtro con un
     rotulador permanente, por la parte de plástico.
   </p>
 
@@ -147,8 +150,8 @@ const faqs = [
   <h2>Cómo alargar su vida (sin saltarte los cambios)</h2>
   <ul>
     <li>
-      <strong>Enjuaga el carbón antes del primer uso</strong> para soltar el polvo;
-      el agua no saldrá turbia los primeros días.
+      <strong>Deja el filtro en remojo antes del primer uso</strong>, entre 3 y 10 minutos según la
+      marca, y acláralo: suelta el polvo de carbón y el agua no sale turbia.
     </li>
     <li>
       <strong>Mantén el nivel de agua alto:</strong> con poca agua, filtro y bomba
@@ -166,7 +169,7 @@ const faqs = [
 
   <h2>Cuánto cuesta (y packs que salen a cuenta)</h2>
   <p>
-    Es tu <strong>gasto recurrente</strong>, así que conviene calcularlo: a razón de un filtro cada 3-4 semanas son entre 13 y 17 al año. El <strong
+    Es tu <strong>gasto recurrente</strong>, así que conviene calcularlo: a razón de un filtro cada 2-4 semanas son entre 13 y 26 al año. El <strong
       >pack grande</strong
     > del filtro de tu modelo suele salir más barato por unidad. Antes de comprarlo, asegúrate de que tu gato usa la fuente. Elige el recambio compatible con tu fuente en la <a
       href="/filtros-recambio-fuentes-gatos/">guía de filtros de recambio</a

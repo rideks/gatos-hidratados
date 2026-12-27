@@ -702,16 +702,17 @@ export const aguaProducts = [
     tags: [T.REPLACEMENT_FILTER, T.ACTIVATED_CARBON],
     bestFor: "El recambio de la PETKIT Eversweet Solo 2, la Solo SE y la 3 Pro. No sirve para las Max.",
     specs: {
-      material: "4 capas: doble algodón + carbón de coco + resina de intercambio iónico (purolita)",
+      material: "4 capas: doble algodón + carbón de coco + resina de intercambio iónico",
       capacity: "5 filtros",
       filter: "Eversweet Solo 2, Solo SE y 3 Pro (también 2, 2S, 3 y CYBERTAIL)",
-      cats: "Cada 30 días en modo normal, cada 60 en modo inteligente",
+      cats: "Cada 2-4 semanas · en modo inteligente, PETKIT llega a 60 días",
+      soak: "Al menos 10 minutos en remojo",
     },
     highlights: {
       pros: [
-        "Lleva resina de intercambio iónico (Purolite), que ablanda algo el agua",
+        "Lleva resina de intercambio iónico, que ablanda algo el agua",
         "Cuatro capas: el algodón retiene pelo y el carbón de coco quita olor y sabor a cloro",
-        "Recambio oficial: encaja sin holguras",
+        "Recambio oficial: PETKIT nombra la Solo 2 entre las compatibles",
       ],
       cons: [
         "No sirve para las Eversweet Max y Max 2, que usan otro cartucho",
@@ -720,7 +721,7 @@ export const aguaProducts = [
       ],
     },
     features: [
-      "Unidad de filtro PETKIT 3.0 con material de purolita (más filtración)",
+      "Unidad de filtro PETKIT 3.0, redonda, de 14 cm de diámetro",
       "Cuatro capas: doble algodón, carbón de cáscara de coco y resina de intercambio iónico",
       "Cambio cada 60 días en modo inteligente o cada 30 en modo normal",
     ],
@@ -763,16 +764,16 @@ export const aguaProducts = [
       material: "Carbón activo + resina de intercambio iónico + esponja",
       capacity: "6 filtros + 6 esponjas, o 12 + 12",
       filter: "Original GIOTOHUN, para la fuente de acero 2,2 L",
-      cats: "Cada 2-4 semanas · esponja más espaciada",
+      cats: "Cada 2 semanas · la esponja se enjuaga y dura más",
     },
     highlights: {
       pros: [
-        "Recambio original de la GIOTOHUN de acero 2,2 L: encaje seguro",
-        "Dos tamaños de pack; el grande suele salir mejor por unidad",
+        "Es el recambio que vende la marca para la GIOTOHUN de acero 2,2 L",
+        "Lleva resina, que retiene parte de la cal, además de carbón",
         "Doble pieza (carbón + esponja): la esponja frena el pelo y protege la bomba",
       ],
       cons: [
-        "Específico de la GIOTOHUN de acero: los genéricos no encajan igual",
+        "No vale para la GIOTOHUN de plástico, que usa el filtro H1",
         "El carbón no se lava para reutilizar una vez saturado",
         "Conviene enjuagarlo antes del primer uso para soltar el polvo de carbón",
       ],
@@ -783,7 +784,7 @@ export const aguaProducts = [
       "Recambio original para la fuente GIOTOHUN de acero 2,2 L",
     ],
     dynamicReview:
-      "Trae las dos piezas que gasta la GIOTOHUN de acero: el filtro con carbón y resina, y la esponja que frena el pelo antes de la bomba. La esponja se enjuaga y aguanta varios cambios de filtro, así que no tires las dos a la vez. Empieza por el pack de 6+6; el de 12+12 solo compensa cuando ya sabes que tu gato usa la fuente.",
+      "Trae las dos piezas que gasta la GIOTOHUN de acero: el filtro con carbón y resina, y la esponja que frena el pelo antes de la bomba. La marca pide cambiar el filtro cada dos semanas, así que seis te duran unos tres meses. La esponja se enjuaga y aguanta varios cambios de filtro: no tires las dos a la vez. Empieza por el pack de 6+6; el de 12+12 solo compensa cuando ya sabes que tu gato usa la fuente.",
     datePublished: "2026-08-15",
     updatedAt: "2026-12-27T00:00:00.000Z",
   }),
@@ -816,7 +817,7 @@ export const aguaProducts = [
     },
     highlights: {
       pros: [
-        "Recambio original de las FEELNEEDY de acero 2,8 L (FN-W22): encaje exacto",
+        "Es la referencia que la propia marca indica para la FN-W22",
         "Filtración de 4 capas (algodón + resina + carbón de coco): ablanda y da mejor sabor",
         "Sirve para las dos versiones de la fuente: la original y la W22X",
       ],
@@ -852,7 +853,7 @@ export const aguaProducts = [
     asin: "B0F9WVZBF7", // modelo FN-W17LX6 (variante 6+6)
     rating: "4.5",
     reviews: "2661",
-    material: "Algodón + resina + carbón de coco",
+    material: "Carbón activo + resina + tela no tejida",
     capacity: "6 filtros + 6 esponjas, o 12 + 12",
     color: "Blanco",
     amazonUrl: "https://amzn.to/4qjJtrl",
@@ -865,7 +866,7 @@ export const aguaProducts = [
     tags: [T.REPLACEMENT_FILTER, T.ACTIVATED_CARBON],
     bestFor: "El recambio original de la FEELNEEDY sin cable de 3,2 L (modelo FN-W17).",
     specs: {
-      material: "4 capas: algodón de alta densidad + resina de intercambio iónico + carbón de coco",
+      material: "Carbón activo + resina de intercambio iónico + tela no tejida",
       capacity: "6 filtros + 6 esponjas, o 12 + 12",
       filter: "Original FEELNEEDY, para la fuente sin cable 3,2 L FN-W17",
       cats: "Cada 2-4 semanas",
@@ -873,22 +874,22 @@ export const aguaProducts = [
     highlights: {
       pros: [
         "Recambio original de la FEELNEEDY sin cable 3,2 L (FN-W17)",
-        "Elige pack: 6+6 o 12+12 (mejor precio por unidad)",
-        "Filtración de 4 capas y esponja para la bomba",
+        "El filtro queda a la vista: ves cuándo está sucio sin desmontar nada",
+        "Incluye seis esponjas para la bomba",
       ],
       cons: [
         "Solo para la FEELNEEDY FN-W17 de 3,2 L (no las de 2,8 L ni la de 4 L)",
         "El carbón no se lava para reutilizar una vez saturado",
-        "Conviene enjuagarlo antes del primer uso",
+        "En la ficha de la fuente, la marca pide cambiarlo cada dos semanas",
       ],
     },
     features: [
-      "Filtración de 4 capas + esponja de bomba",
+      "Filtro de carbón activo, resina y tela no tejida + esponja de bomba",
       "Disponible en pack de 6+6 o de 12+12",
       "Recambio original para la FEELNEEDY sin cable 3,2 L FN-W17",
     ],
     dynamicReview:
-      "El de la FEELNEEDY sin cable de 3,2 L, referencia FN-W17; ni el de la fuente de 2,8 L ni el de la de 4 L encajan aquí. Esta fuente tiene el filtro a la vista, así que no hace falta que te guíes por el calendario: cuando el algodón se vea marrón o con pelo apelmazado, toca cambio. Enjuágalo antes de ponerlo para que no suelte polvo de carbón.",
+      "El de la FEELNEEDY sin cable de 3,2 L, referencia FN-W17; ni el de la fuente de 2,8 L ni el de la de 4 L son para esta. La marca pide cambiarlo cada dos semanas en la ficha de la fuente y cada dos a cuatro en la del filtro. Como aquí lo tienes a la vista, no dependes solo del calendario: cuando se vea marrón o con pelo apelmazado, toca cambio. Enjuágalo antes de ponerlo para que no suelte polvo de carbón.",
     datePublished: "2026-08-15",
     updatedAt: "2026-12-27T00:00:00.000Z",
   }),
@@ -901,7 +902,7 @@ export const aguaProducts = [
     bestseller: true,
     subcategory: "filtros-fuente",
     brand: "FEELNEEDY",
-    name: "FEELNEEDY Filtros (5 capas) para fuente 4 L (YPD-C004)",
+    name: "FEELNEEDY Filtros para fuente 4 L (YPD-C004)",
     metaTitle: "Filtros FEELNEEDY YPD-C004 para fuente de 4 L",
     price: "18,04",
     originalPrice: "18,99",
@@ -921,30 +922,31 @@ export const aguaProducts = [
     tags: [T.REPLACEMENT_FILTER, T.ACTIVATED_CARBON],
     bestFor: "El recambio original de la FEELNEEDY de 4 L (modelo YPD-C004).",
     specs: {
-      material: "5 capas: algodón de alta densidad + resina de intercambio iónico + carbón de coco",
-      capacity: "6 filtros (+ esponjas prefiltro y de bomba) o 10 filtros",
-      filter: "Original FEELNEEDY, para la fuente de 4 L YPD-C004",
+      material: "Algodón de alta densidad + resina de intercambio iónico + carbón de coco",
+      capacity: "6 o 10 filtros, con esponjas",
+      filter: "Original FEELNEEDY, para la fuente de 4 L (YPD-C004P y C004S)",
       cats: "Cada 2-4 semanas",
+      soak: "5 minutos en remojo y aclarar bien",
     },
     highlights: {
       pros: [
-        "Recambio original de la FEELNEEDY de 4 L (YPD-C004): encaje exacto",
-        "Filtración de 5 capas e incluye esponjas de prefiltro y de bomba",
+        "La marca lo indica para las dos versiones de la fuente: C004P y C004S",
+        "Lleva resina, que retiene parte de la cal, además de carbón",
         "La propia fuente avisa cuando toca cambiarlo",
       ],
       cons: [
         "Solo para la FEELNEEDY de 4 L YPD-C004",
         "El carbón no se lava para reutilizar una vez saturado",
-        "Conviene enjuagarlo antes del primer uso",
+        "Hay que dejarlo cinco minutos en remojo antes de ponerlo",
       ],
     },
     features: [
-      "Filtración de 5 capas con esponjas de prefiltro y de bomba",
+      "Filtro de algodón, resina y carbón de coco",
       "Disponible en pack de 6 o de 10 filtros",
       "Recambio original para la fuente FEELNEEDY de 4 L YPD-C004",
     ],
     dynamicReview:
-      "El de la FEELNEEDY grande, la de 4 L (YPD-C004). Se diferencia de los otros de la marca en que lleva dos esponjas, una antes del filtro y otra en la bomba, algo que se nota con varios gatos y mucho pelo. Con dos o tres gatos, cuenta con cambiarlo cada dos semanas: el pack de 6 te durará unos tres meses y el de 10, cinco.",
+      "El de la FEELNEEDY grande, la de 4 L (YPD-C004); los de la marca para las fuentes de 2,8 y 3,2 L son otros. La web de FEELNEEDY pide dejarlo cinco minutos en remojo y aclararlo bien antes de ponerlo. Con dos o tres gatos, cuenta con cambiarlo cada dos semanas: el pack de 6 te durará unos tres meses y el de 10, algo menos de cinco.",
     datePublished: "2026-08-15",
     updatedAt: "2026-12-27T00:00:00.000Z",
   }),
@@ -974,12 +976,13 @@ export const aguaProducts = [
       material: "Triple filtración: algodón + carbón activo + resina de intercambio iónico",
       capacity: "6 filtros + 6 esponjas",
       filter: "Original Nenozi, para la fuente de 2,2 L",
-      cats: "Cada 2-4 semanas · esponja cada 2 meses",
+      cats: "Cada 2 semanas · esponja cada 2 meses",
+      soak: "Enjuagar de 3 a 5 minutos",
     },
     highlights: {
       pros: [
-        "Recambio original de la Nenozi de 2,2 L: encaje seguro",
-        "Pack grande (6+6) con esponja antipelo que protege la bomba",
+        "Es el recambio que vende la marca para la Nenozi de 2,2 L",
+        "Incluye seis esponjas antipelo, que protegen la bomba",
         "Carbón para olores y sabor a cloro, y resina que reduce parte de la cal",
       ],
       cons: [
@@ -994,7 +997,7 @@ export const aguaProducts = [
       "Recambio original para la fuente Nenozi de 2,2 L",
     ],
     dynamicReview:
-      "Antes de comprar la fuente Nenozi, mira lo que cuesta este pack: es un aparato muy barato y sus recambios de un año pueden superar lo que pagaste por él. Trae seis filtros y seis esponjas. Enjuágalos de tres a cinco minutos antes del primer uso, porque sueltan polvo de carbón. Si aún estás probando si tu gato usa la fuente, espera a gastar el filtro que suele traer de serie.",
+      "Antes de comprar la fuente Nenozi, mira lo que cuesta este pack: el aparato es barato, pero el anuncio de España pide cambiar el filtro cada dos semanas, y así se van unos cinco packs al año. Trae seis filtros y seis esponjas. Enjuágalos de tres a cinco minutos antes del primer uso, porque sueltan polvo de carbón. Si aún estás probando si tu gato usa la fuente, gasta primero el filtro que trae.",
     datePublished: "2026-08-15",
     updatedAt: "2026-12-27T00:00:00.000Z",
   }),
@@ -1007,13 +1010,13 @@ export const aguaProducts = [
     bestseller: true,
     subcategory: "filtros-fuente",
     brand: "GIOTOHUN",
-    name: "GIOTOHUN Filtros H1 (4 capas) para fuente de 2 L / 3,2 L",
+    name: "GIOTOHUN Filtros H1 para fuente de 2 L / 3,2 L",
     metaTitle: "Filtros GIOTOHUN H1 para fuente de gatos 2 L",
     price: "13,99",
     asin: "B0FVSZM9ZX", // modelo H1-6filters (variante 6+6)
     rating: "4.2",
     reviews: "25817",
-    material: "Algodón + carbón de coco + resina",
+    material: "Carbón activo + resina + esponja",
     capacity: "6 filtros + 6 esponjas, o 12 + 12",
     color: "Blanco",
     amazonUrl: "https://amzn.to/3UzSIb3",
@@ -1026,30 +1029,31 @@ export const aguaProducts = [
     tags: [T.REPLACEMENT_FILTER, T.ACTIVATED_CARBON],
     bestFor: "La fuente GIOTOHUN de plástico de 2 L (recambio original H1).",
     specs: {
-      material: "4 capas: filtro microporoso + carbón de coco + resina catiónica",
+      material: "Carbón activo + resina de intercambio iónico + esponja",
       capacity: "6 filtros + 6 esponjas, o 12 + 12",
       filter: "Original GIOTOHUN H1, para la fuente de 2 L / 3,2 L",
       cats: "Cada 2 semanas",
+      soak: "De 3 a 5 minutos en remojo",
     },
     highlights: {
       pros: [
         "Recambio original H1 de la GIOTOHUN de 2 L",
-        "Elige pack 6+6 o 12+12 (mejor precio por unidad)",
-        "4 capas: microporoso, carbón de coco y resina que reduce parte de la cal",
+        "Incluye esponjas, que frenan el pelo antes de la bomba",
+        "Lleva resina, que retiene parte de la cal, además de carbón",
       ],
       cons: [
         "Específico del formato H1 (2 L / 3,2 L): confirma tu modelo",
-        "Cambio recomendado cada 2 semanas (algo más frecuente que otros)",
+        "La marca pide cambiarlo cada 2 semanas: unos cinco packs pequeños al año",
         "El carbón no se lava para reutilizar una vez saturado",
       ],
     },
     features: [
-      "Filtración de 4 capas (microporoso + carbón de coco + resina catiónica)",
+      "Carbón activo + resina de intercambio iónico + esponja",
       "Disponible en pack de 6+6 o de 12+12",
       "Recambio original GIOTOHUN H1 para la fuente de 2 L / 3,2 L",
     ],
     dynamicReview:
-      "GIOTOHUN vende dos filtros que se confunden con facilidad: este, el H1, es para la fuente de plástico de 2 L (y la de 3,2 L), no para la de acero con ventana. La marca recomienda cambiarlo cada dos semanas, más a menudo que otras, así que un pack de seis dura unos tres meses. Tenlo en cuenta al comparar precios. Enjuágalo unos minutos antes de ponerlo.",
+      "GIOTOHUN vende dos filtros que se confunden con facilidad: este, el H1, es para la fuente de plástico de 2 L (y la de 3,2 L), no para la de acero con ventana. La marca recomienda cambiarlo cada dos semanas, así que un pack de seis dura unos tres meses. Tenlo en cuenta al comparar precios. Déjalo de tres a cinco minutos en remojo antes de ponerlo.",
     datePublished: "2026-08-15",
     updatedAt: "2026-12-27T00:00:00.000Z",
   }),
@@ -1079,7 +1083,7 @@ export const aguaProducts = [
       material: "Triple filtración: capa de algodón + carbón activo + resina de intercambio iónico",
       capacity: "8 filtros + 8 esponjas (16 piezas en total)",
       filter: "Original APAUK, únicamente compatible con la fuente APFSS-3201 (3,2 L)",
-      cats: "Cada 2-4 semanas",
+      cats: "La marca no da un plazo claro · cuenta con 2-4 semanas",
     },
     highlights: {
       pros: [
@@ -1088,7 +1092,8 @@ export const aguaProducts = [
         "Algodón para el pelo, carbón para olores y resina que reduce parte de la cal",
       ],
       cons: [
-        "Compatibilidad exclusiva con la fuente APAUK APFSS-3201 (3,2 L)",
+        "Solo para la fuente APAUK APFSS-3201 (3,2 L)",
+        "No hemos encontrado cada cuánto recomienda cambiarlo la marca",
         "El filtro de carbón no se lava para reutilizar una vez saturado",
       ],
     },
@@ -1096,10 +1101,10 @@ export const aguaProducts = [
       "Paquete de 16 piezas: 8 filtros de triple acción + 8 esponjas protectoras para la bomba",
       "Empaquetado independiente e individual para cada recambio",
       "Filtración multicapa con algodón, carbón activo y resina iónica",
-      "Recambio original diseñado específicamente para la fuente APAUK de 3,2 L (APFSS-3201)",
+      "Recambio original para la fuente APAUK de 3,2 L (APFSS-3201)",
     ],
     dynamicReview:
-      "Trae ocho filtros en lugar de los seis habituales, de modo que con un gato te basta con dos packs al año. Encaja solo en la APAUK de 3,2 L (referencia APFSS-3201). Cada pieza viene en su bolsa, y eso permite guardar el resto sin que coja olor ni humedad. Las ocho esponjas te sobrarán: se enjuagan y duran más que el filtro.",
+      "Trae ocho filtros en lugar de los seis habituales. Cambiándolos cada cuatro semanas te bastan dos packs al año; cada dos, harán falta cuatro. No hemos encontrado un plazo de la marca, así que guíate por lo normal en este tipo de filtro: de dos a cuatro semanas, y el corto si tienes varios gatos. Es solo para la APAUK de 3,2 L (referencia APFSS-3201). Cada pieza viene en su bolsa, cómodo para guardar el resto.",
     datePublished: "2026-08-15",
     updatedAt: "2026-12-27T00:00:00.000Z",
   }),
@@ -1124,21 +1129,22 @@ export const aguaProducts = [
     fitsSlugs: ["balimopet-acero-inoxidable-26l"],
     exactOnly: true,
     tags: [T.REPLACEMENT_FILTER, T.ACTIVATED_CARBON],
-    bestFor: "El recambio original de la fuente BalimoPet de acero 2,6 L: los de otras marcas no encajan.",
+    bestFor: "El recambio original de la fuente BalimoPet de acero 2,6 L.",
     specs: {
       material: "Cuádruple: algodón de alta densidad + carbón activo + resina + espuma",
       capacity: "6 filtros + 6 esponjas",
       filter: "Original BalimoPet, para la fuente de acero 2,6 L",
-      cats: "Cada 2-4 semanas · espuma cada 1-2 meses",
+      cats: "Cada 2-4 semanas",
+      soak: "5 minutos en remojo",
     },
     highlights: {
       pros: [
-        "Recambio original de la BalimoPet de 2,6 L: encaje exacto (los genéricos no valen)",
+        "Es el que la marca indica en el anuncio de la fuente de 2,6 L",
         "Cuádruple filtración con esponja antipelo que protege la bomba",
         "El pack incluye la espuma, que también hay que reponer",
       ],
       cons: [
-        "Solo para la fuente BalimoPet de acero 2,6 L",
+        "BalimoPet vende otro juego para sus fuentes de 2,2 y 2,5 L: comprueba la capacidad",
         "Hay que dejarlo cinco minutos en remojo antes de ponerlo",
         "El carbón no se lava para reutilizar una vez saturado",
       ],
@@ -1149,7 +1155,7 @@ export const aguaProducts = [
       "Recambio original para la fuente BalimoPet de acero 2,6 L",
     ],
     dynamicReview:
-      "La propia marca advierte de que los filtros de otras fuentes no encajan en la suya, así que aquí no hay atajo barato. El pack trae seis filtros y seis espumas; el filtro se cambia cada dos o cuatro semanas y la espuma aguanta uno o dos meses. Es una marca reciente: si la fuente te convence, compra un pack de reserva por si más adelante cuesta encontrarlo.",
+      "BalimoPet avisa de que los filtros de otras marcas no son compatibles con su fuente. Hay genéricos que nombran la marca, pero no hemos analizado ninguno. Fíjate en la capacidad: la marca vende otro juego para las fuentes de 2,2 y 2,5 L, y este es el de la de acero de 2,6 L. Trae seis filtros y seis espumas, y pide cinco minutos de remojo antes de ponerlo. Cambiándolo cada dos a cuatro semanas, el pack dura entre tres y seis meses.",
     datePublished: "2026-08-15",
     updatedAt: "2026-12-27T00:00:00.000Z",
   }),
@@ -1167,7 +1173,7 @@ export const aguaProducts = [
     asin: "B0D9BPB9MX", // modelo PW-D02 (variante 6+6)
     rating: "4.7",
     reviews: "557",
-    material: "Algodón + carbón activo + resina",
+    material: "Carbón activo + esponja",
     capacity: "6 filtros + 6 esponjas, o 12 + 12",
     color: "Blanco",
     amazonUrl: "https://amzn.to/4x8mBxW",
@@ -1178,32 +1184,33 @@ export const aguaProducts = [
       { label: "12 filtros + 12 esponjas", price: "29,99", asin: "", amazonUrl: "" }, // ⚠️ pega el ASIN del 12+12
     ],
     tags: [T.REPLACEMENT_FILTER, T.ACTIVATED_CARBON],
-    bestFor: "El recambio original de las fuentes PawPoll de 2,2 L: los de otras marcas no encajan.",
+    bestFor: "El recambio original de las fuentes PawPoll de 2,2 L.",
     specs: {
-      material: "Algodón de alta densidad + carbón activo + resina de intercambio iónico",
+      material: "Carbón activo + esponja",
       capacity: "6 filtros + 6 esponjas, o 12 + 12",
       filter: "Original PawPoll, para la fuente de 2,2 L",
-      cats: "Cada 2-4 semanas · esponja cada 1-2 meses",
+      cats: "Cada 2-4 semanas",
+      soak: "5 minutos en remojo y aclarar bajo el grifo",
     },
     highlights: {
       pros: [
-        "Recambio original de la PawPoll de 2,2 L: encaje exacto",
-        "Elige pack 6+6 o 12+12 (mejor precio por unidad)",
+        "Es el recambio que vende la marca para la PawPoll de 2,2 L",
+        "Carbón activo para el olor y el sabor a cloro",
         "Incluye esponja contra el pelo, que protege la bomba",
       ],
       cons: [
-        "Solo para las fuentes PawPoll (los genéricos no valen)",
+        "No hemos podido confirmar que lleve resina: no cuentes con que frene la cal",
         "El carbón no se lava para reutilizar una vez saturado",
         "Remójalo antes del primer uso para soltar el polvo de carbón",
       ],
     },
     features: [
-      "Algodón de alta densidad + carbón activo + resina de intercambio iónico",
+      "Filtro de carbón activo + esponja antipelo",
       "Disponible en pack de 6+6 o de 12+12",
       "Recambio original para la fuente PawPoll de 2,2 L",
     ],
     dynamicReview:
-      "El único que encaja en las PawPoll de 2,2 L. El paquete pequeño cubre entre tres y seis meses, según lo que tardes en cambiarlo, y suele costar casi lo mismo que la fuente: es el gasto real de estos modelos económicos. Déjalo en remojo antes de montarlo. Si el agua empieza a oler o el chorro pierde fuerza antes de tiempo, no esperes a la fecha.",
+      "PawPoll avisa de que los filtros de otras marcas no son compatibles con su fuente; hay genéricos que dicen lo contrario, pero no los hemos analizado. El paquete pequeño dura entre tres y seis meses, según lo cambies cada dos o cada cuatro semanas: es el gasto real de estos modelos económicos. Déjalo cinco minutos en remojo y acláralo antes de montarlo. Si el agua empieza a oler o el chorro pierde fuerza antes de tiempo, no esperes a la fecha.",
     datePublished: "2026-08-15",
     updatedAt: "2026-12-27T00:00:00.000Z",
   }),
@@ -1228,21 +1235,22 @@ export const aguaProducts = [
     fitsSlugs: ["petkit-eversweet-max-2-3l"],
     exactOnly: true, // la Max 2 usa ESTE (no el 3.0)
     tags: [T.REPLACEMENT_FILTER, T.ACTIVATED_CARBON],
-    bestFor: "El recambio de las PETKIT Eversweet Max y Max 2, las sin cable. No sirve para otras PETKIT.",
+    bestFor: "El recambio de la PETKIT Eversweet Max, la sin cable, y de la Max 2 según su anuncio. No sirve para otras PETKIT.",
     specs: {
       material: "Algodón de alta densidad + carbón activo sinterizado",
       capacity: "5 filtros",
-      filter: "Eversweet Max y Max 2 (cartucho RECT)",
-      cats: "Cada 2-4 semanas (aviso por app)",
+      filter: "Eversweet Max; la Max 2, según el anuncio de Amazon (cartucho RECT)",
+      cats: "Cada 2-4 semanas",
+      soak: "Enjuagarlo bien; en Amazon, PETKIT pide 10 minutos en remojo",
     },
     highlights: {
       pros: [
-        "Recambio oficial de las Eversweet Max y Max 2",
+        "Recambio oficial, rectangular, de 13,3 × 9,1 cm",
         "Carbón activo sinterizado que adsorbe cloro y olores para mejor sabor",
-        "La app avisa cuando toca cambiarlo",
+        "La propia fuente tiene un indicador de cambio de filtro",
       ],
       cons: [
-        "Solo para las Eversweet Max: no es compatible con otras fuentes PETKIT",
+        "No sirve en las demás PETKIT, que usan el filtro redondo 3.0",
         "El carbón no se lava para reutilizar una vez saturado",
         "Sin resina de intercambio iónico: no ablanda el agua",
       ],
@@ -1250,10 +1258,10 @@ export const aguaProducts = [
     features: [
       "Unidad de filtro RECT con carbón activo sinterizado",
       "Algodón de alta densidad que retiene el pelo",
-      "Recambio para las PETKIT Eversweet Max y Max 2",
+      "Medidas: 133 × 91 × 15 mm",
     ],
     dynamicReview:
-      "Las Eversweet Max y Max 2 no usan el filtro 3.0 del resto de la gama PETKIT, sino este cartucho rectangular. Comprar el otro por costumbre es el fallo típico. A diferencia de casi todos los demás que tenemos fichados, no lleva resina de intercambio iónico: quita olores y sabor a cloro, pero no ablanda el agua. Si en tu zona hay mucha cal, limpia la bomba más a menudo. PETKIT recomienda cambiarlo cada dos a cuatro semanas y enjuagarlo bien antes de montarlo.",
+      "Las Eversweet sin cable no usan el filtro redondo 3.0 del resto de la gama, sino este cartucho rectangular: comprar el otro por costumbre es el fallo típico. Si tienes la Max 2, un aviso: la web de PETKIT solo nombra la Max, aunque el anuncio de Amazon Italia y varias tiendas dan el cartucho por bueno para las dos. Mide el que traía tu fuente (13,3 × 9,1 cm) antes de pedir el primer pack. A diferencia de casi todos los demás que tenemos fichados, no lleva resina: quita olores y sabor a cloro, pero no ablanda el agua. Si en tu zona hay mucha cal, limpia la bomba más a menudo.",
     datePublished: "2026-08-15",
     updatedAt: "2026-12-27T00:00:00.000Z",
   }),

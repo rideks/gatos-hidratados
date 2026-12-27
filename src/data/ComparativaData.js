@@ -21,7 +21,7 @@ export const ENTITIES = {
     tagline: "Barata y ligera, pero exige más mantenimiento.",
     pros: ["La más económica para empezar", "Ligera y con muchos modelos disponibles"],
     cons: [
-      "Se raya con el uso y el biofilm se agarra a los arañazos; se asocia al acné felino",
+      "Se raya con el uso y en los arañazos cuesta más quitar el biofilm",
       "Requiere limpieza más frecuente",
       "Menos duradera",
     ],
@@ -30,7 +30,7 @@ export const ENTITIES = {
     type: "material",
     name: "Fuente de cerámica",
     tagline: "Tan fácil de limpiar como el acero y muy estable, pero frágil.",
-    pros: ["Superficie esmaltada muy higiénica", "Pesada: no la vuelca el gato", "Estéticamente la más cuidada"],
+    pros: ["Superficie esmaltada lisa, que se lava con facilidad", "Pesada: no la vuelca el gato", "Estéticamente la más cuidada"],
     cons: ["Frágil ante golpes", "Más cara y con menos recambios genéricos"],
   },
   petkit: {
@@ -88,7 +88,7 @@ export const COMPARISONS = [
     // Contenido de apoyo: "La diferencia clave" (HTML propio) y "Elige X si…".
     intro: [
       "Lo que cambia entre una y otra es la <strong>superficie por la que bebe el gato</strong>. El plástico se raya con el uso, y en los arañazos cuesta más quitar el biofilm, esa película viscosa de bacterias. El acero inoxidable apenas se raya, así que el biofilm (que también aparece en acero si no lo lavas) se va con agua y jabón. A cambio, el plástico es más barato y suele dejar ver el nivel del agua.",
-      "Ojo con un detalle: muchas fuentes «de acero» solo tienen de acero la bandeja superior, y el depósito y la bomba siguen siendo de plástico. Es normal y no es un problema, porque para la higiene lo que cuenta es la zona en contacto con la boca del gato. Lo que sí conviene mirar es el precio del filtro, que a la larga cuesta más que la propia fuente; lo calculamos en <a href=\"/mejores-fuentes-agua-para-gatos/\">mejores fuentes de agua</a>.",
+      "Ojo con un detalle: muchas fuentes «de acero» solo tienen de acero la bandeja superior, y el depósito y la bomba siguen siendo de plástico. Es normal, pero cuenta con ello al lavarla: en el depósito y la bomba también se forma biofilm. Mira también el precio del filtro, que a la larga cuesta más que la propia fuente; lo calculamos en <a href=\"/mejores-fuentes-agua-para-gatos/\">mejores fuentes de agua</a>.",
       "¿Cría menos bacterias el acero? <strong>No está demostrado.</strong> En un estudio de 2023 con 96 comederos de perro había <a href=\"https://pmc.ncbi.nlm.nih.gov/articles/PMC10701922/\" rel=\"noopener\" target=\"_blank\">más bacterias en los de metal que en los de plástico</a>. En otro, con cuencos de agua de seis perros, <a href=\"https://hartpuryresearchjournal.wordpress.com/2018/08/29/microbiological-assessment-of-canine-drinking-water-the-impact-of-construction-material-on-the-quantity-and-species-of-bacteria-present-in-water-bowls/\" rel=\"noopener\" target=\"_blank\">aumentaron con los días en todos los materiales</a>, sin diferencias claras. Cuenta más cada cuánto la lavas.",
     ],
     chooseA: ["Vas a usar la fuente durante años y quieres la más fácil de mantener limpia.", "Tu gato tiene o ha tenido granitos o puntos negros en la barbilla.", "Prefieres meter las piezas en el lavavajillas en lugar de frotar a mano."],
@@ -134,7 +134,7 @@ export const COMPARISONS = [
   {
     slug: "fuente-acero-vs-ceramica-gatos",
     intro: [
-      "Aquí no hay un perdedor claro en higiene: <strong>tanto el acero inoxidable como la cerámica esmaltada tienen una superficie lisa</strong> que apenas se raya, así que el biofilm se quita bien en los dos. La decisión se juega en otros terrenos: la cerámica pesa más y es más estable, y el acero aguanta golpes y caídas sin romperse.",
+      "Para dejarlas limpias, empatan: <strong>tanto el acero inoxidable como la cerámica esmaltada tienen una superficie lisa</strong> que apenas se raya, así que el biofilm se quita bien en los dos. La decisión se juega en otros terrenos: la cerámica pesa más y es más estable, y el acero aguanta golpes y caídas sin romperse.",
       "En la práctica pesa otro factor: la oferta. Hay muchos más modelos de acero, con más capacidades, opciones sin cable y recambios fáciles de encontrar; por eso, de momento, no tenemos ninguna fuente de cerámica analizada. Lo que lees aquí compara los materiales, no modelos concretos. Si te encaja el acero, empieza por las <a href=\"/fuentes-acero-inoxidable-gatos/\">fuentes de acero inoxidable</a>.",
     ],
     chooseA: ["En casa hay niños, otros animales o un gato que juega con todo.", "Quieres más modelos donde elegir, incluidas fuentes sin cable.", "Te importa encontrar recambios de filtro sin complicaciones."],
@@ -147,7 +147,7 @@ export const COMPARISONS = [
     a: "acero",
     b: "ceramica",
     rows: [
-      { label: "Higiene / biofilm", a: "Excelente", b: "Excelente" },
+      { label: "Dejarla limpia", a: "Se raya poco", b: "Se raya poco" },
       { label: "Durabilidad", a: "Muy alta", b: "Frágil ante golpes", winner: "a" },
       { label: "Estabilidad (no vuelca)", a: "Buena", b: "Excelente", winner: "b" },
       { label: "Mantenimiento", a: "Fácil (lavavajillas)", b: "Fácil", winner: "a" },
@@ -155,7 +155,7 @@ export const COMPARISONS = [
       { label: "Precio", a: "Medio", b: "Medio-alto", winner: "a" },
     ],
     verdict:
-      "Para la mayoría de hogares, el acero inoxidable es la opción más práctica: igual de higiénico que la cerámica pero mucho más duradero y con más recambios y modelos donde elegir. La cerámica tiene sentido si priorizas la estética y una base muy estable y en casa no hay riesgo de golpes o caídas.",
+      "Para la mayoría de hogares, el acero inoxidable es la opción más práctica: se limpia igual de bien que la cerámica, no se rompe y tiene más recambios y modelos donde elegir. La cerámica tiene sentido si priorizas la estética y una base muy estable y en casa no hay riesgo de golpes o caídas.",
     cta: { label: "Ver las mejores fuentes de acero", path: "/fuentes-acero-inoxidable-gatos/" },
     subcategory: "fuentes-agua",
     faqs: [
@@ -169,7 +169,7 @@ export const COMPARISONS = [
       },
       {
         q: "¿Por qué casi todas las fuentes de cerámica llevan piezas de plástico dentro?",
-        a: "El depósito y la bomba suelen ser de plástico incluso en fuentes de cerámica o acero, porque es donde va la electrónica. Lo importante para la higiene es la superficie por la que bebe el gato; aun así, limpia bien también esas piezas internas.",
+        a: "El depósito y la bomba suelen ser de plástico incluso en fuentes de cerámica o acero, porque es donde va la electrónica. Lávalos con la misma frecuencia que el plato: el agua pasa por ellos y ahí también se forma biofilm.",
       },
       {
         q: "¿Y si el esmalte de la cerámica se desconcha?",
@@ -180,8 +180,8 @@ export const COMPARISONS = [
   {
     slug: "fuente-plastico-vs-ceramica-gatos",
     intro: [
-      "Es la comparación con la diferencia más clara en higiene. El plástico es el material más barato y ligero, pero se raya con el uso y el biofilm se refugia en esos arañazos; la cerámica esmaltada es lisa y se mantiene limpia con menos esfuerzo. Por eso es uno de los materiales que se aconsejan para gatos con <a href=\"/acne-felino-cuencos-plastico/\">acné en la barbilla</a>.",
-      "La pega de la cerámica es el precio, la fragilidad y que hay pocos modelos (en nuestro catálogo aún no hay ninguno: aquí comparamos materiales, no productos). Si dudas, existe un término medio: el <a href=\"/comparativas/fuente-acero-vs-plastico-gatos/\">acero inoxidable</a> ofrece la misma ventaja higiénica sin el riesgo de que se rompa.",
+      "El plástico es el material más barato y ligero, pero se raya con el uso y en esos arañazos cuesta más quitar el biofilm; la cerámica esmaltada es lisa y se lava con menos esfuerzo. Que eso se traduzca en menos bacterias <a href=\"/comparativas/fuente-acero-vs-plastico-gatos/\">no está demostrado</a>. La cerámica es uno de los materiales que se prueban en gatos con <a href=\"/acne-felino-cuencos-plastico/\">acné en la barbilla</a>.",
+      "La pega de la cerámica es el precio, la fragilidad y que hay pocos modelos (en nuestro catálogo aún no hay ninguno: aquí comparamos materiales, no productos). Si dudas, existe un término medio: el <a href=\"/comparativas/fuente-acero-vs-plastico-gatos/\">acero inoxidable</a> se lava igual de bien y no se rompe.",
     ],
     chooseA: ["Quieres comprobar si tu gato usa una fuente antes de gastar más.", "Necesitas una fuente ligera para moverla de sitio o llevarla de viaje.", "Tienes poco presupuesto y puedes lavarla a fondo a menudo."],
     chooseB: ["Tu gato tiene tendencia al acné o a irritaciones en la barbilla.", "Quieres una fuente pesada que no se mueva ni vuelque.", "Buscas una fuente para muchos años y no hay riesgo de golpes."],
@@ -193,8 +193,8 @@ export const COMPARISONS = [
     a: "plastico",
     b: "ceramica",
     rows: [
-      { label: "Higiene / biofilm", a: "Regular", b: "Excelente", winner: "b" },
-      { label: "Si tu gato tiene acné", a: "Mejor evitarlo", b: "Material recomendado", winner: "b" },
+      { label: "Dejarla limpia", a: "Se raya y cuesta más", b: "Se raya poco", winner: "b" },
+      { label: "Si tu gato tiene acné", a: "Mejor evitarlo", b: "Ayuda a algunos gatos", winner: "b" },
       { label: "Peso / estabilidad", a: "Ligera (vuelca)", b: "Pesada (estable)", winner: "b" },
       { label: "Mantenimiento", a: "Frecuente", b: "Fácil", winner: "b" },
       { label: "Durabilidad", a: "Media", b: "Alta salvo golpes", winner: "b" },
@@ -211,7 +211,7 @@ export const COMPARISONS = [
       },
       {
         q: "¿Merece la pena pagar más por cerámica frente a plástico?",
-        a: "Si tu gato ya acepta beber de una fuente, sí: la mejora en higiene, estabilidad y vida útil compensa la diferencia. Si aún no sabes si la usará, una de plástico barata te sirve para probar y luego dar el salto.",
+        a: "Si tu gato ya acepta beber de una fuente, sí: es más estable, se raya menos y dura más si no se golpea. Si aún no sabes si la usará, una de plástico barata te sirve para probar y luego dar el salto.",
       },
       {
         q: "¿La cerámica pesa demasiado para limpiarla a diario?",
