@@ -21,7 +21,7 @@ const products = getBySubcategory("fuentes-agua")
 const seo = {
   title: "Mejores fuentes de agua sin cable para gatos 2026",
   description:
-    "Fuentes de agua sin cable para gatos: cuánto dura la batería, cómo funciona el sensor, si funcionan enchufadas y cuándo compensan. Analizadas y puntuadas.",
+    "Fuentes de agua sin cable para gatos: cuántos días anuncia cada marca, por qué con batería el agua sale a ratos y cuándo compensan. Analizadas y puntuadas.",
   canonical: "/mejores-fuentes-agua-sin-cable-gatos/",
 };
 
@@ -35,23 +35,27 @@ const breadcrumbs = [
 const faqs = [
   {
     q: "¿Merece la pena una fuente de agua sin cable para gatos?",
-    a: "Compensa en dos casos: si no tienes un enchufe cerca de donde bebe tu gato, o si tu gato muerde cables. Ganas libertad para colocarla en cualquier rincón. A cambio, hay que recordar recargar la batería y cuestan algo más que una equivalente con cable.",
+    a: "Compensa en dos casos: si no tienes un enchufe cerca de donde bebe tu gato, o si tu gato muerde cables. Ganas libertad para colocarla en cualquier rincón. A cambio, cuestan más, hay que recargarlas y con batería el agua sale a ratos, no todo el tiempo.",
   },
   {
     q: "¿Cuánto dura la batería de una fuente sin cable?",
-    a: "Depende del modo y de la capacidad. En modo por sensor (solo se activa cuando el gato se acerca) los fabricantes anuncian entre 45 y 83 días en los modelos que tenemos fichados; con el agua siempre en marcha dura mucho menos. No lo hemos medido, así que cuenta con algo menos de lo que promete la caja, sobre todo con varios gatos. Casi todas se pueden usar también enchufadas si prefieres olvidarte de recargar.",
+    a: "Los fabricantes anuncian entre 45 y 83 días en los modelos que tenemos analizados, siempre con el agua saliendo a ratos: unos segundos cuando el gato se acerca o cada cierto tiempo. No lo hemos medido. Cuenta con menos si tienes varios gatos, porque el sensor salta más veces, o si programas pausas más cortas.",
+  },
+  {
+    q: "¿Con batería echan agua todo el rato?",
+    a: "No, ninguna de las tres. Las dos FEELNEEDY sueltan agua cuando el gato se acerca o unos segundos cada cuarto de hora, y la PETKIT Max 2 viene ajustada a 25 segundos cada hora (se cambia en la app). El flujo continuo solo funciona con la fuente enchufada.",
   },
   {
     q: "¿Se pueden usar también con cable (enchufadas)?",
-    a: 'Sí, las tres que hemos analizado: funcionan con batería o conectadas por USB. Puedes tenerla enchufada en el día a día y pasar a batería solo cuando la muevas o si quieres colocarla lejos de un enchufe. ',
+    a: "Sí, las tres que hemos analizado funcionan con batería o conectadas por USB. Enchufadas ganan algo que con batería no tienen: el chorro continuo.",
   },
   {
     q: "¿Cuánto tarda en cargarse?",
-    a: "Lo habitual es una carga completa por USB en unas 3-5 horas, según la capacidad de la batería. Como muchas se pueden usar mientras cargan o dejar enchufadas de continuo, no sueles quedarte sin fuente en ningún momento.",
+    a: "Ni PETKIT ni FEELNEEDY lo dicen en la documentación que hemos revisado, así que no te damos una cifra. Importa menos de lo que parece: se recargan cada varias semanas y las tres funcionan mientras están enchufadas.",
   },
   {
     q: "¿Qué es el modo sensor y por qué importa?",
-    a: "El sensor de movimiento activa el chorro solo cuando el gato se acerca, en lugar de bombear las 24 horas. Ahorra batería y reduce el ruido. Algunos gatos tímidos prefieren el agua siempre en movimiento: para ellos puedes dejarla en modo continuo (mejor enchufada).",
+    a: "El sensor de movimiento activa el chorro solo cuando el gato se acerca, en lugar de bombear las 24 horas. Ahorra batería y reduce el ruido. La pega: si tu gato solo bebe de un chorro que ya esté corriendo, puede ignorarla. Para él necesitas el modo continuo, que solo funciona con la fuente enchufada.",
   },
   {
     q: "¿Son ruidosas las fuentes sin cable?",
@@ -63,7 +67,7 @@ const faqs = [
   },
   {
     q: "¿Sin cable o con cable? ¿Cuál es mejor?",
-    a: "En rendimiento de agua son equivalentes. Si tienes un enchufe cerca y tu gato no muerde cables, una con cable es más barata y no hay que recargar. La sin cable gana si no hay enchufe donde bebe tu gato o si roe cables.",
+    a: "Con cable, si tienes un enchufe cerca y tu gato no lo muerde: cuesta menos, no hay que recargarla y el agua corre todo el día. La sin cable gana cuando no hay enchufe donde bebe tu gato o cuando roe cables, sabiendo que con batería el agua sale a ratos.",
   },
 ];
 ---
@@ -80,7 +84,8 @@ const faqs = [
       colocarla donde no llega un enchufe y evitar el cable que algunos gatos muerden.
       Funcionan con batería recargable y muchas suman un{" "}
       <strong>sensor de movimiento</strong> que activa el chorro solo cuando el gato
-      se acerca. A cambio hay que recargarlas y cuestan más. Si tienes un enchufe a mano y tu
+      se acerca. A cambio hay que recargarlas, cuestan más y <strong>con batería el agua no corre todo el
+      rato</strong>, algo que los anuncios suelen dejar para la letra pequeña. Si tienes un enchufe a mano y tu
       gato deja los cables en paz, no la necesitas.
     </p>
 
@@ -106,20 +111,45 @@ const faqs = [
         el agua en marcha. Por eso la batería dura semanas y no días.
       </li>
       <li>
-        <strong>Recarga:</strong> una carga completa suele tardar 3-5 horas; puedes
-        dejarla enchufada de continuo si no quieres estar pendiente.
+        <strong>Enchufada:</strong> entonces funciona como una fuente normal, con el agua
+        corriendo sin parar si quieres.
       </li>
     </ul>
 
-    <h2>Autonomía: qué promete cada una</h2>
+    <h2>Lo que hace cada una con batería y enchufada</h2>
+    <table class="tabla-tarjetas tabla-compacta">
+      <thead>
+        <tr><th>Fuente</th><th>Batería anunciada</th><th>Con batería</th><th>Enchufada</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><a href="/productos/feelneedy-sin-cable-32l/"><strong>FEELNEEDY sin cable 3,2 L</strong></a></td>
+          <td data-label="Batería anunciada">Unos 45 días</td>
+          <td data-label="Con batería">20 segundos al acercarse el gato, o cada 15 minutos</td>
+          <td data-label="Enchufada">También flujo continuo</td>
+        </tr>
+        <tr>
+          <td><a href="/productos/feelneedy-sin-cable-4l/"><strong>FEELNEEDY sin cable 4 L</strong></a></td>
+          <td data-label="Batería anunciada">Unos 45 días</td>
+          <td data-label="Con batería">Al acercarse el gato, o 15 segundos cada 15 minutos</td>
+          <td data-label="Enchufada">También flujo continuo</td>
+        </tr>
+        <tr>
+          <td><a href="/productos/petkit-eversweet-max-2-3l/"><strong>PETKIT Eversweet Max 2</strong></a></td>
+          <td data-label="Batería anunciada">Hasta 83 días</td>
+          <td data-label="Con batería">25 segundos cada hora; se cambia en la app</td>
+          <td data-label="Enchufada">Flujo continuo o a intervalos</td>
+        </tr>
+      </tbody>
+    </table>
     <p>
-      Las marcas anuncian unos <strong>45 días</strong> en las dos FEELNEEDY (4000 mAh) y
-      hasta <strong>83 días</strong> en la PETKIT Max 2 (5000 mAh). Son cifras del modo más
-      ahorrador, y no las hemos comprobado. Si tienes <strong>varios gatos</strong> (más activaciones)
-      o quieres agua siempre en movimiento, la batería baja: ahí compensa una de{
-        " "
-      }
-      <strong>mayor capacidad</strong> o usarla enchufada.
+      Los datos salen del <a
+        href="https://instructions.petkit.com/App%20Manual/CTW3/CT-W3-UV-100_User%20Manual_EN_V1.0_20250910%20.pdf"
+        rel="noopener" target="_blank">manual de la Max 2</a>, de la <a
+        href="https://feelneedy.com/products/feelneedy-w17-pet-water-fountain"
+        rel="noopener" target="_blank">web de FEELNEEDY</a> y, para la de 4 L, de sus anuncios en Amazon. No hemos
+      medido ninguna batería. Fíjate en que los 83 días de PETKIT se consiguen moviendo el agua unos diez
+      minutos al día: si acortas la pausa en la app o tienes <strong>varios gatos</strong>, durará menos.
     </p>
 
     <h2>Cuál elegir según tu caso</h2>
@@ -144,6 +174,10 @@ const faqs = [
           >PETKIT Eversweet Max 2</a
         > — registra en el móvil cada cuánto se acercan a beber y durante cuánto tiempo (no
         los mililitros). Es la más cara con diferencia.
+      </li>
+      <li>
+        <strong>Tu gato solo bebe del grifo abierto:</strong> mejor <a href="/mejores-fuentes-agua-para-gatos/">una con
+        cable</a>, que mantiene el chorro todo el día.
       </li>
     </ul>
 

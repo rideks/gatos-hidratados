@@ -56,7 +56,7 @@ export const ENTITIES = {
     pros: [
       "Acero inoxidable en varios modelos, a precio de plástico",
       "Gama sin cable con sensor y batería sin disparar el precio",
-      "Filtro transparente en varios modelos: ves cuándo cambiarlo sin desmontar",
+      "Filtro transparente en la sin cable de 3,2 L: ves cuándo cambiarlo sin desmontar",
       "Varios tamaños: de 2,8 a 4 L",
     ],
     cons: [
@@ -72,7 +72,7 @@ export const ENTITIES = {
     pros: [
       "Acero inoxidable 304 a precio de fuente de plástico",
       "Ventana de nivel de agua y menos de 25 dB declarados",
-      "Tiene también una fuente de plástico con dos años de garantía en la bomba",
+      "Tiene también una fuente de plástico más barata, con dos formas de caer el agua",
     ],
     cons: [
       "Marca genérica: el soporte y los recambios a largo plazo son un interrogante",
@@ -265,7 +265,7 @@ export const COMPARISONS = [
   {
     slug: "petkit-vs-feelneedy-fuentes-gatos",
     intro: [
-      "Las dos tienen fuentes sin cable con sensor, así que la diferencia está en el resto. <strong>FEELNEEDY</strong> ofrece acero, más capacidad y un filtro transparente por bastante menos dinero, como su <a href=\"/productos/feelneedy-sin-cable-32l/\">fuente sin cable de 3,2 L</a>. <strong>PETKIT</strong> cobra más a cambio de una batería más larga, el respaldo de una marca grande y una app que registra cada cuánto beben tus gatos, como en la <a href=\"/productos/petkit-eversweet-max-2-3l/\">Eversweet Max 2</a>.",
+      "Las dos tienen fuentes sin cable con sensor, y en las dos el flujo continuo solo funciona con la fuente enchufada. La diferencia está en el resto. <strong>FEELNEEDY</strong> ofrece acero, más capacidad y un filtro transparente por bastante menos dinero, como su <a href=\"/productos/feelneedy-sin-cable-32l/\">fuente sin cable de 3,2 L</a>. <strong>PETKIT</strong> cobra más a cambio de una batería más larga, el respaldo de una marca grande y una app que registra cada cuánto beben tus gatos, como en la <a href=\"/productos/petkit-eversweet-max-2-3l/\">Eversweet Max 2</a>.",
       "Si tienes varios gatos, fíjate en la capacidad: FEELNEEDY llega a 4 L en su modelo sin cable más grande. El registro de PETKIT puede avisarte de un cambio de hábitos en un gato mayor, pero solo cuenta visitas y duración. Para saber cuánto bebe de verdad hay que <a href=\"/cuanta-agua-debe-beber-un-gato/#como-medirlo\">medirlo en casa</a>, y eso se puede hacer con cualquier fuente o cuenco.",
     ],
     chooseA: ["Quieres ver en el móvil cada cuánto se acerca a beber (Max 2).", "Valoras el soporte de una marca grande a largo plazo.", "Te encaja una fuente premium con app y sensor."],
@@ -281,9 +281,10 @@ export const COMPARISONS = [
       { label: "Precio", a: "Medio-alto", b: "Bajo-medio", winner: "b" },
       { label: "App", a: "Sí (visitas y duración en la Max 2)", b: "No", winner: "a" },
       { label: "Sin cable con sensor", a: "Sí", b: "Sí" },
+      { label: "Agua con la batería", a: "25 s cada hora (se cambia en la app)", b: "15-20 s cada cuarto de hora, o al acercarse", winner: "b" },
       { label: "Acero inoxidable accesible", a: "Solo en gama alta", b: "Sí (varios modelos)", winner: "b" },
       { label: "Capacidad máxima", a: "Hasta 3 L (Max 2)", b: "Hasta 4 L", winner: "b" },
-      { label: "Ver el filtro sin desmontar", a: "Según modelo", b: "Sí (filtro transparente)", winner: "b" },
+      { label: "Ver el filtro sin desmontar", a: "Según modelo", b: "Sí, en la de 3,2 L", winner: "b" },
       { label: "Soporte y recambios a largo plazo", a: "Marca establecida", b: "Genérica (incierto)", winner: "a" },
     ],
     verdict:

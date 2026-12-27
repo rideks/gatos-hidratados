@@ -21,7 +21,7 @@
 const SCORES = {
   // ── Calidad real: acero 304 íntegro / cerámica + marca con soporte ─────────
   "petlibro-acero-inoxidable-2l": { rating: 4.7, date: "2026-08-01" },        // Acero 304 íntegro, marca sólida, caudal regulable. La referencia.
-  "petkit-eversweet-max-2-3l": { rating: 4.6, date: "2026-08-11" },           // 304 + PPO, sin cable, app, batería 5000 mAh (contras: precio, app, PPO no es acero)
+  "petkit-eversweet-max-2-3l": { rating: 4.6, date: "2026-08-11" },           // Bandeja 304 + depósito de plástico, casi todo al lavavajillas, app, batería 5000 mAh (contras: precio, 25 s/h con batería)
   "catit-pixi-acero-inoxidable": { rating: 4.5, date: "2026-08-02" },         // Parte de acero + triple filtro con resina, recambios oficiales
   "petkit-eversweet-3-pro-inalambrica": { rating: 4.5, date: "2026-08-04" },  // Bandeja de acero, sin cable, app de consumo (capacidad justa 1,6 L)
   "ipettie-ceramica-21l": { rating: 4.4, date: "2026-08-07" },                // Cerámica (máxima higiene); resta fragilidad y menos recambios
@@ -29,7 +29,7 @@ const SCORES = {
 
   // ── Buen acero, pero marca genérica (soporte de recambios con interrogante) ─
   "feelneedy-sin-cable-32l": { rating: 4.3, date: "2026-08-11" },             // Acero + sin cable + filtro visible; la mejor de las genéricas
-  "apauk-acero-inoxidable-32l": { rating: 4.3, date: "2026-08-11" },          // Acero 304 + recambios garantizados UE (plus real para una genérica)
+  "apauk-acero-inoxidable-32l": { rating: 4.3, date: "2026-08-11" },          // Acero 304 en depósito y tapa, 3,2 L; marca genérica (recambios UE sin confirmar)
   "giotohun-acero-inoxidable-22l": { rating: 4.2, date: "2026-08-11" },       // Acero 304 + ventana de nivel; filtro específico, marca genérica
   "feelneedy-acero-inoxidable-28l": { rating: 4.1, date: "2026-08-11" },      // Acero, pero su propia ficha ya apunta a un modelo más nuevo (rev. superada)
   "petkit-eversweet-solo-2": { rating: 4.1, date: "2026-08-06" },             // Plato de plástico (techo de material), pero marca fiable + app con avisos
@@ -42,7 +42,7 @@ const SCORES = {
   "catit-flower-fountain-3l": { rating: 4.0, date: "2026-08-08" },            // Plástico, pero marca con recambios + ergonomía real para gato senior
 
   // ── Populares por precio, no por calidad: plástico genérico ────────────────
-  "giotohun-plastico-2l": { rating: 3.8, date: "2026-08-11" },                // Plástico genérico; declara ≤ 40 dB; garantía de 2 años en la bomba
+  "giotohun-plastico-2l": { rating: 3.8, date: "2026-08-11" },                // Plástico genérico; declara ≤ 40 dB
   "pawpoll-plastico-22l": { rating: 3.7, date: "2026-08-11" },                // Plástico genérico correcto, sin soporte de marca
   "nenozi-plastico-22l": { rating: 3.7, date: "2026-08-11" },                 // La más barata; plástico genérico
 
