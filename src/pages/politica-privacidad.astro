@@ -7,8 +7,9 @@ import { SITE, AUTHOR, ANALYTICS } from "../config/site.js";
 ---
 <Layout title="Política de privacidad" canonical="/politica-privacidad/" noindex={true}>
   <HeaderApp />
-  <PageHeader eyebrow="Legal" title="Política de privacidad" />
-  <main class="max-w-3xl mx-auto px-4 py-12 prose prose-slate">
+  <PageHeader title="Política de privacidad" />
+  <main class="pagina py-10 sm:py-12">
+   <div class="prose max-w-[44rem]">
     <p>
       En {SITE.name} tratamos los mínimos datos posibles. Aquí te explicamos
       cuáles, para qué y qué derechos tienes, conforme al Reglamento General de
@@ -96,6 +97,7 @@ import { SITE, AUTHOR, ANALYTICS } from "../config/site.js";
     </p>
 
     <p class="text-sm text-ink-700">Última actualización: diciembre de 2026.</p>
+   </div>
   </main>
   <FooterApp />
 </Layout>

@@ -1,36 +1,20 @@
 import { useState, useMemo } from "react";
-import { ArrowUpDown, ExternalLink } from "lucide-react";
+import { ArrowDown, ArrowUp } from "lucide-react";
 import { trackAffiliateClick } from "../../utils/trackAffiliateClick.js";
+import { sinCortes } from "../../utils/product.js";
 import ProductDrawing from "./ProductDrawing.jsx";
 
-function Thumb({ src, slug, alt }) {
-  if (src) {
-    return (
-      <img src={src} alt={alt} width={48} height={48} loading="lazy"
-        className="w-12 h-12 rounded-lg object-cover border border-line bg-paper-200 shrink-0" />
-    );
-  }
-  return (
-    <div className="w-12 h-12 rounded-lg border border-line bg-paper-200 shrink-0 p-0.5">
-      <ProductDrawing slug={slug} />
-    </div>
-  );
-}
-
 const short = (v) => String(v ?? "—").split(/[(/]/)[0].trim();
+const cifra = (n) => n.toFixed(1).replace(".", ",");
 
+// Tabla de verdad (se lee por columnas). Cuando no cabe, cada fila pasa a ser una
+// ficha con sus datos en una línea; los estilos están en global.css (.comparador).
 export default function ProductComparison({ products = [] }) {
   // `asc`: con precios, de más barato a más caro; sin precios (SHOW_PRICES =
   // false, no llegan en los datos), de mejor a peor nota.
   const [asc, setAsc] = useState(true);
   const toNum = (v) => Number(String(v).replace(",", "."));
   const hasPrices = products.some((p) => p.price != null && p.price !== "");
-
-  const topSlug = useMemo(() => {
-    let best = null;
-    for (const p of products) if (p.nota != null && (!best || p.nota > best.nota)) best = p;
-    return best?.slug;
-  }, [products]);
 
   const sorted = useMemo(() => {
     const copy = [...products];
@@ -43,87 +27,80 @@ export default function ProductComparison({ products = [] }) {
     return copy;
   }, [products, asc, hasPrices]);
 
-  const Chip = ({ children }) => (
-    <span
-      className="u-data text-[11px] bg-brand-50 text-brand-700 rounded-full px-2.5 py-1 max-w-full truncate"
-      title={typeof children === "string" ? children : undefined}
-    >
-      {children}
-    </span>
-  );
+  // Los filtros no tienen ruido: si nadie declara un dato, su columna no sale.
+  const hay = (k) => products.some((p) => p[k] && p[k] !== "—");
+  const cols = [
+    ["material", "Material"],
+    ["noise", "Ruido"],
+    ["capacity", "Capacidad"],
+  ].filter(([k]) => hay(k));
+  const Flecha = asc ? ArrowDown : ArrowUp;
 
   return (
-    <div className="rounded-2xl border border-line overflow-hidden bg-surface">
-      <div className="flex items-center justify-between bg-paper-200 px-4 py-3 border-b border-line">
-        <p className="font-display font-semibold text-ink">Comparativa rápida</p>
+    <div className="comparador">
+      <div className="flex flex-wrap items-end justify-between gap-x-4 gap-y-1">
+        <h2 className="t-apartado">Comparativa rápida</h2>
         <button
+          type="button"
           onClick={() => setAsc((v) => !v)}
-          className="inline-flex items-center gap-1.5 text-sm font-semibold text-brand-700 hover:text-brand-800"
+          className="inline-flex items-center gap-1.5 min-h-11 text-[0.9375rem] font-semibold text-brand-700 hover:underline underline-offset-4"
         >
-          <ArrowUpDown size={15} />{" "}
+          <Flecha size={16} aria-hidden="true" />
           {hasPrices
-            ? `Precio ${asc ? "ascendente" : "descendente"}`
-            : `Nota: ${asc ? "mejor primero" : "peor primero"}`}
+            ? `Precio: ${asc ? "de menos a más" : "de más a menos"}`
+            : `Nota: ${asc ? "de mejor a peor" : "de peor a mejor"}`}
         </button>
       </div>
 
-      <ul className="divide-y divide-line">
-        {sorted.map((p) => {
-          const isTop = p.slug === topSlug;
-          return (
-            <li
-              key={p.slug}
-              className={
-                "p-3 sm:p-4 flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-4 " +
-                (isTop ? "bg-paper-200/60" : "hover:bg-paper-200/40 transition-colors")
-              }
-            >
-              {/* Bloque producto */}
-              <div className="flex items-start gap-3 min-w-0 flex-1">
-                <Thumb src={p.image} slug={p.slug} alt={p.name} />
-                <div className="min-w-0">
-                  <div className="flex items-center gap-2">
-                    {isTop && (
-                      <span className="u-data text-[10px] font-semibold bg-honey-500 text-[#2b1c08] rounded-full px-2 py-0.5">TOP</span>
-                    )}
-                    {p.nota != null && (
-                      <span className="u-data text-[11px] font-semibold text-brand-700">{p.nota.toFixed(1).replace(".", ",")}/5</span>
-                    )}
-                  </div>
-                  <a href={`/productos/${p.slug}/`} className="block font-semibold text-ink leading-snug hover:text-brand-700 mt-0.5">
-                    {p.name}
-                  </a>
-                  <div className="flex flex-wrap gap-1.5 mt-2">
-                    <Chip>{short(p.material)}</Chip>
-                    <Chip>{short(p.noise)}</Chip>
-                    <Chip>{short(p.capacity)}</Chip>
-                  </div>
-                </div>
-              </div>
-
-              {/* Precio (si hay) + CTA */}
-              <div className="flex items-center justify-between sm:justify-end gap-3 sm:gap-4 shrink-0 pl-[3.75rem] sm:pl-0">
-                {hasPrices && (
-                  <span className={"u-data text-lg font-semibold whitespace-nowrap " + (p.availability === "OutOfStock" ? "text-ink-500" : "text-ink")}>{p.price} €</span>
-                )}
+      <table role="table" aria-label="Comparativa rápida">
+        <thead role="rowgroup">
+          <tr role="row">
+            <th role="columnheader" scope="col">Modelo</th>
+            <th role="columnheader" scope="col">Nota</th>
+            {cols.map(([k, t]) => <th role="columnheader" scope="col" key={k}>{t}</th>)}
+            {hasPrices && <th role="columnheader" scope="col">Precio</th>}
+            <th role="columnheader" scope="col"><span className="sr-only">Comprar</span></th>
+          </tr>
+        </thead>
+        <tbody role="rowgroup">
+          {sorted.map((p) => (
+            <tr role="row" key={p.slug}>
+              <th role="rowheader" scope="row" className="modelo">
+                <span className="lamina miniatura" aria-hidden="true">
+                  {p.image
+                    ? <img src={p.image} alt="" width={56} height={56} loading="lazy" className="w-full h-full object-cover" />
+                    : <ProductDrawing slug={p.slug} />}
+                </span>
+                <a href={`/productos/${p.slug}/`} className="hover:text-brand-700 hover:underline underline-offset-3">{sinCortes(p.name)}</a>
+              </th>
+              <td role="cell" className="puntos">
+                {p.nota != null && <span className="nota">{cifra(p.nota)}<small>/5</small></span>}
+              </td>
+              {cols.map(([k, t]) => (
+                <td role="cell" key={k} className={`dato dato-${k}`}><span className="etiqueta">{t}: </span>{short(p[k])}</td>
+              ))}
+              {hasPrices && (
+                <td role="cell" className="dato u-data"><span className="etiqueta">Precio: </span>{p.price} €</td>
+              )}
+              <td role="cell" className="compra">
                 {p.availability === "OutOfStock" ? (
-                  <span className="u-data text-xs font-semibold text-ink-500 bg-blush rounded-full px-4 py-2 whitespace-nowrap">Agotado</span>
+                  <span className="btn btn-corto bg-blush text-ink-700 pointer-events-none">Agotado</span>
                 ) : (
                   <a
                     href={p.affiliateUrl}
                     target="_blank"
                     rel="sponsored nofollow noopener"
                     onClick={() => trackAffiliateClick({ location: "comparison", productName: p.name, price: p.price ?? null })}
-                    className="btn-honey inline-flex items-center gap-1 text-sm font-semibold px-4 py-2 rounded-full whitespace-nowrap"
+                    className="btn btn-honey btn-corto"
                   >
-                    Ver <ExternalLink size={14} />
+                    <span>Ver<span className="sr-only"> {p.name}</span> <span className="en-amazon">en Amazon</span></span>
                   </a>
                 )}
-              </div>
-            </li>
-          );
-        })}
-      </ul>
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
     </div>
   );
 }

@@ -2,99 +2,58 @@
 import ProductImage from "./ProductImage.astro";
 import ProductBadges from "./ProductBadges.astro";
 import AffiliateButton from "./AffiliateButton.astro";
-import StarRating from "./StarRating.astro";
-import { getMainImage, formatEUR } from "../utils/product.js";
+import Nota from "./Nota.astro";
+import { sinCortes, getMainImage, formatEUR } from "../utils/product.js";
 import { getPros, getCons } from "../utils/product.js";
-import { Target, Check, X } from "lucide-react";
+import { Check, X } from "lucide-react";
 
 const { product: p, rank } = Astro.props;
 const img = getMainImage(p);
 const priceLabel = formatEUR(p.price); // null con SHOW_PRICES = false
-// Medallas para el podio; número neutro para el resto.
-const medalCls =
-  rank === 1
-    ? "bg-amber-rating text-ink"
-    : rank === 2
-      ? "bg-[#c9c6bd] text-ink"
-      : rank === 3
-        ? "bg-[#d9a066] text-ink"
-        : "bg-ink text-brand-300";
 ---
 
-<article
-  class="rounded-xl border border-brand-200 bg-surface p-5 md:p-6 hover:border-brand-400 hover:shadow-lg hover:shadow-brand-100 transition-all"
->
-  <div class="flex gap-4">
-    <!-- Podio + miniatura -->
-    <div class="shrink-0 flex flex-col items-center gap-2">
-      {
-        rank && (
-          <span
-            class:list={[
-              "inline-flex items-center justify-center w-8 h-8 rounded-lg u-data text-sm font-bold",
-              medalCls,
-            ]}
-          >
-            {String(rank).padStart(2, "0")}
-          </span>
-        )
-      }
-      <a
-        href={`/productos/${p.slug}/`}
-        class="block w-20 h-20 rounded-lg overflow-hidden border border-brand-200 bg-paper-200"
-      >
-        <ProductImage src={img} slug={p.slug} alt={p.name} />
-      </a>
-    </div>
-
-    <!-- Cabecera -->
+<article class="card p-5 sm:p-6">
+  <div class="flex gap-4 sm:gap-5">
+    <a
+      href={`/productos/${p.slug}/`}
+      class="lamina block w-20 h-20 sm:w-28 sm:h-28 shrink-0"
+      tabindex="-1"
+      aria-hidden="true"
+    >
+      <ProductImage src={img} slug={p.slug} alt="" />
+    </a>
     <div class="min-w-0 flex-1">
-      <div class="flex items-start justify-between gap-3">
-        <div class="min-w-0">
-          <p class="eyebrow !text-xs">{p.brand}</p>
-          <h2
-            class="font-display font-bold text-ink text-lg leading-snug mt-0.5"
-          >
-            <a
-              href={`/productos/${p.slug}/`}
-              class="hover:text-brand-700 transition-colors">{p.name}</a
-            >
-          </h2>
-          <div class="flex items-center gap-2 mt-1.5 flex-wrap">
-            <StarRating slug={p.slug} label={true} size={14} />
-            <ProductBadges product={p} />
-          </div>
-        </div>
-        {
-          priceLabel && (
-            <span class="u-data text-lg font-semibold text-ink whitespace-nowrap">
-              {priceLabel}
-            </span>
-          )
-        }
+      <h2 data-sin-indice class="font-sans font-semibold tracking-normal text-ink text-lg sm:text-xl leading-snug">
+        {rank && <span class="text-ink-500 font-normal tabular-nums">{rank}. </span>}<a
+          href={`/productos/${p.slug}/`}
+          class="hover:text-brand-700 transition-colors">{sinCortes(p.name)}</a
+        >
+      </h2>
+      <div class="flex items-center gap-x-4 gap-y-1.5 mt-2.5 flex-wrap">
+        <Nota slug={p.slug} />
+        <ProductBadges product={p} />
+        {priceLabel && <span class="u-data font-semibold text-ink whitespace-nowrap">{priceLabel}</span>}
       </div>
-      {
-        p.bestFor && (
-          <p class="inline-flex items-start gap-1.5 text-sm text-brand-800 bg-brand-50 rounded-lg px-3 py-1.5 mt-3">
-            <Target className="w-4 h-4 mt-0.5 shrink-0" />{" "}
-            <span>
-              <strong>Ideal para:</strong> {p.bestFor}
-            </span>
-          </p>
-        )
-      }
     </div>
   </div>
 
+  {
+    p.bestFor && (
+      <p class="mt-4 text-ink-700 leading-relaxed">
+        <strong class="font-semibold text-ink">Ideal para:</strong> {p.bestFor}
+      </p>
+    )
+  }
+
   <!-- Resumen. La opinión completa, la ficha técnica y todos los pros y contras
        están SOLO en la ficha: repetirlos aquí hacía casi iguales varias páginas. -->
-  <ul class="mt-4 space-y-2 text-sm text-ink-700">
+  <ul class="mt-3.5 space-y-2 text-[0.9688rem] leading-snug text-ink-700">
     {
       getPros(p)
         .slice(0, 2)
         .map((t) => (
-          <li class="flex gap-2">
-            <Check className="w-4 h-4 text-brand-600 mt-0.5 shrink-0" />
+          <li class="flex gap-2.5">
+            <Check className="w-4 h-4 text-brand-600 mt-0.5 shrink-0" aria-label="A favor:" />
             <span>{t}</span>
           </li>
         ))
@@ -103,20 +62,20 @@ const medalCls =
       getCons(p)
         .slice(0, 1)
         .map((t) => (
-          <li class="flex gap-2">
-            <X className="w-4 h-4 text-red-500 mt-0.5 shrink-0" />
+          <li class="flex gap-2.5">
+            <X className="w-4 h-4 text-red-700 mt-0.5 shrink-0" aria-label="En contra:" />
             <span>{t}</span>
           </li>
         ))
     }
   </ul>
 
-  <div class="mt-5 flex flex-wrap items-center gap-x-5 gap-y-3">
-    <AffiliateButton href={p.amazonUrl} productName={p.name} location="ficha" />
+  <div class="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2">
+    <AffiliateButton href={p.amazonUrl} productName={p.name} location="ficha" label="Ver en Amazon" />
     <a
       href={`/productos/${p.slug}/`}
-      class="inline-flex items-center min-h-11 text-sm font-semibold text-brand-700 hover:text-brand-800"
-      >Leer el análisis<span class="sr-only"> de {p.name}</span> →</a
+      class="inline-flex items-center min-h-11 font-semibold text-brand-700 hover:underline underline-offset-4"
+      >Leer el análisis<span class="sr-only"> de {p.name}</span></a
     >
   </div>
 </article>

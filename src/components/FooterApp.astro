@@ -97,17 +97,18 @@ const sitio = [
 ];
 
 const year = new Date().getFullYear();
-const link = "text-white/70 hover:text-white transition-colors";
+const link = "inline-block py-1 text-white/75 hover:text-white transition-colors";
+const titulo = "text-sm font-semibold text-white mb-2";
 ---
 
 <footer class="bg-ink text-white">
-  <div class="max-w-6xl mx-auto px-4 pt-16 pb-12">
+  <div class="pagina pt-14 pb-12">
     <!-- Fila 1: marca + comparativas + sitio -->
     <div class="grid grid-cols-2 lg:grid-cols-4 gap-x-8 gap-y-10">
       <div class="col-span-2">
         <div class="flex items-center gap-2.5">
           <span
-            class="inline-flex items-center justify-center w-9 h-9 rounded-lg bg-white/10 text-brand-300"
+            class="inline-flex items-center justify-center w-9 h-9 rounded-lg bg-white/10 text-white"
           >
             <svg
               viewBox="0 0 24 24"
@@ -122,21 +123,20 @@ const link = "text-white/70 hover:text-white transition-colors";
                 d="M9 15h.01M15 15h.01"></path></svg
             >
           </span>
-          <p class="font-display font-semibold text-lg">{SITE.name}</p>
+          <p class="font-display font-semibold text-[1.3rem] leading-none">{SITE.name}</p>
         </div>
-        <p class="text-sm text-white/60 mt-4 max-w-sm leading-relaxed">
+        <p class="text-[0.9375rem] text-white/75 mt-4 max-w-sm leading-relaxed">
           Análisis independiente de productos para gatos. Comparamos los
           datos que publica cada fabricante, puntuamos y señalamos también los defectos.
         </p>
-        <ul class="mt-5 space-y-1.5 text-xs text-white/50">
-          <li>✓ Sin patrocinios: ninguna marca paga por su nota</li>
-          <li>✓ Notas propias, no las estrellas de Amazon</li>
-        </ul>
+        <p class="text-[0.9375rem] text-white/75 mt-3 max-w-sm leading-relaxed">
+          Ninguna marca paga por su nota.
+        </p>
       </div>
 
       <nav aria-label="Comparativas">
-        <p class="kicker !text-brand-300 mb-3">Comparativas</p>
-        <ul class="space-y-2.5 text-sm">
+        <p class={titulo}>Comparativas</p>
+        <ul class="space-y-0.5 text-[0.9375rem]">
           {
             comparativas.map((l) => (
               <li>
@@ -150,8 +150,8 @@ const link = "text-white/70 hover:text-white transition-colors";
       </nav>
 
       <nav aria-label={SITE.name}>
-        <p class="kicker !text-brand-300 mb-3">{SITE.name}</p>
-        <ul class="space-y-2.5 text-sm">
+        <p class={titulo}>{SITE.name}</p>
+        <ul class="space-y-0.5 text-[0.9375rem]">
           {
             sitio.map((l) => (
               <li>
@@ -171,10 +171,10 @@ const link = "text-white/70 hover:text-white transition-colors";
         {
           grupos.map((g) => (
             <div class={g.wide ? "col-span-2" : ""}>
-              <p class="kicker !text-brand-300 mb-3">{g.title}</p>
-              <ul class={`text-sm ${g.wide ? "columns-2 gap-x-8" : ""}`}>
+              <p class={titulo}>{g.title}</p>
+              <ul class={`text-[0.9375rem] ${g.wide ? "columns-2 gap-x-8" : ""}`}>
                 {g.links.map((l) => (
-                  <li class="break-inside-avoid pb-2.5">
+                  <li class="break-inside-avoid pb-0.5">
                     <a href={l.href} class={link}>
                       {l.name}
                     </a>
@@ -184,9 +184,9 @@ const link = "text-white/70 hover:text-white transition-colors";
               {g.all && (
                 <a
                   href={g.all.href}
-                  class="inline-block whitespace-nowrap mt-1 text-sm font-semibold text-brand-300 hover:text-white transition-colors"
+                  class="inline-block mt-2 py-1 text-[0.9375rem] font-semibold text-brand-200 hover:text-white transition-colors"
                 >
-                  {g.all.name} →
+                  {g.all.name}
                 </a>
               )}
             </div>
@@ -198,7 +198,7 @@ const link = "text-white/70 hover:text-white transition-colors";
 
   <div class="border-t border-white/10">
     <div
-      class="max-w-6xl mx-auto px-4 py-5 flex flex-col sm:flex-row gap-2 sm:items-center sm:justify-between text-xs text-white/50"
+      class="pagina py-5 flex flex-col sm:flex-row gap-2 sm:items-center sm:justify-between text-sm text-white/65"
     >
       <p class="max-w-2xl">{AMAZON_AFFILIATE_DISCLOSURE}</p>
       <p class="u-data">© {year} {SITE.name}</p>

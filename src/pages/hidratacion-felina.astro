@@ -3,6 +3,7 @@ import Layout from "../layouts/Layout.astro";
 import HeaderApp from "../components/HeaderApp.astro";
 import FooterApp from "../components/FooterApp.astro";
 import PageHeader from "../components/PageHeader.astro";
+import Toc from "../components/Toc.astro";
 import Breadcrumbs from "../components/Breadcrumbs.astro";
 import TrustBanner from "../components/TrustBanner.astro";
 import KeyFacts from "../components/KeyFacts.astro";
@@ -18,7 +19,7 @@ import {
   buildFaqPage,
   graph,
 } from "../utils/schema.js";
-import { ArrowRight, AlertTriangle } from "lucide-react";
+import { AlertTriangle } from "lucide-react";
 import Sources from "../components/Sources.astro";
 
 const canonical = "/hidratacion-felina/";
@@ -126,6 +127,14 @@ const schema = graph(
   buildBreadcrumb(breadcrumbs, { id: `${url}#breadcrumb` }),
   buildFaqPage(faqs, { id: `${url}#faq` }),
 );
+
+const indice = [
+  { id: "cuanta-agua", titulo: "Cuánta agua necesita" },
+  { id: "por-que-importa", titulo: "Riñón y vías urinarias" },
+  { id: "que-funciona", titulo: "Qué funciona" },
+  { id: "seccion", titulo: "Todas las guías" },
+  { id: "fuentes-heading", titulo: "Fuentes y referencias" },
+];
 ---
 
 <Layout
@@ -140,14 +149,15 @@ const schema = graph(
   <HeaderApp />
 
   <PageHeader
-    eyebrow="Guía pilar"
     title="Hidratación felina: cuánta agua necesita tu gato"
     description="Cuánto necesita, cuánto bebe un gato sano, cómo reconocer la deshidratación y qué funciona para que tome más líquido."
   >
     <Breadcrumbs slot="breadcrumbs" items={breadcrumbs} />
   </PageHeader>
 
-  <main class="max-w-3xl mx-auto px-4 py-12">
+  <main class="pagina con-lateral py-10 sm:py-12">
+   <div class="min-w-0 columna">
+    <Toc items={indice} modo="movil" />
     <KeyFacts
       items={[
         "Un gato adulto necesita <strong>~50-60 ml de agua por kg y día</strong>, contando la comida. Un gato de 4 kg: <strong>200-240 ml</strong>.",
@@ -158,7 +168,7 @@ const schema = graph(
       ]}
     />
 
-    <article class="prose prose-slate max-w-none">
+    <article class="prose max-w-none">
       <p>
         El gato desciende del gato salvaje africano (<em>Felis lybica</em>), un
         felino de zonas áridas que obtenía casi toda el agua de sus presas y
@@ -168,7 +178,7 @@ const schema = graph(
         tome más.
       </p>
 
-      <h2>Cuánta agua necesita tu gato (con números)</h2>
+      <h2 id="cuanta-agua">Cuánta agua necesita tu gato (con números)</h2>
       <p>
         La referencia más repetida sitúa las necesidades de un gato adulto en torno a <strong>50-60 ml de agua por kilo de peso y día</strong>, incluyendo
         la humedad de la comida. En la práctica:
@@ -194,7 +204,7 @@ const schema = graph(
         repartidas por el día, no de un trago. Por eso es tan difícil juzgarlo a ojo.
       </p>
 
-      <h2>Por qué importa: riñón y vías urinarias</h2>
+      <h2 id="por-que-importa">Por qué importa: riñón y vías urinarias</h2>
       <p>
         Con más líquido, la orina sale más diluida. Eso forma parte del manejo
         habitual de los <a href="/agua-problemas-urinarios-gatos/"
@@ -208,10 +218,10 @@ const schema = graph(
       </p>
 
       <div
-        class="not-prose my-6 flex items-start gap-3 rounded-xl border border-amber-200 bg-amber-50 p-4"
+        class="not-prose aviso aviso-ojo my-7 flex items-start gap-3"
       >
-        <AlertTriangle className="w-5 h-5 text-amber-600 shrink-0 mt-0.5" />
-        <p class="text-sm text-amber-900">
+        <AlertTriangle className="w-5 h-5 text-honey-700 shrink-0 mt-0.5" aria-hidden="true" />
+        <p>
           <strong>Señales de deshidratación:</strong> encías pegajosas o secas, letargo,
           ojos hundidos y pérdida de elasticidad de la piel (al pellizcarla suavemente
           en la nuca, tarda en volver). Si además hace esfuerzos al orinar o hay sangre,
@@ -219,7 +229,7 @@ const schema = graph(
         </p>
       </div>
 
-      <h2>Qué funciona para que tome más líquido</h2>
+      <h2 id="que-funciona">Qué funciona para que tome más líquido</h2>
       <p>De más a menos respaldo en los estudios:</p>
       <ol>
         <li>
@@ -246,7 +256,7 @@ const schema = graph(
 
       <VetDisclaimer />
 
-      <h2>Qué encontrarás en esta sección</h2>
+      <h2 id="seccion">Qué encontrarás en esta sección</h2>
     </article>
 
     <div class="not-prose mt-6 grid gap-4 sm:grid-cols-2">
@@ -254,21 +264,13 @@ const schema = graph(
         categorias.map((c) => (
           <a
             href={c.hub?.path || c.comparativa?.path}
-            class="group rounded-xl border border-brand-200 bg-surface p-5 hover:border-brand-300 hover:shadow-lg transition-all flex gap-4"
+            class="card card-hover group p-5"
           >
-            <span class="inline-flex bg-brand-50 text-brand-700 p-2.5 rounded-xl shrink-0 h-fit">
-              <c.icon className="w-5 h-5" />
+            <c.icon className="w-6 h-6 text-brand-600" strokeWidth={1.75} aria-hidden="true" />
+            <span class="block font-semibold text-ink text-lg mt-3 group-hover:text-brand-700 transition-colors">
+              {c.name}
             </span>
-            <span>
-              <span class="block font-bold text-ink group-hover:text-brand-700">
-                {c.name}
-              </span>
-              <span class="block text-sm text-slate-600 mt-1">{c.blurb}</span>
-              <span class="inline-flex items-center gap-1 text-sm font-semibold text-brand-700 mt-2">
-                Explorar{" "}
-                <ArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
-              </span>
-            </span>
+            <span class="block text-ink-700 mt-1 leading-snug">{c.blurb}</span>
           </a>
         ))
       }
@@ -278,7 +280,9 @@ const schema = graph(
 
     <Sources items={fuentes} reviewed="diciembre de 2026" />
 
-    <div class="mt-12"><TrustBanner /></div>
+    <div class="mt-14"><TrustBanner /></div>
+   </div>
+   <aside><Toc items={indice} modo="fijo" /></aside>
   </main>
 
   <FooterApp />

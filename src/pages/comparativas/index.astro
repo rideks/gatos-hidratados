@@ -5,7 +5,7 @@ import FooterApp from "../../components/FooterApp.astro";
 import PageHeader from "../../components/PageHeader.astro";
 import Breadcrumbs from "../../components/Breadcrumbs.astro";
 import { COMPARISONS, ENTITIES } from "../../data/ComparativaData.js";
-import { ArrowRight, GitCompare } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { CATEGORIES, SILOS } from "../../data/taxonomy.js"; // ← añade SILOS
 
 const breadcrumbs = [
@@ -41,15 +41,14 @@ const versus = [
 >
   <HeaderApp />
   <PageHeader
-    eyebrow="Índice"
     title="Comparativas"
     description="Rankings de las mejores opciones y duelos cara a cara por material y por marca, para decidir sin dudas."
   >
     <Breadcrumbs slot="breadcrumbs" items={breadcrumbs} />
   </PageHeader>
 
-  <main class="max-w-6xl mx-auto px-4 py-12">
-    <div class="prose prose-slate max-w-3xl mb-12">
+  <main class="pagina py-12 sm:py-14">
+    <div class="prose max-w-[44rem] mb-14">
       <p>
         Hay dos formas de usar esta sección. Si sabes qué buscas (una fuente silenciosa, sin cable, un comedero para dos gatos…), ve directo al <strong>ranking</strong> de ese tipo: cada uno ordena los productos por nuestra nota y explica para quién es cada uno. Si dudas entre dos opciones concretas, los <strong>cara a cara</strong> las enfrentan criterio a criterio y terminan con un veredicto y con qué elegir según tu caso.
       </p>
@@ -59,70 +58,45 @@ const versus = [
     </div>
 
     <section>
-      <p class="eyebrow">Rankings</p>
-      <h2 class="font-display font-extrabold text-ink text-2xl mt-2 mb-6">
-        Las mejores de cada tipo
-      </h2>
-      <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      <h2 class="t-seccion">Las mejores de cada tipo</h2>
+      <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 mt-6">
         {
           rankings.map((c) => (
-            <a
-              href={c.path}
-              class="group rounded-xl border border-brand-200 bg-surface p-5 hover:border-brand-300 hover:shadow-lg transition-all"
-            >
-              {c.icon && (
-                <span class="inline-flex bg-brand-50 text-brand-700 p-2.5 rounded-xl mb-3">
-                  <c.icon className="w-5 h-5" />
-                </span>
-              )}
-              <p class="font-bold text-ink group-hover:text-brand-700 leading-snug">
-                {c.title}
-              </p>
-              <p class="text-sm text-ink-700 mt-1.5 leading-snug">{c.blurb}</p>
-              <span class="inline-flex items-center gap-1 text-sm font-semibold text-brand-700 mt-3">
-                Ver comparativa{" "}
-                <ArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
-              </span>
+            <a href={c.path} class="card card-hover group p-5 flex flex-col">
+              {c.icon && <c.icon className="w-6 h-6 text-brand-600" strokeWidth={1.75} aria-hidden="true" />}
+              <h3 class="text-ink text-lg mt-3 group-hover:text-brand-700 transition-colors">{c.title}</h3>
+              <p class="text-ink-700 mt-1 leading-snug">{c.blurb}</p>
             </a>
           ))
         }
       </div>
     </section>
 
-    {
-      versus.map((g, i) => (
-        <section class="mt-14">
-          {i === 0 && <p class="eyebrow">Cara a cara</p>}
-          <h2 class="font-display font-extrabold text-ink text-2xl mt-2 mb-6">
-            {g.title}
-          </h2>
-          <div class="grid gap-4 sm:grid-cols-2">
-            {g.items.map((c) => (
-              <a
-                href={`/comparativas/${c.slug}/`}
-                class="group rounded-xl border border-brand-200 bg-surface p-5 hover:border-brand-300 hover:shadow-lg transition-all flex items-start gap-4"
-              >
-                <span class="inline-flex bg-brand-50 text-brand-700 p-2.5 rounded-xl shrink-0">
-                  <GitCompare className="w-5 h-5" />
-                </span>
-                <span>
-                  <span class="block font-bold text-ink group-hover:text-brand-700">
-                    {ENTITIES[c.a].name} vs {ENTITIES[c.b].name}
-                  </span>
-                  <span class="block text-sm text-ink-700 mt-1 leading-snug">
-                    {c.seo.description}
-                  </span>
-                  <span class="inline-flex items-center gap-1 text-sm font-semibold text-brand-700 mt-2">
-                    Ver cara a cara{" "}
-                    <ArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
-                  </span>
-                </span>
-              </a>
-            ))}
-          </div>
-        </section>
-      ))
-    }
+    <section class="mt-16">
+      <h2 class="t-seccion">Cara a cara</h2>
+      <div class="grid gap-x-12 gap-y-10 md:grid-cols-2 mt-6">
+        {
+          versus.map((g) => (
+            <div>
+              <h3 class="text-ink text-lg pb-3 border-b border-ink-400">{g.title}</h3>
+              <ul class="filas" role="list">
+                {g.items.map((c) => (
+                  <li>
+                    <a href={`/comparativas/${c.slug}/`}>
+                      <span>
+                        {ENTITIES[c.a].name} vs {ENTITIES[c.b].name.replace(/^Fuente de /, "")}
+                        <span class="block mt-0.5 text-[0.9375rem] font-normal text-ink-500">{c.seo.description}</span>
+                      </span>
+                      <ArrowRight className="w-4 h-4" aria-hidden="true" />
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))
+        }
+      </div>
+    </section>
   </main>
   <FooterApp />
 </Layout>

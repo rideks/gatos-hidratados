@@ -12,8 +12,9 @@ import { SITE, ANALYTICS } from "../config/site.js";
   noindex={true}
 >
   <HeaderApp />
-  <PageHeader eyebrow="Legal" title="Política de cookies" />
-  <main class="max-w-3xl mx-auto px-4 py-12 prose prose-slate">
+  <PageHeader title="Política de cookies" />
+  <main class="pagina py-10 sm:py-12">
+   <div class="prose max-w-[44rem]">
     <h2>Cookies que usamos</h2>
     {
       ANALYTICS.gaId ? (
@@ -72,6 +73,7 @@ import { SITE, ANALYTICS } from "../config/site.js";
     </p>
 
     <p class="text-sm text-ink-700">Última actualización: diciembre de 2026.</p>
+   </div>
   </main>
   <FooterApp />
 </Layout>

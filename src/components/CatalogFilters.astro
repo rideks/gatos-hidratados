@@ -110,7 +110,7 @@ const items = products.map((p) => ({
 }));
 
 const chip =
-  "cat-chip shrink-0 inline-flex items-center gap-1.5 rounded-full border px-3 py-2 sm:py-1.5 text-sm font-semibold transition-colors cursor-pointer select-none border-line text-ink hover:border-brand-300 active:scale-[.98]";
+  "cat-chip shrink-0 inline-flex items-center gap-1.5 rounded-lg border px-3 min-h-11 lg:min-h-9 py-1 text-sm font-medium transition-colors cursor-pointer select-none border-ink-400 text-ink hover:border-brand-600";
 const row =
   "flex gap-2 overflow-x-auto lg:flex-wrap pb-1 -mx-1 px-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden";
 ---
@@ -122,7 +122,7 @@ const row =
       type="button"
       data-toggle
       aria-expanded="false"
-      class="lg:hidden inline-flex items-center gap-2 rounded-full border border-line bg-surface px-4 py-2 text-sm font-semibold text-ink hover:border-brand-300"
+      class="lg:hidden btn btn-ghost btn-corto !min-h-11"
     >
       <svg
         viewBox="0 0 24 24"
@@ -137,20 +137,20 @@ const row =
       Filtros
       <span
         data-fcount
-        class="hidden ml-0.5 inline-flex items-center justify-center min-w-5 h-5 px-1.5 rounded-full bg-brand-600 text-white text-xs"
+        class="hidden min-w-5 px-1.5 rounded-full bg-brand-700 text-white text-xs leading-5 text-center"
         >0</span
       >
     </button>
 
-    <p class="hidden sm:block text-sm text-ink-500" data-count>
+    <p class="hidden sm:block text-ink-700" data-count>
       {products.length} producto{products.length === 1 ? "" : "s"}
     </p>
 
-    <label class="ml-auto inline-flex items-center gap-2 text-sm text-ink-500">
+    <label class="ml-auto inline-flex items-center gap-2 text-[0.9375rem] text-ink-700">
       <span class="hidden sm:inline">Ordenar por</span>
       <select
         data-sort
-        class="rounded-lg border border-line bg-surface px-2.5 py-2 text-sm font-semibold text-ink focus:border-brand-400 focus:outline-none"
+        class="rounded-lg border border-ink-400 bg-surface px-3 min-h-11 text-[0.9375rem] font-medium text-ink"
       >
         <option value="destacados">Destacados</option>
         {
@@ -176,12 +176,12 @@ const row =
     <!-- Sidebar / panel plegable en móvil -->
     <aside
       data-panel
-      class="hidden lg:block lg:sticky lg:top-20 lg:self-start lg:max-h-[calc(100vh-6rem)] lg:overflow-y-auto rounded-2xl border border-line bg-surface p-4 sm:p-5 mb-4 lg:mb-0"
+      class="hidden lg:block lg:sticky lg:top-24 lg:self-start lg:max-h-[calc(100vh-7rem)] lg:overflow-y-auto max-lg:border max-lg:border-line max-lg:rounded-xl max-lg:p-4 max-lg:mb-4"
     >
       <div
-        class="flex items-center justify-between gap-3 pb-3 mb-1 border-b border-line"
+        class="flex items-center justify-between gap-3 pb-3 border-b border-line"
       >
-        <p class="eyebrow">Filtrar</p>
+        <p class="font-semibold text-ink text-lg">Filtrar</p>
         <button
           type="button"
           data-clear
@@ -193,11 +193,11 @@ const row =
       {
         groups.map((g) => (
           <details
-            class="cat-group border-b border-line/60 last:border-0 py-1"
+            class="cat-group border-b border-line last:border-0 py-1"
             open={OPEN_BY_DEFAULT.includes(g.facet)}
           >
             <summary class="flex items-center justify-between cursor-pointer select-none py-2.5">
-              <span class="text-[11px] font-bold text-ink-500 uppercase tracking-wide">
+              <span class="font-medium text-ink">
                 {g.label}
               </span>
               <svg
@@ -235,7 +235,7 @@ const row =
 
     <!-- Rejilla -->
     <div class="min-w-0">
-      <div class="grid gap-6 sm:grid-cols-2 xl:grid-cols-3" data-grid>
+      <div class="grid gap-3 sm:gap-5 sm:grid-cols-2 xl:grid-cols-3" data-grid>
         {
           items.map((it) => (
             <div
@@ -259,7 +259,7 @@ const row =
           Ningún producto cumple esos filtros. <button
             type="button"
             data-clear
-            class="font-semibold text-brand-700 hover:text-brand-800"
+            class="font-semibold text-brand-700 underline underline-offset-3"
             >Quítalos todos</button
           >.
         </p>
@@ -299,7 +299,7 @@ const row =
     const fcount = root.querySelector("[data-fcount]");
     const pillsEl = root.querySelector("[data-pills]");
     const clearBtns = [...root.querySelectorAll("[data-clear]")];
-    const ACTIVE = ["!border-brand-600", "!bg-brand-600", "!text-white"];
+    const ACTIVE = ["!border-brand-700", "!bg-brand-700", "!text-white"];
     const FACETS = ["tipo", "material", "cap", "char", "marca"];
 
     const setChip = (c, on) => {
@@ -351,8 +351,8 @@ const row =
         const b = document.createElement("button");
         b.type = "button";
         b.className =
-          "inline-flex items-center gap-1.5 rounded-full bg-brand-50 border border-brand-200 text-brand-800 pl-3 pr-2 py-1.5 text-sm font-semibold hover:bg-brand-100";
-        b.innerHTML = `${c.textContent.trim()}<span aria-hidden="true" class="text-brand-700/70">✕</span>`;
+          "inline-flex items-center gap-1.5 rounded-lg bg-brand-50 text-brand-800 px-3 min-h-9 text-sm font-medium hover:bg-brand-100";
+        b.innerHTML = `${c.textContent.trim()}<span aria-hidden="true" class="">✕</span>`;
         b.setAttribute("aria-label", `Quitar filtro ${c.textContent.trim()}`);
         b.addEventListener("click", () => {
           setChip(c, false);

@@ -1,41 +1,26 @@
 ---
 import { Check, X } from "lucide-react";
 const { pros = [], cons = [] } = Astro.props;
+const lados = [
+  { t: "A favor", items: pros, icon: Check, color: "text-brand-600" },
+  { t: "En contra", items: cons, icon: X, color: "text-red-700" },
+].filter((l) => l.items.length > 0);
 ---
 
-<div class="grid sm:grid-cols-2 gap-4">
+<div class="grid sm:grid-cols-2 gap-x-10 gap-y-7">
   {
-    pros.length > 0 && (
-      <div class="rounded-xl border border-green-200 bg-green-50/60 p-4">
-        <p class="text-xs font-bold text-green-700 uppercase tracking-wide mb-2">
-          A favor
-        </p>
-        <ul class="space-y-1.5">
-          {pros.map((p) => (
-            <li class="flex gap-2 text-sm text-ink-700">
-              <Check className="w-4 h-4 text-green-600 mt-0.5 shrink-0" />
-              {p}
+    lados.map((l) => (
+      <div>
+        <h3 class="text-ink pb-2.5 border-b border-line">{l.t}</h3>
+        <ul class="mt-3.5 space-y-3">
+          {l.items.map((p) => (
+            <li class="flex gap-2.5 leading-snug text-ink-700">
+              <l.icon className={`w-[1.125rem] h-[1.125rem] mt-0.5 shrink-0 ${l.color}`} aria-hidden="true" />
+              <span>{p}</span>
             </li>
           ))}
         </ul>
       </div>
-    )
-  }
-  {
-    cons.length > 0 && (
-      <div class="rounded-xl border border-red-200 bg-red-50/60 p-4">
-        <p class="text-xs font-bold text-red-700 uppercase tracking-wide mb-2">
-          En contra
-        </p>
-        <ul class="space-y-1.5">
-          {cons.map((c) => (
-            <li class="flex gap-2 text-sm text-ink-700">
-              <X className="w-4 h-4 text-red-500 mt-0.5 shrink-0" />
-              {c}
-            </li>
-          ))}
-        </ul>
-      </div>
-    )
+    ))
   }
 </div>

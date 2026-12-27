@@ -43,7 +43,7 @@ const shortLabel = (it) => {
 };
 
 const Thumb = ({ it }) => (
-  <div className="w-full aspect-square rounded-xl bg-paper-200 border border-line overflow-hidden flex items-center justify-center">
+  <div className="lamina w-full aspect-square flex items-center justify-center">
     {it.image ? (
       // eslint-disable-next-line
       <img src={it.image} alt={it.name} loading="lazy" className="w-full h-full object-contain p-2" />
@@ -103,10 +103,7 @@ export default function BundleBox({
 
   return (
     <section className="card p-5 sm:p-6" aria-label={title}>
-      <div className="flex items-center gap-2 mb-5">
-        <span className="inline-block w-1.5 h-1.5 rounded-full bg-brand-400" />
-        <h2 className="font-display font-extrabold text-ink text-xl sm:text-2xl">{title}</h2>
-      </div>
+      <h2 className="t-apartado mb-5">{title}</h2>
 
       {/* Fila de productos con "+" entre ellos */}
       <div className="flex flex-col sm:flex-row sm:items-stretch gap-3 sm:gap-2">
@@ -114,16 +111,16 @@ export default function BundleBox({
           <div key={it.slug || i} className="contents sm:flex sm:items-center sm:gap-2">
             <label
               className={[
-                "group relative flex sm:flex-col gap-3 sm:gap-2 rounded-xl border p-3 cursor-pointer transition-colors sm:w-40 sm:shrink-0",
-                checked[i] ? "border-brand-300 bg-brand-50/60" : "border-line bg-surface hover:border-brand-200",
+                "group relative flex sm:flex-col gap-3 sm:gap-2 rounded-xl border p-3 cursor-pointer transition-colors sm:w-44 sm:shrink-0",
+                checked[i] ? "border-brand-600" : "border-line hover:border-brand-400",
               ].join(" ")}
             >
-              <span className="absolute top-2 left-2 z-10">
+              <span className="absolute top-3 left-3 z-10 inline-flex rounded bg-white">
                 <input
                   type="checkbox"
                   checked={checked[i]}
                   onChange={() => toggle(i)}
-                  className="w-4 h-4 accent-brand-600"
+                  className="w-5 h-5 accent-brand-700"
                   aria-label={`Incluir ${it.name}`}
                 />
               </span>
@@ -133,10 +130,7 @@ export default function BundleBox({
               </div>
 
               <div className="min-w-0 sm:mt-1">
-                {it.brand && (
-                  <p className="text-[10px] font-semibold text-brand-700 uppercase tracking-wide">{it.brand}</p>
-                )}
-                <p className="text-xs text-ink leading-snug line-clamp-2 mt-0.5">
+                <p className="text-[0.9375rem] font-medium text-ink leading-snug line-clamp-3">
                   {it.href ? (
                     <a href={it.href} className="hover:text-brand-700">{it.name}</a>
                   ) : (
@@ -167,7 +161,7 @@ export default function BundleBox({
           <p className="text-ink">
             Precio total{" "}
             <span className="u-data text-2xl font-bold text-ink ml-1">{eur(total)}</span>
-            <span className="block text-xs text-ink-500 mt-0.5">
+            <span className="block text-sm text-ink-500 mt-0.5">
               {n} artículo{n === 1 ? "" : "s"} · precios de Amazon, pueden variar
             </span>
           </p>
@@ -176,7 +170,7 @@ export default function BundleBox({
             <span className="font-semibold">
               {n} artículo{n === 1 ? "" : "s"} seleccionado{n === 1 ? "" : "s"}
             </span>
-            <span className="block text-xs text-ink-500 mt-0.5">
+            <span className="block text-sm text-ink-500 mt-0.5">
               Verás el precio total en tu cesta de Amazon.
             </span>
           </p>
@@ -189,12 +183,12 @@ export default function BundleBox({
             rel="sponsored nofollow noopener"
             onClick={onCTA}
             data-affiliate-location="bundle"
-            className="btn btn-accent w-full sm:w-auto justify-center"
+            className="btn btn-honey w-full sm:w-auto"
           >
-            Añadir {withAsin.length} a la cesta
+            Añadir {withAsin.length} a la cesta de Amazon
           </a>
         ) : (
-          <span className="text-xs text-ink-500 sm:text-right max-w-[16rem]">
+          <span className="text-sm text-ink-500 sm:text-right max-w-[16rem]">
             {n === 0
               ? "Marca al menos un producto para añadirlo a la cesta."
               : "Añade el ASIN a estos productos para activar el botón de cesta conjunta."}
@@ -212,14 +206,14 @@ export default function BundleBox({
             rel="sponsored nofollow noopener"
             data-affiliate-location="bundle-item"
             data-product-name={it.name}
-            className="text-xs font-semibold text-brand-700 hover:text-brand-800 hover:underline"
+            className="py-1 text-sm font-semibold text-brand-700 hover:underline underline-offset-3"
           >
-            Ver solo {shortLabel(it)}{it.brand ? ` (${it.brand})` : ""} ↗
+            Ver solo {shortLabel(it)}{it.brand ? ` (${it.brand})` : ""}
           </a>
         ))}
       </div>
 
-      <p className="mt-4 text-[11px] text-ink-500">
+      <p className="mt-3 text-sm text-ink-500">
         Enlaces de afiliado: si compras a través de ellos, FelinLab se lleva una pequeña comisión sin coste para ti.
       </p>
     </section>

@@ -1,5 +1,4 @@
 import { useState } from "react";
-import { Droplets, UtensilsCrossed, Clock } from "lucide-react";
 
 const CLAMP = (n, lo, hi) => Math.min(hi, Math.max(lo, n));
 
@@ -32,12 +31,11 @@ export default function CatCalculator({ linkTomas = true }) {
 
   return (
     <div className="card p-5 sm:p-6">
-      <p className="kicker mb-1">Calculadora</p>
-      <h2 className="font-display font-semibold text-ink text-xl sm:text-2xl mb-4">
+      <h2 className="t-apartado mb-5">
         ¿Cuánta agua y comida necesita tu gato?
       </h2>
 
-      <label htmlFor="peso" className="block text-sm font-semibold text-ink-700 mb-1">
+      <label htmlFor="peso" className="block font-semibold text-ink mb-1">
         Peso de tu gato: <span className="u-data text-brand-700">{p} kg</span>
       </label>
       <input
@@ -48,14 +46,14 @@ export default function CatCalculator({ linkTomas = true }) {
         step="0.5"
         value={p}
         onChange={(e) => setPeso(e.target.value)}
-        className="w-full accent-brand-600"
+        className="w-full h-6 accent-brand-700"
       />
-      <div className="flex justify-between text-xs text-ink-500 u-data mt-1">
+      <div className="flex justify-between text-sm text-ink-500 u-data">
         <span>0,5 kg</span>
         <span>12 kg</span>
       </div>
 
-      <p className="text-sm font-semibold text-ink-700 mt-5 mb-2">Tipo de comida</p>
+      <p className="font-semibold text-ink mt-5 mb-2">Tipo de comida</p>
       <div className="grid grid-cols-3 gap-2" role="group" aria-label="Tipo de comida">
         {dietas.map((d) => (
           <button
@@ -64,10 +62,10 @@ export default function CatCalculator({ linkTomas = true }) {
             onClick={() => setDieta(d.id)}
             aria-pressed={dieta === d.id}
             className={
-              "rounded-lg border px-3 py-2 text-sm font-semibold transition-colors " +
+              "rounded-lg border min-h-11 px-2 sm:px-3 py-1.5 text-sm font-semibold transition-colors " +
               (dieta === d.id
-                ? "border-brand-600 bg-brand-600 text-white"
-                : "border-line bg-surface text-ink hover:border-brand-400")
+                ? "border-brand-700 bg-brand-700 text-white"
+                : "border-ink-400 bg-surface text-ink hover:border-brand-600")
             }
           >
             {d.label}
@@ -75,59 +73,47 @@ export default function CatCalculator({ linkTomas = true }) {
         ))}
       </div>
 
-      <div className="grid sm:grid-cols-3 gap-3 mt-6">
-        <div className="rounded-xl border border-brand-200 bg-brand-50 p-4">
-          <span className="inline-flex items-center gap-1.5 kicker !text-brand-700">
-            <Droplets className="w-3.5 h-3.5" /> Agua al día
-          </span>
-          <p className="u-data text-2xl font-semibold text-ink mt-1">
-            {aguaLow}–{aguaHigh} <span className="text-base text-ink-500">ml</span>
-          </p>
-          <p className="text-xs text-ink-500 mt-1">
-            Líquido total, incluyendo el que aporta la comida.
-          </p>
+      <dl className="grid sm:grid-cols-3 gap-x-6 gap-y-5 mt-7 border-t border-line pt-6">
+        <div>
+          <dt className="text-ink-700">Agua al día</dt>
+          <dd className="u-data text-3xl font-semibold text-brand-700 mt-1 leading-none">
+            {aguaLow}–{aguaHigh} <span className="text-base font-medium text-ink-500">ml</span>
+          </dd>
+          <dd className="text-sm text-ink-500 mt-2 leading-snug">Líquido total, incluyendo el que aporta la comida.</dd>
         </div>
-        <div className="rounded-xl border border-line bg-paper-200/60 p-4">
-          <span className="inline-flex items-center gap-1.5 kicker">
-            <UtensilsCrossed className="w-3.5 h-3.5" /> Comida (pienso seco)
-          </span>
-          <p className="u-data text-2xl font-semibold text-ink mt-1">
-            {comidaLow}–{comidaHigh} <span className="text-base text-ink-500">g</span>
-          </p>
-          <p className="text-xs text-ink-500 mt-1">
-            Orientativo. Manda la tabla del saco para su peso.
-          </p>
+        <div>
+          <dt className="text-ink-700">Pienso seco al día</dt>
+          <dd className="u-data text-3xl font-semibold text-ink mt-1 leading-none">
+            {comidaLow}–{comidaHigh} <span className="text-base font-medium text-ink-500">g</span>
+          </dd>
+          <dd className="text-sm text-ink-500 mt-2 leading-snug">Orientativo. Manda la tabla del saco para su peso.</dd>
         </div>
-        <div className="rounded-xl border border-line bg-paper-200/60 p-4">
-          <span className="inline-flex items-center gap-1.5 kicker">
-            <Clock className="w-3.5 h-3.5" /> Tomas al día
-          </span>
-          <p className="u-data text-2xl font-semibold text-ink mt-1">2–4</p>
-          <p className="text-xs text-ink-500 mt-1">
+        <div>
+          <dt className="text-ink-700">Tomas al día</dt>
+          <dd className="u-data text-3xl font-semibold text-ink mt-1 leading-none">2–4</dd>
+          <dd className="text-sm text-ink-500 mt-2 leading-snug">
             Reparte la ración en varias tomas.
             {linkTomas && (
               <>
                 {" "}
-                <a href="/cuantas-veces-come-un-gato/" className="text-brand-700 underline underline-offset-2">
+                <a href="/cuantas-veces-come-un-gato/" className="text-brand-700 underline underline-offset-3">
                   Cómo repartirlas
                 </a>
                 .
               </>
             )}
-          </p>
+          </dd>
         </div>
-      </div>
+      </dl>
 
-      <p className="text-sm text-ink-700 bg-surface border border-line rounded-lg px-3.5 py-3 mt-4">
-        {notaDieta}
-      </p>
-      <p className="text-sm text-ink-700 bg-surface border border-line rounded-lg px-3.5 py-3 mt-2">
+      <p className="text-ink-700 leading-relaxed mt-6" aria-live="polite">{notaDieta}</p>
+      <p className="aviso aviso-ojo mt-4">
         <strong>Cuándo consultar:</strong> si bebe del cuenco más de unos{" "}
         <span className="u-data">{aviso} ml</span> al día durante varios días, o
         claramente más que antes, coméntalo con tu veterinario.
       </p>
 
-      <p className="text-xs text-ink-500 mt-3">
+      <p className="text-sm text-ink-500 mt-4">
         Cifras orientativas para un gato adulto sano. La edad, la actividad, la
         castración o cualquier enfermedad las cambian: úsalas como guía, no como
         norma, y consúltalo con tu veterinario.

@@ -2,15 +2,11 @@
 const { eyebrow, title, description } = Astro.props;
 ---
 
-<header class="bg-surface border-b border-line pt-14 pb-10">
-  <div class="max-w-6xl mx-auto px-4">
+<header class="bg-paper-200 border-b border-line pt-8 sm:pt-10 pb-9 sm:pb-11">
+  <div class="pagina">
     <slot name="breadcrumbs" />
-    {eyebrow && <p class="kicker mt-4">{eyebrow}</p>}
-    <h1
-      class="font-display text-ink text-3xl sm:text-[2.7rem] mt-2 leading-[1.04] tracking-tight"
-    >
-      {title}
-    </h1>
+    {eyebrow && <p class="kicker mt-6">{eyebrow}</p>}
+    <h1 class:list={["t-pagina max-w-4xl", eyebrow ? "mt-1.5" : "mt-6"]}>{title}</h1>
     {
       description && (
         <p class="text-ink-700 mt-3 max-w-2xl text-lg leading-relaxed">

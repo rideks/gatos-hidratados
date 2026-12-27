@@ -24,7 +24,7 @@ const L = { stroke: "#33423b", "stroke-width": 3, "stroke-linejoin": "round", "s
 ---
 
 <figure class="bomba not-prose card my-8 p-5 sm:p-6" data-bomba>
-  <figcaption class="font-display font-semibold text-ink text-xl leading-snug text-balance">La bomba se abre: estas son sus piezas</figcaption>
+  <figcaption class="font-semibold text-ink text-lg leading-snug text-balance">La bomba se abre: estas son sus piezas</figcaption>
   <svg viewBox="24 4 592 206" class="w-full h-auto mt-3" role="img" aria-label="Despiece de una bomba de fuente: rejilla, tapa, rotor con aspas y cuerpo con el hueco donde gira el rotor.">
     <defs>
       <!-- Lo que pasa de la boca del cuerpo solo se ve por el agujero: así el rotor «entra». -->
@@ -35,14 +35,14 @@ const L = { stroke: "#33423b", "stroke-width": 3, "stroke-linejoin": "round", "s
     </defs>
 
     <g class="camara">
-      <line class="eje" x1="112" y1="125" x2="446" y2="125" stroke="#8a7f6d" stroke-width="2" stroke-dasharray="5 6"></line>
+      <line class="eje" x1="112" y1="125" x2="446" y2="125" stroke="#7d8983" stroke-width="2" stroke-dasharray="5 6"></line>
 
       <path class="agua" d="M505 38V20M505 38C503 14 482 8 474 26M505 38c2-24 23-30 31-12" fill="none" stroke="#4f9fb5" stroke-width="5" stroke-linecap="round"></path>
 
       <g {...L}>
-        <path d="M486 72V40h38v32" fill="#fdfcf9"></path>
-        <path d="M452 72h112q18 0 18 18v70q0 18-18 18H452z" fill="#fdfcf9"></path>
-        <ellipse cx="452" cy="125" rx="20" ry="53" fill="#e4e0d6"></ellipse>
+        <path d="M486 72V40h38v32" fill="#ffffff"></path>
+        <path d="M452 72h112q18 0 18 18v70q0 18-18 18H452z" fill="#ffffff"></path>
+        <ellipse cx="452" cy="125" rx="20" ry="53" fill="#dbe2de"></ellipse>
         <ellipse cx="452" cy="125" rx="12" ry="28" fill="#33423b"></ellipse>
         <path d="M582 150c18 0 14 34 30 34" fill="none"></path>
       </g>
@@ -54,7 +54,7 @@ const L = { stroke: "#33423b", "stroke-width": 3, "stroke-linejoin": "round", "s
             <line x1="262" y1="125" x2="400" y2="125"></line>
             <path d="M312 104h64a10 21 0 0 1 0 42h-64z" fill="#6f7976"></path>
             <ellipse cx="312" cy="125" rx="10" ry="21" fill="#89938f"></ellipse>
-            <path d="M296 125C280 112 280 88 296 78c8 14 8 34 0 47ZM296 125c-16 13-16 37 0 47 8-14 8-34 0-47Z" fill="#fdfcf9"></path>
+            <path d="M296 125C280 112 280 88 296 78c8 14 8 34 0 47ZM296 125c-16 13-16 37 0 47 8-14 8-34 0-47Z" fill="#ffffff"></path>
             <path d="M296 125c12-10 22-24 18-38M296 125c12 10 22 24 18 38" fill="none"></path>
           </g>
           <path class="sucio" d="M330 100c4 14-4 32 2 50M341 100c-4 16 5 34 0 50" fill="none" stroke="#c2761f" stroke-width="3" stroke-linecap="round"></path>
@@ -63,18 +63,18 @@ const L = { stroke: "#33423b", "stroke-width": 3, "stroke-linejoin": "round", "s
 
       <g class="bastoncillo" stroke-linecap="round">
         <path d="M368 187 444 134" stroke="#33423b" stroke-width="6"></path>
-        <path d="M368 187 444 134" stroke="#fdfcf9" stroke-width="2.5"></path>
+        <path d="M368 187 444 134" stroke="#ffffff" stroke-width="2.5"></path>
         <path d="M436 139.5 449 130.5" stroke="#33423b" stroke-width="15"></path>
-        <path d="M436 139.5 449 130.5" stroke="#fdfcf9" stroke-width="10"></path>
+        <path d="M436 139.5 449 130.5" stroke="#ffffff" stroke-width="10"></path>
       </g>
 
       <g class="tapa" {...L}>
-        <path d="M176 79h16a22 46 0 0 1 0 92h-16z" fill="#e4e0d6"></path>
-        <ellipse cx="176" cy="125" rx="22" ry="46" fill="#fdfcf9"></ellipse>
+        <path d="M176 79h16a22 46 0 0 1 0 92h-16z" fill="#dbe2de"></path>
+        <ellipse cx="176" cy="125" rx="22" ry="46" fill="#ffffff"></ellipse>
         <ellipse cx="176" cy="125" rx="9" ry="19" fill="#33423b"></ellipse>
       </g>
 
-      <g class="rejilla" {...L} fill="#fdfcf9">
+      <g class="rejilla" {...L} fill="#ffffff">
         <rect x="44" y="80" width="66" height="90" rx="12"></rect>
         <path d="M60 96V154M77 96V154M94 96V154" fill="none"></path>
       </g>
@@ -101,8 +101,8 @@ const L = { stroke: "#33423b", "stroke-width": 3, "stroke-linejoin": "round", "s
   <div class="paso-texto" aria-live="polite" data-texto></div>
   {pasos.map(([t, d], i) => (
     <template data-paso-n={i}>
-      <p class="u-data text-xs font-semibold text-brand-700">{i === 0 ? "Antes de empezar" : `Paso ${i} de ${pasos.length - 1}`}</p>
-      <p class="font-display font-semibold text-ink text-lg leading-snug mt-1">{t}</p>
+      <p class="kicker">{i === 0 ? "Antes de empezar" : `Paso ${i} de ${pasos.length - 1}`}</p>
+      <p class="font-semibold text-ink text-lg leading-snug mt-0.5">{t}</p>
       <p class="text-ink-700 leading-relaxed mt-1">{d}</p>
     </template>
   ))}
@@ -119,7 +119,7 @@ const L = { stroke: "#33423b", "stroke-width": 3, "stroke-linejoin": "round", "s
       }
     </ol>
   </div>
-  <p class="text-xs text-ink-500 mt-4">En naranja, el pelo y la suciedad. La forma cambia de un modelo a otro: si la tuya no cede, mira el manual antes de forzarla.</p>
+  <p class="text-sm text-ink-500 mt-4">En naranja, el pelo y la suciedad. La forma cambia de un modelo a otro: si la tuya no cede, mira el manual antes de forzarla.</p>
 </figure>
 
 <script>
@@ -182,7 +182,7 @@ const L = { stroke: "#33423b", "stroke-width": 3, "stroke-linejoin": "round", "s
   .bomba[data-paso="4"] .n4 { opacity: 1; }
 
   .bomba[data-paso] :is(.leyenda, .pista) { display: none; }
-  .bomba[data-paso] .paso-texto { margin-top: 1.25rem; min-height: 9.75rem; }
+  .bomba[data-paso] .paso-texto { margin-top: 1.25rem; min-height: 10.25rem; }
   .atras[hidden] { display: none; }
 
   @media (min-width: 640px) {

@@ -12,7 +12,7 @@ const AGUA = "#9fd0df";
 const CUERPOS = {
   acero: { base: "#d5dbd8", luz: "#eef1ef", borde: "#b7c0bc" },
   oscuro: { base: "#59625f", luz: "#6f7976", borde: "#444c49" },
-  blanco: { base: "#fdfcf9", luz: "#ffffff", borde: "#e4e0d6" },
+  blanco: { base: "#ffffff", luz: "#ffffff", borde: "#dbe2de" },
 };
 const t = { stroke: LINEA, strokeWidth: 3, strokeLinejoin: "round", strokeLinecap: "round" };
 
@@ -81,7 +81,7 @@ function Salida({ forma, planta }) {
       <>
         <path d={`M100 74 V${y}`} stroke="#6db4c9" strokeWidth="7" strokeLinecap="round" />
         <rect x="80" y="40" width="40" height="36" rx="7" fill="#4c5653" {...t} />
-        <circle cx="100" cy="58" r="5" fill="#f4ecdf" />
+        <circle cx="100" cy="58" r="5" fill="#ffffff" />
       </>
     );
   return (
@@ -108,7 +108,7 @@ function Energia({ tipo, planta }) {
 
 const Gravedad = () => (
   <>
-    <path d="M36 168 C36 140 46 128 56 122 H110 C120 132 128 138 146 138 C168 138 178 146 178 154 C178 164 166 168 150 168 Z" fill="#fdfcf9" {...t} />
+    <path d="M36 168 C36 140 46 128 56 122 H110 C120 132 128 138 146 138 C168 138 178 146 178 154 C178 164 166 168 150 168 Z" fill="#ffffff" {...t} />
     <ellipse cx="142" cy="149" rx="30" ry="7.5" fill={AGUA} {...t} />
     <path d="M52 34 H114 Q119 34 119 40 V108 Q119 122 104 122 H62 Q47 122 47 108 V40 Q47 34 52 34 Z" fill="#d8ecf2" {...t} />
     <path d="M49 74 H117 V108 Q117 120 104 120 H62 Q49 120 49 108 Z" fill={AGUA} />
@@ -121,13 +121,13 @@ const Filtro = ({ d, uds }) => (
     {[0, 1, 2].map((i) =>
       d.planta === "redonda" ? (
         <g key={i} transform={`translate(${i * 24} ${i * 10})`}>
-          <circle cx="76" cy="90" r="44" fill="#fdfcf9" {...t} />
-          <circle cx="76" cy="90" r="9" fill="#e4e0d6" {...t} />
+          <circle cx="76" cy="90" r="44" fill="#ffffff" {...t} />
+          <circle cx="76" cy="90" r="9" fill="#dbe2de" {...t} />
         </g>
       ) : (
         <g key={i} transform={`translate(${i * 24} ${i * 9})`}>
-          <rect x="34" y="42" width="60" height="86" rx="15" fill="#fdfcf9" {...t} />
-          <path d="M48 62 H80 M48 77 H80 M48 92 H80 M48 107 H80" stroke="#c3beb1" strokeWidth="4" strokeLinecap="round" />
+          <rect x="34" y="42" width="60" height="86" rx="15" fill="#ffffff" {...t} />
+          <path d="M48 62 H80 M48 77 H80 M48 92 H80 M48 107 H80" stroke="#b3beb8" strokeWidth="4" strokeLinecap="round" />
         </g>
       ),
     )}
@@ -144,8 +144,8 @@ const Filtro = ({ d, uds }) => (
 
 const Comedero = () => (
   <>
-    <path d="M62 44 H138 Q144 44 145 50 L152 142 H48 L55 50 Q56 44 62 44 Z" fill="#fdfcf9" {...t} />
-    <path d="M58 58 H142 L146 98 H54 Z" fill="#e6dcc8" stroke="none" />
+    <path d="M62 44 H138 Q144 44 145 50 L152 142 H48 L55 50 Q56 44 62 44 Z" fill="#ffffff" {...t} />
+    <path d="M58 58 H142 L146 98 H54 Z" fill="#dbe2de" stroke="none" />
     <rect x="84" y="108" width="32" height="16" rx="4" fill="#4c5653" />
     <path d="M44 146 H156 Q154 168 138 168 H62 Q46 168 44 146 Z" fill="#d5dbd8" {...t} />
   </>
@@ -171,7 +171,7 @@ export default function ProductDrawing({ slug, alt = "", cotas = false, classNam
   const esFuente = !["gravedad", "filtro", "comedero"].includes(d.forma);
   return (
     <svg viewBox="0 0 200 200" className={className} {...(alt ? { role: "img", "aria-label": alt } : { "aria-hidden": true })}>
-      <ellipse cx="102" cy="169" rx="74" ry="6" fill="#241d16" opacity=".08" />
+      <ellipse cx="102" cy="169" rx="74" ry="6" fill="#17211d" opacity=".08" />
       {esFuente && (
         <>
           {d.energia === "cable" && <Energia tipo="cable" />}

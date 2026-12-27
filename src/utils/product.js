@@ -21,6 +21,10 @@ const num = (v) => {
 
 // "36,99 €" listo para pintar (o null si no hay número válido, o si los precios
 // están apagados: ver SHOW_PRICES en config/commerce.js).
+/** Nombre para pintar en pantalla: «3 L», «Solo 2» o «4000 mAh» no se parten de línea. */
+export const sinCortes = (t = "") =>
+  t.replace(/(\d) (L|mAh|dB|gatos|filtros)\b/g, "$1\u00a0$2").replace(/ (\d)(?= \()/g, "\u00a0$1");
+
 export const formatEUR = (v) => {
   if (!SHOW_PRICES) return null;
   const n = num(v);

@@ -1,8 +1,11 @@
 ---
+// En móvil la tarjeta va en horizontal (dibujo a la izquierda): caben tres por
+// pantalla en vez de una. Desde 640 px, el dibujo pasa arriba.
 import ProductImage from "./ProductImage.astro";
 import ProductBadges from "./ProductBadges.astro";
-import StarRating from "./StarRating.astro";
+import Nota from "./Nota.astro";
 import {
+  sinCortes,
   getMainImage,
   getPriceLabel,
   getDiscount,
@@ -11,116 +14,68 @@ import {
 import { getReadableTags } from "../data/ProductData.js";
 import { ArrowRight } from "lucide-react";
 
-const { product, rank } = Astro.props;
+const { product } = Astro.props;
 const img = getMainImage(product);
 const price = getPriceLabel(product);
 const tags = getReadableTags(product.tags, 3);
 const disc = getDiscount(product);
 const soldOut = product.availability === "OutOfStock";
 const href = `/productos/${product.slug}/`;
-const medalCls =
-  rank === 1
-    ? "bg-amber-rating text-ink"
-    : rank === 2
-      ? "bg-[#c9c6bd] text-ink"
-      : rank === 3
-        ? "bg-[#d9a066] text-ink"
-        : "bg-ink text-white";
 ---
 
-<article class="card card-hover overflow-hidden flex flex-col group">
-  <a
-    href={href}
-    class="block relative aspect-[4/3] overflow-hidden bg-paper-200"
-  >
-    {
-      rank && (
-        <span
-          class:list={[
-            "absolute top-3 left-3 z-10 inline-flex items-center justify-center w-8 h-8 rounded-lg u-data text-sm font-semibold",
-            medalCls,
-          ]}
-        >
-          {String(rank).padStart(2, "0")}
-        </span>
-      )
-    }
-    <div class="absolute top-3 right-3 z-10">
-      <ProductBadges product={product} />
+<article
+  class="card card-hover group relative h-full overflow-hidden grid grid-cols-[7.25rem_minmax(0,1fr)] sm:grid-cols-1 sm:grid-rows-[auto_1fr]"
+>
+  <div class="lamina !rounded-none sm:aspect-[4/3] flex items-center justify-center">
+    <div class="w-full max-sm:aspect-square sm:h-full">
+      <ProductImage src={img} slug={product.slug} alt="" />
     </div>
-    <div
-      class="w-full h-full group-hover:scale-[1.03] transition-transform duration-500"
-    >
-      <ProductImage src={img} slug={product.slug} alt={product.name} />
-    </div>
-    {
-      soldOut && (
-        <div class="absolute inset-0 z-[5] bg-surface/55 flex items-center justify-center">
-          <span class="u-data text-xs font-bold uppercase tracking-wide text-ink bg-surface/90 border border-line rounded-full px-3 py-1 shadow-sm">
-            Agotado
-          </span>
-        </div>
-      )
-    }
-  </a>
-  <div class="p-4 flex flex-col flex-1">
-    <div class="flex items-center justify-between gap-2">
-      <p
-        class="text-[11px] font-semibold text-brand-700 uppercase tracking-wide"
-      >
-        {product.brand}
-      </p>
-      <StarRating slug={product.slug} size={13} />
-    </div>
-    <h3 class="font-display font-semibold text-ink leading-snug mt-1.5">
-      <a href={href} class="hover:text-brand-700 transition-colors"
-        >{product.name}</a
-      >
+  </div>
+  <div class="p-4 sm:p-5 flex flex-col min-w-0">
+    <ProductBadges product={product} class="mb-1" />
+    <h3 class="text-ink leading-snug sm:text-[1.0625rem]">
+      <a href={href} class="enlace-tarjeta group-hover:text-brand-700 transition-colors">{sinCortes(product.name)}</a>
     </h3>
-    {
-      tags.length > 0 && (
-        <p class="text-xs text-ink-500 mt-1.5">{tags.join(" · ")}</p>
-      )
-    }
-    <div class="mt-auto pt-4 flex items-start justify-between gap-3">
-      <div class="min-w-0">
-        {
-          price && (
-            <div
-              class:list={[
-                "u-data text-lg font-semibold whitespace-nowrap",
-                soldOut ? "text-ink-500" : "text-ink",
-              ]}
-            >
-              {price}
-            </div>
-          )
-        }
+    {tags.length > 0 && <p class="text-sm text-ink-500 mt-1.5 leading-snug">{tags.join(" · ")}</p>}
+    <div class="mt-auto pt-3 sm:pt-4 flex items-center justify-between gap-3">
+      <span class="flex items-center gap-3">
+        <Nota slug={product.slug} />
         {
           soldOut ? (
-            <div class="mt-1 whitespace-nowrap">
-              <span class="u-data text-[11px] font-semibold text-slate-500 bg-slate-100 rounded px-1.5 py-0.5">
-                Agotado
+            <span class="text-sm font-semibold text-ink-700 bg-blush rounded px-2 py-0.5">Agotado</span>
+          ) : (
+            price && (
+              <span class="u-data font-semibold text-ink whitespace-nowrap">
+                {price}
+                {disc && <s class="ml-1 text-sm font-normal text-ink-500">{formatEUR(disc.original)}</s>}
               </span>
-            </div>
-          ) : disc ? (
-            <div class="flex items-center gap-1.5 mt-1 whitespace-nowrap">
-              <span class="u-data text-xs text-ink-500 line-through">
-                {formatEUR(disc.original)}
-              </span>
-              <span class="u-data text-[11px] font-semibold text-honey-700 bg-honey-50 rounded px-1.5 py-0.5">
-                −{disc.pct}%
-              </span>
-            </div>
-          ) : null
+            )
+          )
         }
-      </div>
-      <a
-        href={href}
-        class="inline-flex items-center gap-1 text-sm font-semibold text-brand-700 group-hover:gap-2 transition-all shrink-0 mt-0.5"
+      </span>
+      <span
+        class="inline-flex items-center gap-1 text-sm font-semibold text-brand-700"
+        aria-hidden="true"
       >
-        Ver <ArrowRight className="w-4 h-4" />
-      </a>
+        Ver análisis <ArrowRight className="w-4 h-4 max-[359px]:hidden" />
+      </span>
     </div>
   </div>
 </article>
+
+<style>
+  /* Toda la tarjeta lleva a la ficha con un solo enlace. */
+  .enlace-tarjeta::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+  }
+  .enlace-tarjeta:focus-visible {
+    outline: none;
+  }
+  .enlace-tarjeta:focus-visible::after {
+    outline: 3px solid var(--color-brand-500);
+    outline-offset: -3px;
+    border-radius: var(--radius);
+  }
+</style>

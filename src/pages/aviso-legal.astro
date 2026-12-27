@@ -7,8 +7,9 @@ import { SITE, AUTHOR, SHOW_PRICES, AMAZON_AFFILIATE_DISCLOSURE } from "../confi
 ---
 <Layout title="Aviso legal" canonical="/aviso-legal/" noindex={true}>
   <HeaderApp />
-  <PageHeader eyebrow="Legal" title="Aviso legal" />
-  <main class="max-w-3xl mx-auto px-4 py-12 prose prose-slate">
+  <PageHeader title="Aviso legal" />
+  <main class="pagina py-10 sm:py-12">
+   <div class="prose max-w-[44rem]">
     <p>
       Este sitio, {SITE.name} ({SITE.domain}), es un proyecto editorial de
       análisis y recomendación de productos para gatos, con enlaces de afiliado.
@@ -66,6 +67,7 @@ import { SITE, AUTHOR, SHOW_PRICES, AMAZON_AFFILIATE_DISCLOSURE } from "../confi
     </p>
 
     <p class="text-sm text-ink-700">Última actualización: diciembre de 2026.</p>
+   </div>
   </main>
   <FooterApp />
 </Layout>

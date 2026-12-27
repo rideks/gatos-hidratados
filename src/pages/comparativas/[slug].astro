@@ -6,6 +6,9 @@ import Breadcrumbs from "../../components/Breadcrumbs.astro";
 import Schema from "../../components/Schema.astro";
 import ProductCard from "../../components/ProductCard.astro";
 import TrustBanner from "../../components/TrustBanner.astro";
+import FaqList from "../../components/FaqList.astro";
+import ProsCons from "../../components/ProsCons.astro";
+import Toc from "../../components/Toc.astro";
 import { COMPARISONS, ENTITIES } from "../../data/ComparativaData.js";
 import { getBySubcategory } from "../../data/ProductData.js";
 import { SITE } from "../../config/site.js";
@@ -17,7 +20,7 @@ import {
   buildFaqPage,
   graph,
 } from "../../utils/schema.js";
-import { Check, X, Trophy, ArrowRight } from "lucide-react";
+import { Check, ArrowRight } from "lucide-react";
 
 export function getStaticPaths() {
   return COMPARISONS.map((c) => ({ params: { slug: c.slug }, props: { c } }));
@@ -65,6 +68,15 @@ const schema = graph(
 );
 
 const hasWinner = c.rows.some((r) => r.winner);
+const indice = [
+  c.intro?.length > 0 && { id: "diferencias", titulo: "En qué se diferencian" },
+  { id: "criterios", titulo: "Criterio a criterio" },
+  { id: "a-favor-y-en-contra", titulo: "A favor y en contra" },
+  c.chooseA && c.chooseB && { id: "cual-elegir", titulo: "Cuál elegir según tu caso" },
+  { id: "veredicto", titulo: "Veredicto" },
+  related.length > 0 && { id: "productos", titulo: "Productos que hemos analizado" },
+  c.faqs?.length > 0 && { id: "preguntas-frecuentes", titulo: "Preguntas frecuentes" },
+].filter(Boolean);
 // "Elige una fuente de acero inoxidable si…" / "Elige PETKIT si…"
 const eligeLabel = (e) =>
   e.type === "material"
@@ -81,22 +93,17 @@ const eligeLabel = (e) =>
   <Schema schema={schema} />
   <HeaderApp />
 
-  <main class="max-w-3xl mx-auto px-4 pt-8 sm:pt-12 pb-16">
+  <main class="pagina con-lateral pt-8 sm:pt-10 pb-16 sm:pb-20">
+   <div class="min-w-0 columna">
     <Breadcrumbs items={breadcrumbs} />
-    <p class="eyebrow mt-4">
-      {a.type === "marca" ? "Marca vs marca" : "Material vs material"}
-    </p>
-    <h1
-      class="font-display font-semibold text-ink text-3xl sm:text-4xl mt-2 leading-tight tracking-tight"
-    >
-      {c.seo.title}
-    </h1>
-    <p class="text-ink-700 mt-3 leading-relaxed">{c.seo.description}</p>
+    <h1 class="t-pagina mt-6">{c.seo.title}</h1>
+    <p class="text-ink-700 mt-4 text-lg leading-relaxed">{c.seo.description}</p>
+    <Toc items={indice} modo="movil" title="En esta página" />
 
     {
       c.intro?.length > 0 && (
-        <section class="prose prose-slate max-w-none mt-8">
-          <h2>En qué se diferencian</h2>
+        <section class="prose max-w-none mt-10">
+          <h2 id="diferencias">En qué se diferencian</h2>
           {c.intro.map((p) => (
             <p set:html={p} />
           ))}
@@ -104,119 +111,49 @@ const eligeLabel = (e) =>
       )
     }
 
-    <!-- ── Comparativa por criterios (tarjetas) ──────────────────────────── -->
-    <section class="mt-8">
-      <!-- Los dos contendientes, fijos arriba -->
-      <div class="grid grid-cols-2 gap-3">
-        <div
-          class="rounded-xl border border-line bg-surface px-4 py-3 text-center"
-        >
-          <p class="eyebrow">{a.type === "marca" ? "Marca" : "Material"}</p>
-          <p class="font-display font-semibold text-ink mt-0.5 leading-tight">
-            {a.name}
-          </p>
-        </div>
-        <div
-          class="rounded-xl border border-line bg-surface px-4 py-3 text-center"
-        >
-          <p class="eyebrow">{b.type === "marca" ? "Marca" : "Material"}</p>
-          <p class="font-display font-semibold text-ink mt-0.5 leading-tight">
-            {b.name}
-          </p>
-        </div>
-      </div>
-
-      <!-- Un criterio por tarjeta -->
-      <div class="space-y-2.5 mt-3">
-        {
-          c.rows.map((row) => (
-            <div class="rounded-xl border border-line bg-surface p-3 sm:p-4">
-              <p class="text-[0.7rem] font-semibold uppercase tracking-wider text-ink-500 mb-2.5">
-                {row.label}
-              </p>
-              <div class="grid grid-cols-2 gap-2.5">
-                <div
-                  class:list={[
-                    "rounded-lg px-3 py-2.5 flex items-center justify-center gap-1.5 text-center text-sm leading-snug",
-                    row.winner === "a"
-                      ? "bg-brand-50 border border-brand-200 text-brand-700 font-semibold"
-                      : "bg-paper-200/40 text-ink-700",
-                  ]}
-                >
-                  {row.winner === "a" && (
-                    <Check className="w-4 h-4 shrink-0 text-brand-600" />
-                  )}
-                  <span>{row.a}</span>
-                </div>
-                <div
-                  class:list={[
-                    "rounded-lg px-3 py-2.5 flex items-center justify-center gap-1.5 text-center text-sm leading-snug",
-                    row.winner === "b"
-                      ? "bg-brand-50 border border-brand-200 text-brand-700 font-semibold"
-                      : "bg-paper-200/40 text-ink-700",
-                  ]}
-                >
-                  {row.winner === "b" && (
-                    <Check className="w-4 h-4 shrink-0 text-brand-600" />
-                  )}
-                  <span>{row.b}</span>
-                </div>
-              </div>
-            </div>
-          ))
-        }
-      </div>
+    <!-- ── Criterio a criterio ───────────────────────────────────────────── -->
+    <section class="mt-12" id="criterios">
+      <h2 class="t-apartado">Criterio a criterio</h2>
+      <table class="duelo mt-4" role="table">
+        <thead role="rowgroup">
+          <tr role="row">
+            <th role="columnheader" scope="col"><span class="sr-only">Criterio</span></th>
+            <th role="columnheader" scope="col">{a.name}</th>
+            <th role="columnheader" scope="col">{b.name}</th>
+          </tr>
+        </thead>
+        <tbody role="rowgroup">
+          {
+            c.rows.map((row) => (
+              <tr role="row">
+                <th role="rowheader" scope="row">{row.label}</th>
+                {["a", "b"].map((lado) => (
+                  <td role="cell" class={row.winner === lado ? "gana" : undefined}>
+                    {row.winner === lado && <Check className="w-[1.125rem] h-[1.125rem]" aria-label="Preferimos:" />}
+                    {row[lado]}
+                  </td>
+                ))}
+              </tr>
+            ))
+          }
+        </tbody>
+      </table>
+      {
+        hasWinner && (
+          <p class="text-sm text-ink-500 mt-3">En verde, lo que preferimos en cada criterio.</p>
+        )
+      }
     </section>
-    {
-      hasWinner && (
-        <p class="text-xs text-ink-500 mt-3 flex items-center gap-1.5">
-          <Check className="w-3.5 h-3.5 text-brand-600" /> Marca nuestra
-          preferencia en ese criterio.
-        </p>
-      )
-    }
 
     <!-- ── Pros / contras de cada uno ────────────────────────────────────── -->
-    <section class="grid sm:grid-cols-2 gap-5 mt-10">
+    <section class="mt-14" id="a-favor-y-en-contra">
+      <h2 class="t-apartado">A favor y en contra</h2>
       {
         [a, b].map((ent) => (
-          <div class="card p-6">
-            <p class="eyebrow">{ent.type === "marca" ? "Marca" : "Material"}</p>
-            <h2 class="font-display font-semibold text-ink text-xl mt-1">
-              {ent.name}
-            </h2>
-            <p class="text-sm text-ink-700 mt-1 leading-relaxed">
-              {ent.tagline}
-            </p>
-
-            <div class="mt-5 space-y-4">
-              <div>
-                <p class="text-[0.7rem] font-semibold uppercase tracking-wider text-brand-700 mb-2">
-                  A favor
-                </p>
-                <ul class="space-y-2">
-                  {ent.pros.map((p) => (
-                    <li class="flex gap-2 text-sm text-ink-700">
-                      <Check className="w-4 h-4 text-brand-600 mt-0.5 shrink-0" />
-                      <span>{p}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-              <div>
-                <p class="text-[0.7rem] font-semibold uppercase tracking-wider text-ink-500 mb-2">
-                  En contra
-                </p>
-                <ul class="space-y-2">
-                  {ent.cons.map((con) => (
-                    <li class="flex gap-2 text-sm text-ink-700">
-                      <X className="w-4 h-4 text-red-500 mt-0.5 shrink-0" />
-                      <span>{con}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            </div>
+          <div class="mt-7">
+            <p class="font-semibold text-ink text-lg">{ent.name}</p>
+            <p class="text-ink-700 mt-0.5 mb-5">{ent.tagline}</p>
+            <ProsCons pros={ent.pros} cons={ent.cons} />
           </div>
         ))
       }
@@ -225,24 +162,17 @@ const eligeLabel = (e) =>
     <!-- ── Cuál elegir según tu caso ─────────────────────────────────────── -->
     {
       c.chooseA && c.chooseB && (
-        <section class="mt-10">
-          <h2 class="font-display font-semibold text-ink text-2xl mb-4">
-            Cuál elegir según tu caso
-          </h2>
-          <div class="grid sm:grid-cols-2 gap-4">
+        <section class="mt-14" id="cual-elegir">
+          <h2 class="t-apartado">Cuál elegir según tu caso</h2>
+          <div class="grid sm:grid-cols-2 gap-4 mt-5">
             {[
               [a, c.chooseA],
               [b, c.chooseB],
             ].map(([ent, casos]) => (
-              <div class="rounded-xl border border-line bg-surface p-5">
-                <p class="font-semibold text-ink">{eligeLabel(ent)}</p>
-                <ul class="mt-3 space-y-2">
-                  {casos.map((txt) => (
-                    <li class="flex gap-2 text-sm text-ink-700">
-                      <ArrowRight className="w-4 h-4 text-brand-600 mt-0.5 shrink-0" />
-                      <span>{txt}</span>
-                    </li>
-                  ))}
+              <div class="card p-5">
+                <h3 class="text-ink">{eligeLabel(ent)}</h3>
+                <ul class="mt-3 space-y-2.5 list-disc pl-5 marker:text-brand-400 text-ink-700 leading-snug">
+                  {casos.map((txt) => <li>{txt}</li>)}
                 </ul>
               </div>
             ))}
@@ -252,36 +182,22 @@ const eligeLabel = (e) =>
     }
 
     <!-- ── Veredicto ─────────────────────────────────────────────────────── -->
-    <section class="mt-10 rounded-xl border border-brand-200 bg-brand-50 p-6">
-      <p class="eyebrow !text-brand-700 inline-flex items-center gap-2">
-        <Trophy className="w-4 h-4" /> Veredicto
-      </p>
-      <p class="text-ink-700 mt-2 leading-relaxed">{c.verdict}</p>
+    <section class="aviso mt-14 sm:!p-7" id="veredicto">
+      <h2 class="t-apartado">Veredicto</h2>
+      <p class="mt-2.5 text-[1.0625rem] text-ink leading-relaxed">{c.verdict}</p>
+      {
+        c.cta && (
+          <a href={c.cta.path} class="btn btn-accent mt-5">{c.cta.label} <ArrowRight className="w-4 h-4" aria-hidden="true" /></a>
+        )
+      }
     </section>
-
-    <!-- ── CTA ───────────────────────────────────────────────────────────── -->
-    {
-      c.cta && (
-        <a
-          href={c.cta.path}
-          class="group mt-8 flex items-center justify-between gap-3 rounded-xl border border-line bg-surface p-5 hover:border-brand-300 hover:shadow-md transition-all"
-        >
-          <span class="font-semibold text-ink group-hover:text-brand-700">
-            {c.cta.label}
-          </span>
-          <ArrowRight className="w-5 h-5 text-brand-600 group-hover:translate-x-0.5 transition-transform" />
-        </a>
-      )
-    }
 
     <!-- ── Productos relacionados ────────────────────────────────────────── -->
     {
       related.length > 0 && (
-        <section class="mt-12">
-          <h2 class="font-display font-semibold text-ink text-2xl mb-5">
-            Productos que hemos analizado
-          </h2>
-          <div class="grid gap-6 sm:grid-cols-2">
+        <section class="mt-14" id="productos">
+          <h2 class="t-apartado mb-5">Productos que hemos analizado</h2>
+          <div class="grid gap-4 sm:gap-5 sm:grid-cols-2">
             {related.map((p) => (
               <ProductCard product={p} />
             ))}
@@ -293,28 +209,15 @@ const eligeLabel = (e) =>
     <!-- ── FAQ ───────────────────────────────────────────────────────────── -->
     {
       c.faqs?.length > 0 && (
-        <section class="mt-12">
-          <h2 class="font-display font-semibold text-ink text-2xl mb-5">
-            Preguntas frecuentes
-          </h2>
-          <div class="space-y-3">
-            {c.faqs.map((f) => (
-              <details class="group rounded-xl border border-line bg-surface p-4 open:border-brand-200 transition-colors">
-                <summary class="font-semibold text-ink cursor-pointer list-none flex items-center justify-between gap-3">
-                  {f.q}
-                  <span class="text-brand-600 shrink-0 transition-transform group-open:rotate-45 text-xl leading-none">
-                    +
-                  </span>
-                </summary>
-                <p class="text-ink-700 mt-2 leading-relaxed">{f.a}</p>
-              </details>
-            ))}
-          </div>
-        </section>
+        <div class="mt-14">
+          <FaqList faqs={c.faqs} />
+        </div>
       )
     }
 
-    <div class="mt-12"><TrustBanner /></div>
+    <div class="mt-14"><TrustBanner /></div>
+   </div>
+   <aside class="pt-14"><Toc items={indice} modo="fijo" title="En esta página" /></aside>
   </main>
   <FooterApp />
 </Layout>
