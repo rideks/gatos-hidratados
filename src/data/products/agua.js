@@ -45,14 +45,16 @@ export const aguaProducts = [
     tags: [T.BPA_FREE, T.SILENT, T.LOW_LEVEL_SHUTOFF, T.LED],
     bestFor: "Un solo gato, si quieres programar la fuente y recibir avisos en el móvil.",
     specs: {
-      material: "Plástico sin BPA",
+      material: "Plástico ABS (sin BPA)",
       capacity: "2 L",
-      noise: "≤ 26 dB (dato de PETKIT)",
+      size: "18,5 × 18,5 cm, 16,4 cm de alto",
+      noise: "≤ 25 dB (dato de PETKIT)",
       pump: "Inalámbrica, se apoya en una base con cable USB",
       flow: "3 modos: normal, inteligente y nocturno",
       filter: "Carbón activo + resina + malla antipelo",
-      power: "Cable USB en la base (sin batería)",
-      cats: "1 gato",
+      power: "Cable USB en la base (sin batería, adaptador no incluido)",
+      cats: "1-2 gatos (8-10 días de agua, según PETKIT)",
+      dishwasher: "No, ninguna pieza",
     },
     highlights: {
       pros: [
@@ -61,7 +63,7 @@ export const aguaProducts = [
         "La bomba no lleva cable dentro del agua: se desmonta y se limpia sin enredos",
       ],
       cons: [
-        "Plato de plástico: exige limpieza frecuente frente al acero",
+        "Plato de plástico y nada de lavavajillas: PETKIT pide lavarla a mano",
         "2 L: justa para más de un gato",
         "Algunas funciones dependen de la app",
       ],
@@ -69,12 +71,12 @@ export const aguaProducts = [
     features: [
       "Bomba inalámbrica con tres modos de trabajo",
       "App con aviso de nivel bajo y de cambio de filtro",
-      "Filtro de carbón + resina + malla a prueba de pelo",
+      "Se para sola cuando falta agua, según PETKIT",
     ],
     dynamicReview:
-      "Lo que distingue a la Solo 2 es el móvil: cambias de modo, y la app avisa cuando queda poca agua o toca filtro. Algunas tiendas añaden que registra las visitas a la fuente, pero PETKIT no lo detalla en su página del modelo, así que no la compraríamos por eso; y en ningún caso mide los mililitros que bebe el gato. La bomba se apoya en una base con cable, sin hilos dentro del agua, y eso facilita la limpieza. A cambio, el plato es de plástico y necesita estar enchufada: si se va la luz, el agua deja de circular. Si no vas a usar la app, por menos dinero tienes fuentes de acero con mejor nota.",
+      "Lo que distingue a la Solo 2 es el móvil: cambias de modo, y la app avisa cuando queda poca agua o toca filtro. Ojo con un detalle que algunas tiendas cuentan mal: lo que PETKIT dice que registra son las veces que rellenas el agua, no las que bebe tu gato. La bomba se apoya en una base con cable, sin hilos dentro del agua, y eso facilita la limpieza. A cambio, es de plástico, ninguna pieza va al lavavajillas y necesita estar enchufada: si se va la luz, el agua deja de circular. Si no vas a usar la app, por menos dinero tienes fuentes de acero con mejor nota.",
     datePublished: "2026-08-06",
-    updatedAt: "2026-12-26T00:00:00.000Z",
+    updatedAt: "2026-12-27T00:00:00.000Z",
   }),
 
   P({
@@ -94,10 +96,11 @@ export const aguaProducts = [
     capacity: "2,2 litros",
     color: "Plata",
     amazonUrl: "https://amzn.to/4worP7v",
-    tags: [T.STAINLESS_STEEL, T.SILENT, T.LED, T.LOW_LEVEL_SHUTOFF],
+    tags: [T.STAINLESS_STEEL, T.SILENT, T.LED],
     bestFor: "Quien quiere acero con ventana de nivel para vigilar el agua de un vistazo.",
     specs: {
-      material: "Acero inox. 304",
+      material: "Acero inox. 304 (plato y caño)",
+      steel: "Plato y caño; el depósito no se detalla",
       capacity: "2,2 L / 74 oz",
       noise: "< 25 dB",
       pump: "Sumergible USB con luz LED",
@@ -114,7 +117,7 @@ export const aguaProducts = [
       ],
       cons: [
         "2,2 L se queda algo justo para varios gatos",
-        "El filtro es específico (búscalo por «GIOTOHUN filtro»)",
+        "El filtro es de la marca y hay que cambiarlo cada 2-4 semanas",
         "Funciona con cable, no con batería",
       ],
     },
@@ -124,9 +127,9 @@ export const aguaProducts = [
       "Filtro de algodón + resina de intercambio iónico + carbón activo, más esponja",
     ],
     dynamicReview:
-      "Su mejor detalle es la ventana de nivel: ves cuánta agua queda sin levantar la tapa y rellenas antes de que la bomba trabaje en seco, que es cuando empieza el zumbido. El plato es de acero 304 y el fabricante declara menos de 25 dB. Con 2,2 L da para un gato con margen, aunque el agua conviene renovarla cada uno o dos días. El filtro es propio de la marca: antes de comprarla, mira que haya recambio disponible.",
+      "Su mejor detalle es la ventana de nivel: ves cuánta agua queda sin levantar la tapa y rellenas antes de que la bomba trabaje en seco, que es cuando empieza el zumbido. El plato y el caño son de acero 304; del depósito, el anuncio no dice el material. El fabricante declara menos de 25 dB. Con 2,2 L da para un gato con margen, aunque el agua conviene renovarla cada uno o dos días. El filtro es propio de la marca: antes de comprarla, mira que haya recambio disponible.",
     datePublished: "2026-08-11",
-    updatedAt: "2026-12-26T00:00:00.000Z",
+    updatedAt: "2026-12-27T00:00:00.000Z",
   }),
   P({
     id: "feelneedy-acero-28l",
@@ -155,7 +158,8 @@ export const aguaProducts = [
       flow: "2 diseños: flor / chorro suave",
       filter: "4 capas: carbón + resina + tela no tejida + esponja",
       power: "Cable USB 5V",
-      cats: "1-2 gatos (autonomía ~10 días)",
+      cats: "1-2 gatos (10 días de agua con uno, según la marca)",
+      dishwasher: "Sí, según la marca",
     },
     highlights: {
       pros: [
@@ -175,16 +179,16 @@ export const aguaProducts = [
       "Filtración de 4 capas con ventana de nivel y LED azul",
     ],
     dynamicReview:
-      "Cumple en lo básico: acero apto para lavavajillas, menos de 25 dB declarados y dos formas de caer el agua (flor o chorro suave), útil si tu gato le hace ascos a una de ellas. La ventana iluminada deja ver el nivel. Antes de comprarla, mira la versión W22X, que ya la sustituye: usa el mismo filtro y declara menos ruido. Esta solo compensa si la encuentras claramente más barata.",
+      "Cumple en lo básico: acero apto para lavavajillas, menos de 25 dB declarados y dos formas de caer el agua (flor o chorro suave), útil si tu gato le hace ascos a una de ellas. La ventana iluminada deja ver el nivel. Antes de comprarla, mira la versión W22X, que ya la sustituye y usa el mismo filtro. No la elijas por el ruido: la W22X anuncia menos de 20 dB, pero en su web de Estados Unidos la marca da esa misma cifra para esta. Quédate con la que encuentres más barata.",
     newerModel: {
       name: "FEELNEEDY 2,8 L (modelo W22X)",
       slug: "feelneedy-acero-inoxidable-28l-w22x",
       asin: "B0GCZV4SFZ",
       price: "23,99",
-      note: "versión más reciente y aún más silenciosa (por debajo de 20 dB)",
+      note: "versión más reciente, con el mismo filtro y menos de 20 dB declarados",
     },
     datePublished: "2026-08-11",
-    updatedAt: "2026-12-26T00:00:00.000Z",
+    updatedAt: "2026-12-27T00:00:00.000Z",
   }),
   P({
     id: "feelneedy-sin-cable-32l",
@@ -207,43 +211,50 @@ export const aguaProducts = [
     tags: [T.WIRELESS, T.BATTERY, T.MOTION_SENSOR, T.STAINLESS_STEEL, T.DISHWASHER_SAFE, T.LARGE_CAPACITY],
     bestFor: "Sin cable, con sensor y acero; ideal para colocarla libre y ver el filtro sin desmontar.",
     specs: {
-      material: "Acero inox.",
+      material: "Acero inox. 304",
+      steel: "Toda la estructura, según la marca",
       capacity: "3,2 L",
       size: "21,8 × 21,5 cm, 17 cm de alto",
-      noise: "Silenciosa",
+      noise: "La marca no da los decibelios",
       pump: "Inalámbrica (batería 4000 mAh, ~45 días)",
-      flow: "3 modos: sensor / temporizador / continuo",
+      flow: "Con batería: sensor (20 s) o temporizador (20 s cada 15 min). Continuo, solo enchufada",
       filter: "Multicapa: carbón + resina + tela + esponja",
       power: "Batería recargable + enchufable",
-      cats: "1-2 gatos (autonomía ~10 días)",
+      cats: "1-2 gatos (10 días de agua con uno, según la marca)",
+      dishwasher: "Sí, las piezas desmontables",
     },
     highlights: {
       pros: [
-        "Sin cable con batería de 4000 mAh (~6 semanas) y opción de uso enchufada",
+        "Batería de 4000 mAh que se saca y se carga aparte (~6 semanas, según la marca); también funciona enchufada",
         "Acero inoxidable apto para lavavajillas",
-        "Filtro transparente para ver cuándo cambiarlo + 3 modos (sensor/temporizador/continuo)",
+        "Filtro transparente para ver cuándo cambiarlo sin desmontar nada",
+        "300 ml en la bandeja: queda agua a mano aunque no haya corriente ni batería",
       ],
       cons: [
-        "Hay que recordar recargar la batería",
+        "Con batería, el agua sale a ratos: el flujo continuo solo va enchufada",
+        "La marca no dice cuántos decibelios hace",
         "Precio más alto que una fuente con cable",
         "Cambio de filtro cada 2 semanas",
       ],
     },
     features: [
       "Batería recargable de 4000 mAh (~45 días) y uso también enchufada",
-      "Sensor de movimiento, temporizador (20 s/15 min) y flujo continuo",
+      "Sensor de movimiento y temporizador (20 s cada 15 min); flujo continuo solo enchufada",
       "Filtro transparente para ver su estado sin desmontar",
     ],
     dynamicReview:
-      "Es la sin cable con mejor relación entre lo que ofrece y lo que cuesta: acero, 3,2 L y una batería de 4000 mAh que el fabricante cifra en unos 45 días (con el agua siempre en marcha, cuenta con bastante menos). También funciona enchufada. El detalle que más se agradece es el filtro a la vista: sabes cuándo cambiarlo sin desmontar nada. A cambio, pide recambio cada dos semanas, así que calcula ese gasto antes de decidirte.",
+      "Es la sin cable con mejor relación entre lo que ofrece y lo que cuesta: acero, 3,2 L y una batería de 4000 mAh que el fabricante cifra en unos 45 días. Esa cifra tiene letra pequeña: con batería el agua no corre todo el rato, sale unos 20 segundos cuando el gato se acerca o cada cuarto de hora. Si el tuyo solo bebe de un chorro constante, tendrás que enchufarla. El detalle que más se agradece es el filtro a la vista: sabes cuándo cambiarlo sin desmontar nada. A cambio, pide recambio cada dos semanas, así que calcula ese gasto antes de decidirte.",
     newerModel: {
       name: "FEELNEEDY 3,2 L sin cable con 6 filtros",
       asin: "",
       price: "50,53",
       note: "la misma fuente, pero con 6 filtros incluidos",
     },
+    // Respuesta a «¿Con batería echa agua todo el rato?» (productFaqs.js)
+    conBateria:
+      "No. Con batería tienes dos opciones: que salga unos 20 segundos cuando el gato se acerca, o 20 segundos cada cuarto de hora. El chorro continuo solo funciona enchufada, según la marca.",
     datePublished: "2026-08-11",
-    updatedAt: "2026-12-26T00:00:00.000Z",
+    updatedAt: "2026-12-27T00:00:00.000Z",
   }),
   P({
     id: "nenozi-plastico-22l",
@@ -262,7 +273,7 @@ export const aguaProducts = [
     capacity: "2,2 litros",
     color: "Negro",
     amazonUrl: "https://amzn.to/4bPxOL6",
-    tags: [T.SILENT, T.LED, T.LOW_LEVEL_SHUTOFF],
+    tags: [T.SILENT, T.LED],
     bestFor: "Comprobar si tu gato adopta una fuente gastando lo mínimo.",
     specs: {
       material: "Plástico",
@@ -294,7 +305,7 @@ export const aguaProducts = [
     dynamicReview:
       "Sirve para responder una pregunta: ¿usará mi gato una fuente? Gastas poco, tienes dos formas de caudal para probar y el fabricante declara 20 dB o menos, la cifra más baja de nuestro catálogo (y también la más difícil de creer sin medirla). Es de plástico: lávala a menudo con esponja suave y, cuando se raye, cámbiala. Si tu gato la adopta, el siguiente paso lógico es una de acero.",
     datePublished: "2026-08-11",
-    updatedAt: "2026-12-26T00:00:00.000Z",
+    updatedAt: "2026-12-27T00:00:00.000Z",
   }),
 
   // ── NUEVAS (2ª tanda, datos reales Amazon.es) ──────────────────────────────
@@ -345,7 +356,7 @@ export const aguaProducts = [
     dynamicReview:
       "No es una fuente, sino un dispensador por gravedad: la botella rellena el plato según baja el nivel. Eso significa cero ruido, cables y recambios, y también agua quieta y sin filtrar. Encaja con un gato que ya bebe bien de su cuenco. Que quepan 3,8 L no quiere decir que duren limpios: vacíalo y lávalo cada uno o dos días, igual que harías con un cuenco. Y si te vas de casa, que alguien pase a verlo a diario; ningún depósito sustituye esa visita.",
     datePublished: "2026-08-11",
-    updatedAt: "2026-12-26T00:00:00.000Z",
+    updatedAt: "2026-12-27T00:00:00.000Z",
   }),
   P({
     id: "giotohun-plastico-2l",
@@ -363,12 +374,12 @@ export const aguaProducts = [
     capacity: "2 litros",
     color: "Negro",
     amazonUrl: "https://amzn.to/4htIzq2",
-    tags: [T.LED, T.LOW_LEVEL_SHUTOFF],
-    bestFor: "Probar una fuente barata que al menos tiene dos años de garantía en la bomba.",
+    tags: [T.LED],
+    bestFor: "Probar una fuente barata en el salón o la cocina, con dos formas de caer el agua.",
     specs: {
       material: "Plástico ABS",
       capacity: "2 L / 64 oz",
-      noise: "≤ 40 dB",
+      noise: "≤ 40 dB (en otros países, la marca da 35 o 30)",
       pump: "1,5 W (~1 kWh/mes)",
       flow: "2 modos (grifo / fuente)",
       filter: "Triple: carbón + algodón + esponja",
@@ -379,23 +390,23 @@ export const aguaProducts = [
       pros: [
         "Muy barata, y la marca vende su propio recambio (formato H1)",
         "Dos modos de flujo (grifo y fuente) y luz LED de nivel",
-        "Garantía de 2 años en la bomba (poco habitual a este precio)",
+        "Gasta poco: la bomba es de 1,5 W",
       ],
       cons: [
         "Plástico ABS: se raya con el uso y pide más limpieza que el acero",
-        "Datos de ruido que no cuadran: la ficha dice hasta 40 dB y una imagen del anuncio, 30",
+        "Datos de ruido que no cuadran: 40 dB en la ficha española, 35 o 30 en otras de la marca",
         "El filtro hay que reponerlo cada 2-4 semanas",
       ],
     },
     features: [
       "2 L con dos modos de flujo (grifo y fuente) y LED de nivel",
-      "Bomba de bajo consumo (1,5 W) con 2 años de garantía",
+      "Bomba de bajo consumo (1,5 W)",
       "Triple filtración: carbón activo + algodón + esponja",
     ],
     dynamicReview:
-      "Es la opción de compra fácil: barata, con dos caudales y dos años de garantía en la bomba, algo poco habitual a este nivel de precio. Tiene dos pegas claras. Es de plástico, con la limpieza extra que eso supone, y con el ruido no hay de quién fiarse: la ficha declara hasta 40 dB y una imagen del mismo anuncio promete 30. Nosotros nos quedamos con el dato malo, así que no la pondríamos en un dormitorio. Para el salón o la cocina, y para salir de dudas con un gato que nunca ha tenido fuente, cumple.",
+      "Es la opción de compra fácil: barata, con dos caudales y recambio propio. Tiene dos pegas claras. Es de plástico, con la limpieza extra que eso supone, y con el ruido no hay de quién fiarse: la ficha española declara hasta 40 dB y otras de la misma marca dicen 35 o 30. Nosotros nos quedamos con el dato malo, así que no la pondríamos en un dormitorio. Tampoco la elegiríamos por los dos años de garantía que anuncia: en España, la ley ya te da tres en cualquier producto nuevo. Para el salón o la cocina, y para salir de dudas con un gato que nunca ha tenido fuente, cumple.",
     datePublished: "2026-08-11",
-    updatedAt: "2026-12-26T00:00:00.000Z",
+    updatedAt: "2026-12-27T00:00:00.000Z",
   }),
   P({
     id: "apauk-acero-32l",
@@ -416,7 +427,7 @@ export const aguaProducts = [
     color: "Plateado",
     amazonUrl: "https://amzn.to/4qemC0i",
     tags: [T.STAINLESS_STEEL, T.SILENT, T.DISHWASHER_SAFE, T.LED, T.LARGE_CAPACITY],
-    bestFor: "Acero 3,2 L a buen precio, con recambios garantizados en la UE 2 años.",
+    bestFor: "Dos gatos con un enchufe cerca: 3,2 L de acero, también en el depósito, a buen precio.",
     specs: {
       material: "Acero inox. 304 en depósito y tapa",
       steel: "Depósito y tapa",
@@ -428,28 +439,29 @@ export const aguaProducts = [
       filter: "Carbón activo + esponja",
       power: "Cable USB",
       cats: "2 gatos o más",
+      dishwasher: "Solo las piezas de acero",
     },
     highlights: {
       pros: [
-        "Acero inoxidable 304 sin BPA y componentes aptos para lavavajillas",
+        "Acero inoxidable 304 en el depósito y la tapa, y esas piezas van al lavavajillas",
         "3,2 L de capacidad con ventana de nivel y luz LED azul",
-        "Bomba silenciosa (< 25 dB) y 2 años de disponibilidad de recambios en la UE",
+        "Menos de 25 dB, según el fabricante",
       ],
       cons: [
         "El filtro es específico: compra recambios de la marca",
-        "Con 3,2 L, la limpieza a fondo lleva algo más de tiempo",
+        "Las piezas de plástico, a mano: no van al lavavajillas",
         "Funciona con cable, no con batería",
       ],
     },
     features: [
       "Acero inoxidable 304 con ventana de nivel y LED azul",
       "3,2 L de gran capacidad para varias mascotas",
-      "Filtro de carbón activo + esponjas; recambios en la UE 2 años",
+      "Filtro de carbón activo + esponjas",
     ],
     dynamicReview:
-      "Ofrece 3,2 L de acero 304 por un precio parecido al de otras con un litro menos, y eso la convierte en nuestra primera opción con cable para dos gatos. Es de las pocas cuyo anuncio detalla que son de acero tanto el depósito como la tapa. Lleva ventana de nivel y declara menos de 25 dB. Lo que la separa de otras marcas poco conocidas es el compromiso de tener recambios en la UE durante dos años: en una fuente que depende de un filtro propio, ese dato pesa más que cualquier luz LED.",
+      "Ofrece 3,2 L de acero 304 por un precio parecido al de otras con un litro menos, y eso la convierte en nuestra primera opción con cable para dos gatos. Es de las pocas cuyo anuncio detalla que son de acero tanto el depósito como la tapa, y esas piezas van al lavavajillas; las de plástico, no. Lleva ventana de nivel y declara menos de 25 dB. Como en cualquier marca poco conocida, la duda es si dentro de unos años seguirás encontrando su filtro: si te convence, compra un pack de reserva.",
     datePublished: "2026-08-11",
-    updatedAt: "2026-12-26T00:00:00.000Z",
+    updatedAt: "2026-12-27T00:00:00.000Z",
   }),
   P({
     id: "balimopet-acero-26l",
@@ -467,13 +479,13 @@ export const aguaProducts = [
     capacity: "2,6 litros",
     color: "Plata",
     amazonUrl: "https://amzn.to/3S98qt6",
-    tags: [T.STAINLESS_STEEL, T.BPA_FREE, T.SILENT, T.LED, T.LOW_LEVEL_SHUTOFF],
+    tags: [T.STAINLESS_STEEL, T.BPA_FREE, T.SILENT, T.LED],
     bestFor: "Acero 304 a precio contenido, con caño tipo grifo y bandeja de emergencia por si se va la luz.",
     specs: {
       material: "Bandeja de acero inox. 304, depósito de plástico",
       capacity: "2,6 L (~6-8 días)",
       noise: "< 25 dB",
-      pump: "Sumergible con corte por nivel bajo",
+      pump: "Sumergible, con luz LED",
       flow: "Caño estilo grifo, circulación 24 h",
       filter: "Cuádruple: algodón + resina + carbón activo",
       power: "Cable USB (requiere adaptador, no incluido)",
@@ -500,7 +512,7 @@ export const aguaProducts = [
     dynamicReview:
       "La elegiríamos para un gato de los que piden que abras el grifo: el agua cae por un caño, no por una cúpula. Suma una bandeja con 150 ml de reserva por si se va la luz y una ventana de nivel. Fíjate en dos cosas: solo la bandeja es de acero (el depósito es de plástico) y el adaptador de corriente no viene en la caja. Es un modelo reciente, así que todavía no se sabe cómo envejece la bomba.",
     datePublished: "2026-08-13",
-    updatedAt: "2026-12-26T00:00:00.000Z",
+    updatedAt: "2026-12-27T00:00:00.000Z",
   }),
   P({
     id: "pawpoll-plastico-22l",
@@ -519,7 +531,7 @@ export const aguaProducts = [
     capacity: "2,2 litros",
     color: "Negro",
     amazonUrl: "https://amzn.to/4qen1jk",
-    tags: [T.SILENT, T.LED, T.LOW_LEVEL_SHUTOFF],
+    tags: [T.SILENT, T.LED],
     bestFor: "Plástico económico y silencioso (≤ 25 dB), con reserva de agua de emergencia.",
     specs: {
       material: "Plástico PP",
@@ -552,7 +564,7 @@ export const aguaProducts = [
     dynamicReview:
       "Entre las baratas de plástico tiene un punto a favor poco común: si se va la luz, quedan 150 ml accesibles en el plato. Declara 25 dB o menos y permite elegir entre chorro y fuente. El resto es lo esperable en esta gama: superficie que se raya, filtro cada pocas semanas y una vida útil más corta que la del acero. Si dudas entre esta y la Nenozi, la reserva de agua es el desempate.",
     datePublished: "2026-08-11",
-    updatedAt: "2026-12-26T00:00:00.000Z",
+    updatedAt: "2026-12-27T00:00:00.000Z",
   }),
   P({
     id: "feelneedy-sin-cable-4l",
@@ -576,12 +588,12 @@ export const aguaProducts = [
     specs: {
       material: "ABS + cuenco de acero 304",
       capacity: "4 L (+210 ml cuenco)",
-      noise: "< 35 dB",
+      noise: "< 35 dB (la web de la marca dice 25)",
       pump: "Inalámbrica (batería 4000 mAh, ~45 días)",
-      flow: "3 modos: sensor / temporizador / continuo",
+      flow: "Con batería: sensor o temporizador (15 s cada 15 min). Continuo, solo enchufada",
       filter: "5 capas (carbón de coco + resina + esponja)",
       power: "Batería recargable USB-C + enchufable",
-      cats: "1-3 gatos (7-10 días)",
+      cats: "1-3 gatos (7-10 días de agua con uno, según la marca)",
     },
     highlights: {
       pros: [
@@ -591,7 +603,8 @@ export const aguaProducts = [
       ],
       cons: [
         "Cuerpo de ABS (solo el cuenco es de acero)",
-        "< 35 dB: no llega al silencio de las de < 25 dB",
+        "Con batería, el agua sale a ratos: el flujo continuo solo va enchufada",
+        "Datos de ruido que no cuadran: 35 dB en Amazon, 25 en la web de la marca",
         "Hay que recargar la batería y no mojar la electrónica",
       ],
     },
@@ -601,9 +614,12 @@ export const aguaProducts = [
       "Filtración de 5 capas con aviso de cambio de filtro",
     ],
     dynamicReview:
-      "Tiene sentido con dos o tres gatos y sin un enchufe cerca: 4 L, cuenco de acero ancho, sensor de movimiento y avisos de batería y de filtro. No es una fuente de acero, porque el cuerpo es de ABS, y declara hasta 35 dB, más que las pequeñas. Usa los 4 L como margen para rellenar menos, no como permiso para irte varios días: el agua hay que renovarla igual y alguien tiene que ver a los gatos a diario.",
+      "Tiene sentido con dos o tres gatos y sin un enchufe cerca: 4 L, cuenco de acero ancho, sensor de movimiento y avisos de batería y de filtro. No es una fuente de acero, porque el depósito es de plástico, y declara hasta 35 dB, más que las pequeñas. Con batería el agua sale a ratos, cuando el gato se acerca o unos segundos cada cuarto de hora; para verla correr sin parar hay que enchufarla. Usa los 4 L como margen para rellenar menos, no como permiso para irte varios días: el agua hay que renovarla igual y alguien tiene que ver a los gatos a diario.",
+    // Respuesta a «¿Con batería echa agua todo el rato?» (productFaqs.js)
+    conBateria:
+      "No. Con batería sale cuando el gato se acerca o 15 segundos cada cuarto de hora. El chorro continuo pide tenerla enchufada, según el anuncio de la marca.",
     datePublished: "2026-08-11",
-    updatedAt: "2026-12-26T00:00:00.000Z",
+    updatedAt: "2026-12-27T00:00:00.000Z",
   }),
   P({
     id: "petkit-eversweet-max-2",
@@ -618,45 +634,50 @@ export const aguaProducts = [
     asin: "B0FJFDPZ6X",
     rating: "4.2",
     reviews: "246",
-    material: "Bandeja de acero inox. 304 + cuerpo PPO resistente al calor",
+    material: "Bandeja de acero inox. 304 + depósito de plástico",
     capacity: "3 litros",
     color: "Plata / acero",
     amazonUrl: "https://amzn.to/4gjRoAG",
     tags: [T.WIRELESS, T.BATTERY, T.MOTION_SENSOR, T.STAINLESS_STEEL, T.DISHWASHER_SAFE, T.SILENT, T.LARGE_CAPACITY],
     bestFor: "Varios gatos y sin enchufe cerca, si además quieres saber cada cuánto se acercan a beber.",
     specs: {
-      material: "Bandeja acero inox. 304 + PPO (hasta 100 °C)",
-      capacity: "3 L (varios gatos)",
-      noise: "< 25 dB (PETKIT da 26 dB en otras webs)",
+      material: "Bandeja de acero inox. 304 + depósito de plástico (ABS y PPO)",
+      capacity: "3 L",
+      size: "26,5 × 17,1 cm, 19,1 cm de alto",
+      noise: "≤ 26 dB (dato de PETKIT)",
       pump: "Inalámbrica, batería 5000 mAh (hasta ~83 días)",
-      flow: "3 modos + modo sensor (se activa a menos de 10 cm)",
+      flow: "Enchufada: continuo, a intervalos o sensor (a menos de 10 cm). Con batería: 25 s de agua cada hora, ajustable en la app",
       filter: "Algodón de alta densidad + carbón activo sinterizado",
       power: "Batería recargable USB (adaptador no incluido)",
       cats: "Varios gatos",
+      dishwasher: "Bandeja, tapa, depósito, tubo y portafiltros",
     },
     highlights: {
       pros: [
-        "3 L y batería de larga duración (hasta ~83 días): muchísima autonomía sin cables",
+        "3 L y la batería más larga de las que hemos analizado: hasta 83 días con el ajuste de fábrica",
         "App para programar los modos y ver con qué frecuencia y durante cuánto tiempo beben (no los mililitros)",
-        "Bandeja de acero inoxidable 304 y cuerpo PPO resistente al calor, apto para lavavajillas",
-        "Modo sensor que activa el flujo solo cuando el gato se acerca y ahorra batería",
+        "Van al lavavajillas la bandeja de acero, la tapa, el depósito, el tubo y el portafiltros",
+        "Modo sensor: el agua sale cuando el gato se pone a menos de 10 cm",
       ],
       cons: [
         "Precio alto: es de las fuentes más caras del catálogo",
-        "Solo la bandeja va al lavavajillas; bomba, base, módulo y filtro no",
-        "Depende de la app y de recargar la batería periódicamente",
+        "Con batería, de fábrica echa agua 25 segundos cada hora; el flujo continuo solo va enchufada",
+        "La app va por Bluetooth: para consultarla fuera de casa hace falta un comedero o un arenero PETKIT compatible",
         "Con varios gatos, no consta que la app distinga cuál ha bebido",
       ],
     },
     features: [
       "Bomba inalámbrica con batería de 5000 mAh (hasta ~83 días de uso)",
       "Control por app: modos de flujo, modo sensor y registro de visitas",
-      "Bandeja de acero inoxidable 304 y cuerpo PPO resistente al calor",
+      "Bandeja de acero inoxidable 304 y depósito de plástico resistente al calor",
     ],
     dynamicReview:
-      "Es la fuente con mejor nota de nuestro catálogo y también la más cara. Pagas por tres cosas: 3 L, una batería que PETKIT cifra en hasta 83 días y una app que registra cada cuánto beben tus gatos y durante cuánto tiempo. Ese registro sirve para detectar un cambio de costumbres, pero conviene saber qué no hace: no mide los mililitros y no hemos encontrado que distinga a un gato de otro. La bandeja es de acero 304 y va al lavavajillas; la bomba, la base y el filtro, no. Si no necesitas ni la app ni la batería larga, la FEELNEEDY sin cable de 3,2 L cubre lo básico por mucho menos.",
+      "Es la fuente con mejor nota de nuestro catálogo y también la más cara. Pagas por tres cosas: 3 L, una batería que PETKIT cifra en hasta 83 días y una app que registra cada cuánto beben tus gatos y durante cuánto tiempo. Los 83 días tienen letra pequeña: según el manual, con batería echa agua 25 segundos cada hora, y si la programas para que corra más, duran menos. La app sirve para detectar un cambio de costumbres, pero no mide los mililitros y no hemos encontrado que distinga a un gato de otro. Para lavarla es cómoda: casi todo lo que toca el agua va al lavavajillas, menos la bomba y el filtro. Si no necesitas ni la app ni la batería larga, la FEELNEEDY sin cable de 3,2 L cubre lo básico por mucho menos.",
+    // Respuesta a «¿Con batería echa agua todo el rato?» (productFaqs.js)
+    conBateria:
+      "No. El manual lo deja claro: desenchufada echa agua 25 segundos y para una hora. Puedes acortar esa pausa en la app, a cambio de cargarla antes. El flujo continuo solo funciona enchufada.",
     datePublished: "2026-08-13",
-    updatedAt: "2026-12-26T00:00:00.000Z",
+    updatedAt: "2026-12-27T00:00:00.000Z",
   }),
   P({
     id: "filtros-petkit-30",
@@ -679,11 +700,11 @@ export const aguaProducts = [
     fitsSlugs: ["petkit-eversweet-solo-2"],
     exactOnly: true,
     tags: [T.REPLACEMENT_FILTER, T.ACTIVATED_CARBON],
-    bestFor: "Fuentes PETKIT Eversweet 2.0/3.0 y CYBERTAIL (la Solo 1.0 antigua necesita la bandeja).",
+    bestFor: "El recambio de la PETKIT Eversweet Solo 2, la Solo SE y la 3 Pro. No sirve para las Max.",
     specs: {
       material: "4 capas: doble algodón + carbón de coco + resina de intercambio iónico (purolita)",
       capacity: "5 filtros",
-      filter: "Compatible con Eversweet 2.0/3.0 y CYBERTAIL",
+      filter: "Eversweet Solo 2, Solo SE y 3 Pro (también 2, 2S, 3 y CYBERTAIL)",
       cats: "Cada 30 días en modo normal, cada 60 en modo inteligente",
     },
     highlights: {
@@ -693,20 +714,20 @@ export const aguaProducts = [
         "Recambio oficial: encaja sin holguras",
       ],
       cons: [
-        "Solo para fuentes PETKIT compatibles (Eversweet 2.0/3.0 y CYBERTAIL)",
-        "La Solo 1.0 antigua necesita además la bandeja adaptadora",
+        "No sirve para las Eversweet Max y Max 2, que usan otro cartucho",
+        "La primera Eversweet (1.0) necesita además la bandeja adaptadora",
         "El carbón no se lava para reutilizar una vez saturado",
       ],
     },
     features: [
       "Unidad de filtro PETKIT 3.0 con material de purolita (más filtración)",
       "Cuatro capas: doble algodón, carbón de cáscara de coco y resina de intercambio iónico",
-      "Cambio cada 3 meses en modo SMART o cada mes en modo NORMAL",
+      "Cambio cada 60 días en modo inteligente o cada 30 en modo normal",
     ],
     dynamicReview:
-      "Es el filtro de casi toda la gama Eversweet, salvo la Max, que usa otro distinto: ese es el error de compra que hay que evitar. Si tienes una Solo 1.0 antigua, necesitas además la bandeja adaptadora. PETKIT recomienda cambiarlo cada 30 días en modo normal y cada 60 en modo inteligente, porque el agua circula menos horas; así, el pack de cinco da para entre cinco y diez meses.",
+      "Es el filtro de casi toda la gama Eversweet, incluida la Solo 2. La excepción son las Max, que usan otro distinto: ese es el error de compra que hay que evitar. Sobre cada cuánto cambiarlo, PETKIT da dos respuestas en la misma página: cada 30 días en modo normal y 60 en modo inteligente, o cada dos a cuatro semanas. Con un gato y la bomba parando a ratos puedes apurar; con varios, quédate con el plazo corto. Antes de montarlo, déjalo al menos diez minutos en agua limpia.",
     datePublished: "2026-08-15",
-    updatedAt: "2026-12-26T00:00:00.000Z",
+    updatedAt: "2026-12-27T00:00:00.000Z",
   }),
 
 
@@ -764,7 +785,7 @@ export const aguaProducts = [
     dynamicReview:
       "Trae las dos piezas que gasta la GIOTOHUN de acero: el filtro con carbón y resina, y la esponja que frena el pelo antes de la bomba. La esponja se enjuaga y aguanta varios cambios de filtro, así que no tires las dos a la vez. Empieza por el pack de 6+6; el de 12+12 solo compensa cuando ya sabes que tu gato usa la fuente.",
     datePublished: "2026-08-15",
-    updatedAt: "2026-12-26T00:00:00.000Z",
+    updatedAt: "2026-12-27T00:00:00.000Z",
   }),
   P({
     id: "filtros-feelneedy-w22",
@@ -813,7 +834,7 @@ export const aguaProducts = [
     dynamicReview:
       "FEELNEEDY tiene tres filtros distintos y no son intercambiables. Este es el de la fuente de acero de 2,8 L, en sus dos versiones (FN-W22 y W22X); no entra en las sin cable. Combina algodón para el pelo, carbón de coco para olores y sabor a cloro, y resina que reduce parte de la cal. Trae seis esponjas para la bomba, que duran más que el filtro si las enjuagas.",
     datePublished: "2026-08-15",
-    updatedAt: "2026-12-26T00:00:00.000Z",
+    updatedAt: "2026-12-27T00:00:00.000Z",
   }),
 
 
@@ -869,7 +890,7 @@ export const aguaProducts = [
     dynamicReview:
       "El de la FEELNEEDY sin cable de 3,2 L, referencia FN-W17; ni el de la fuente de 2,8 L ni el de la de 4 L encajan aquí. Esta fuente tiene el filtro a la vista, así que no hace falta que te guíes por el calendario: cuando el algodón se vea marrón o con pelo apelmazado, toca cambio. Enjuágalo antes de ponerlo para que no suelte polvo de carbón.",
     datePublished: "2026-08-15",
-    updatedAt: "2026-12-26T00:00:00.000Z",
+    updatedAt: "2026-12-27T00:00:00.000Z",
   }),
 
 
@@ -925,7 +946,7 @@ export const aguaProducts = [
     dynamicReview:
       "El de la FEELNEEDY grande, la de 4 L (YPD-C004). Se diferencia de los otros de la marca en que lleva dos esponjas, una antes del filtro y otra en la bomba, algo que se nota con varios gatos y mucho pelo. Con dos o tres gatos, cuenta con cambiarlo cada dos semanas: el pack de 6 te durará unos tres meses y el de 10, cinco.",
     datePublished: "2026-08-15",
-    updatedAt: "2026-12-26T00:00:00.000Z",
+    updatedAt: "2026-12-27T00:00:00.000Z",
   }),
 
 
@@ -975,7 +996,7 @@ export const aguaProducts = [
     dynamicReview:
       "Antes de comprar la fuente Nenozi, mira lo que cuesta este pack: es un aparato muy barato y sus recambios de un año pueden superar lo que pagaste por él. Trae seis filtros y seis esponjas. Enjuágalos de tres a cinco minutos antes del primer uso, porque sueltan polvo de carbón. Si aún estás probando si tu gato usa la fuente, espera a gastar el filtro que suele traer de serie.",
     datePublished: "2026-08-15",
-    updatedAt: "2026-12-26T00:00:00.000Z",
+    updatedAt: "2026-12-27T00:00:00.000Z",
   }),
 
 
@@ -1030,7 +1051,7 @@ export const aguaProducts = [
     dynamicReview:
       "GIOTOHUN vende dos filtros que se confunden con facilidad: este, el H1, es para la fuente de plástico de 2 L (y la de 3,2 L), no para la de acero con ventana. La marca recomienda cambiarlo cada dos semanas, más a menudo que otras, así que un pack de seis dura unos tres meses. Tenlo en cuenta al comparar precios. Enjuágalo unos minutos antes de ponerlo.",
     datePublished: "2026-08-15",
-    updatedAt: "2026-12-26T00:00:00.000Z",
+    updatedAt: "2026-12-27T00:00:00.000Z",
   }),
 
 
@@ -1080,7 +1101,7 @@ export const aguaProducts = [
     dynamicReview:
       "Trae ocho filtros en lugar de los seis habituales, de modo que con un gato te basta con dos packs al año. Encaja solo en la APAUK de 3,2 L (referencia APFSS-3201). Cada pieza viene en su bolsa, y eso permite guardar el resto sin que coja olor ni humedad. Las ocho esponjas te sobrarán: se enjuagan y duran más que el filtro.",
     datePublished: "2026-08-15",
-    updatedAt: "2026-12-26T00:00:00.000Z",
+    updatedAt: "2026-12-27T00:00:00.000Z",
   }),
 
 
@@ -1130,7 +1151,7 @@ export const aguaProducts = [
     dynamicReview:
       "La propia marca advierte de que los filtros de otras fuentes no encajan en la suya, así que aquí no hay atajo barato. El pack trae seis filtros y seis espumas; el filtro se cambia cada dos o cuatro semanas y la espuma aguanta uno o dos meses. Es una marca reciente: si la fuente te convence, compra un pack de reserva por si más adelante cuesta encontrarlo.",
     datePublished: "2026-08-15",
-    updatedAt: "2026-12-26T00:00:00.000Z",
+    updatedAt: "2026-12-27T00:00:00.000Z",
   }),
 
 
@@ -1184,7 +1205,7 @@ export const aguaProducts = [
     dynamicReview:
       "El único que encaja en las PawPoll de 2,2 L. El paquete pequeño cubre entre tres y seis meses, según lo que tardes en cambiarlo, y suele costar casi lo mismo que la fuente: es el gasto real de estos modelos económicos. Déjalo en remojo antes de montarlo. Si el agua empieza a oler o el chorro pierde fuerza antes de tiempo, no esperes a la fecha.",
     datePublished: "2026-08-15",
-    updatedAt: "2026-12-26T00:00:00.000Z",
+    updatedAt: "2026-12-27T00:00:00.000Z",
   }),
 
 
@@ -1207,33 +1228,33 @@ export const aguaProducts = [
     fitsSlugs: ["petkit-eversweet-max-2-3l"],
     exactOnly: true, // la Max 2 usa ESTE (no el 3.0)
     tags: [T.REPLACEMENT_FILTER, T.ACTIVATED_CARBON],
-    bestFor: "El recambio específico de la PETKIT Eversweet MAX (no compatible con otras PETKIT).",
+    bestFor: "El recambio de las PETKIT Eversweet Max y Max 2, las sin cable. No sirve para otras PETKIT.",
     specs: {
       material: "Algodón de alta densidad + carbón activo sinterizado",
       capacity: "5 filtros",
-      filter: "Unidad RECT, solo para la Eversweet MAX inalámbrica",
+      filter: "Eversweet Max y Max 2 (cartucho RECT)",
       cats: "Cada 2-4 semanas (aviso por app)",
     },
     highlights: {
       pros: [
-        "Recambio específico de la Eversweet MAX: encaje exacto",
+        "Recambio oficial de las Eversweet Max y Max 2",
         "Carbón activo sinterizado que adsorbe cloro y olores para mejor sabor",
         "La app avisa cuando toca cambiarlo",
       ],
       cons: [
-        "Solo para la Eversweet MAX: NO es compatible con otras fuentes PETKIT",
+        "Solo para las Eversweet Max: no es compatible con otras fuentes PETKIT",
         "El carbón no se lava para reutilizar una vez saturado",
-        "Requiere activar el cartucho en agua 5 min antes de usarlo",
+        "Sin resina de intercambio iónico: no ablanda el agua",
       ],
     },
     features: [
       "Unidad de filtro RECT con carbón activo sinterizado",
       "Algodón de alta densidad que retiene el pelo",
-      "Recambio específico para la PETKIT Eversweet MAX inalámbrica",
+      "Recambio para las PETKIT Eversweet Max y Max 2",
     ],
     dynamicReview:
-      "La Eversweet Max no usa el filtro 3.0 del resto de la gama PETKIT, sino este cartucho rectangular. Comprar el otro por costumbre es el fallo típico. A diferencia de casi todos los demás que tenemos fichados, no lleva resina de intercambio iónico: quita olores y sabor a cloro, pero no ablanda el agua. Si en tu zona hay mucha cal, limpia la bomba más a menudo. Mételo cinco minutos en agua antes de montarlo.",
+      "Las Eversweet Max y Max 2 no usan el filtro 3.0 del resto de la gama PETKIT, sino este cartucho rectangular. Comprar el otro por costumbre es el fallo típico. A diferencia de casi todos los demás que tenemos fichados, no lleva resina de intercambio iónico: quita olores y sabor a cloro, pero no ablanda el agua. Si en tu zona hay mucha cal, limpia la bomba más a menudo. PETKIT recomienda cambiarlo cada dos a cuatro semanas y enjuagarlo bien antes de montarlo.",
     datePublished: "2026-08-15",
-    updatedAt: "2026-12-26T00:00:00.000Z",
+    updatedAt: "2026-12-27T00:00:00.000Z",
   }),
 ];

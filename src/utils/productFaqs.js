@@ -33,7 +33,11 @@ function fountainFaqs(product, has) {
     const bateria = product.specs?.pump?.match(/~?\d+ días/)?.[0];
     out.push({
       question: "¿Cuánto dura la batería?",
-      answer: `${bateria ? `El fabricante anuncia ${bateria.replace("~", "unos ")}` : "Depende del modo"}, una cifra que suele corresponder al modo más ahorrador. Con el agua siempre en marcha dura bastante menos, y con varios gatos el sensor salta más veces. También puedes usarla conectada por USB.`,
+      answer: `${bateria ? `El fabricante anuncia ${bateria.replace("~", "unos ")}` : "Depende del modo"}, contando con que el agua sale a ratos. Con varios gatos el sensor salta más veces y la carga dura menos. No lo hemos medido.`,
+    });
+    out.push({
+      question: "¿Con batería echa agua todo el rato?",
+      answer: product.conBateria || "No. Con batería el agua sale a ratos; el flujo continuo solo funciona con la fuente enchufada.",
     });
   }
   return out;

@@ -78,7 +78,7 @@ const faqs = [
           <tr>
             <td><a href={`/productos/${p.slug}/`}><strong>{shortName(p)}</strong></a></td>
             <td data-label="Acero">{parteAcero(p)}</td>
-            <td data-label="Lavavajillas">{lavavajillas(p) ? "Sí, las piezas de acero" : "No consta"}</td>
+            <td data-label="Lavavajillas">{lavavajillas(p) ? p.specs.dishwasher || "Sí, las piezas de acero" : "No consta"}</td>
             <td data-label="Capacidad">{String(p.specs?.capacity).split(/ [(/]/)[0]}</td>
             <td data-label="Alimentación">{p.tags?.includes(PRODUCT_TAGS.WIRELESS) ? "Batería y USB" : "Cable USB"}</td>
           </tr>
@@ -103,7 +103,7 @@ const faqs = [
       <li>
         <strong>Más capacidad, con cable:</strong>{" "}
         la <a href="/productos/apauk-acero-inoxidable-32l/">APAUK de 3,2 L</a>,
-        con el compromiso de la marca de tener recambios en la UE durante 2 años.
+        con el depósito y la tapa también de acero.
       </li>
       <li>
         <strong>Sin cable:</strong>{" "}

@@ -1,0 +1,43 @@
+---
+// Debajo de la ficha técnica: de dónde sale cada dato y qué no se ha podido
+// confirmar. Los datos viven en src/data/fuentesProducto.js.
+import { getFuentesProducto } from "../data/fuentesProducto.js";
+
+const { slug } = Astro.props;
+const d = getFuentesProducto(slug);
+const fecha =
+  d &&
+  new Date(`${d.revisado}T00:00:00Z`).toLocaleDateString("es-ES", {
+    day: "numeric", month: "long", year: "numeric", timeZone: "UTC",
+  });
+const sep = (i, n) => (i === 0 ? "" : i === n - 1 ? " y " : ", ");
+---
+
+{
+  d && (
+    <div class="mt-6 text-[0.9688rem] text-ink-700 leading-relaxed">
+      <h3 class="font-semibold text-ink">De dónde salen estos datos</h3>
+      {d.fuentes.length > 0 ? (
+        <p class="mt-1.5">
+          Revisados el {fecha} con documentos de la marca:{" "}
+          {d.fuentes.map((f, i) => (
+            <Fragment>{sep(i, d.fuentes.length)}<a href={f.url} target="_blank" rel="noopener" class="font-medium text-brand-700 underline decoration-brand-300 underline-offset-3 hover:decoration-current">{f.t}</a></Fragment>
+          ))}. Lo que no aparece ahí sale de su anuncio en Amazon.
+        </p>
+      ) : (
+        <p class="mt-1.5">
+          De los anuncios de la marca en Amazon, revisados el {fecha}. No hemos encontrado una web
+          oficial con la que contrastarlos: es lo que dice quien la vende.
+        </p>
+      )}
+      {d.dudas.length > 0 && (
+        <Fragment>
+          <p class="mt-3 font-medium text-ink">Lo que no hemos podido confirmar</p>
+          <ul class="mt-1 list-disc pl-5 space-y-1 marker:text-ink-500">
+            {d.dudas.map((x) => <li>{x}</li>)}
+          </ul>
+        </Fragment>
+      )}
+    </div>
+  )
+}
