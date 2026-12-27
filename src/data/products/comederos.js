@@ -54,7 +54,7 @@ export const comederosProducts = [
     highlights: {
       pros: [
         "Control por app (WiFi 2,4 GHz): horarios, raciones y registro de comidas desde el móvil",
-        "Cubeta de acero inoxidable 304 desmontable: más higiénica que el plástico",
+        "Cubeta de acero inoxidable 304 desmontable: se raya menos que el plástico",
         "Triple sellado de frescura (desecante + tira selladora + salida autocierre) y respaldo a pilas",
       ],
       cons: [
@@ -69,9 +69,9 @@ export const comederosProducts = [
       "Triple sistema de frescura y alimentación dual (USB + pilas de respaldo)",
     ],
     dynamicReview:
-      "El Fresh Element Solo es el comedero de la gama PETKIT pensado para emparejarse con sus fuentes, y se nota: se programa cómodo desde la app, la cubeta es de acero 304 (mejor higiene que el plástico) y el triple sellado con desecante mantiene el pienso crujiente. Con 3 L cubre unos quince días para un gato. Sus límites, con honestidad: solo va con pienso seco de grano pequeño, el adaptador y las pilas de respaldo se compran aparte, y al ser de un cuenco no distingue entre gatos. Para automatizar las raciones de un gato sin complicarte, cumple de sobra.",
+      "El Fresh Element Solo es el comedero de la gama PETKIT pensado para emparejarse con sus fuentes, y se nota: se programa cómodo desde la app, la cubeta es de acero 304 (se raya menos que el plástico) y el triple sellado con desecante mantiene el pienso crujiente. Con 3 L cubre unos quince días para un gato. Sus límites: solo va con pienso seco de grano pequeño, el adaptador y las pilas de respaldo se compran aparte, y al ser de un cuenco no distingue entre gatos. Para automatizar las raciones de un gato sin complicarte, cumple de sobra.",
     datePublished: "2026-08-20",
-    updatedAt: "2026-09-21T00:00:00.000Z",
+    updatedAt: "2026-12-27T00:00:00.000Z",
   }),
 
   // ── VALOR / 1 GATO ──────────────────────────────────────────────────────────
@@ -93,7 +93,7 @@ export const comederosProducts = [
     color: "Negro",
     amazonUrl: "https://amzn.to/4wNpfbo",
     tags: [T.STAINLESS_STEEL],
-    bestFor: "La opción más vendida para un gato: raciones controladas, cuenco de acero y modo de alimentación lenta a buen precio.",
+    bestFor: "Un gato que come deprisa: raciones programadas, cuenco de acero y modo de alimentación lenta.",
     specs: {
       material: "Cuerpo ABS + cuenco de acero inoxidable",
       capacity: "4 L de pienso seco",
@@ -104,7 +104,7 @@ export const comederosProducts = [
     },
     highlights: {
       pros: [
-        "Cuenco de acero inoxidable: más higiénico y aliado contra el acné felino",
+        "Cuenco de acero inoxidable: se raya menos que el plástico",
         "Modo de alimentación lenta: reparte la ración para evitar que coma demasiado rápido",
         "Grabación de voz de 10 s y respaldo a pilas ante cortes de luz",
       ],
@@ -120,9 +120,9 @@ export const comederosProducts = [
       "Grabación de voz de 10 s y doble fuente de energía (adaptador + pilas)",
     ],
     dynamicReview:
-      "El superventas de la categoría por un motivo sencillo: da lo esencial bien y barato. Cuenco de acero (mejor higiene que el plástico), programación de hasta seis comidas y un modo de alimentación lenta muy útil para gatos ansiosos que si no vomitan la ración. Suma grabación de voz y respaldo a pilas. Como todos, la tolva es de plástico y solo admite pienso seco, y las pilas se compran aparte. Para automatizar a un gato sin gastar de más, es una compra muy sensata.",
+      "Da lo esencial sin complicarse: cuenco de acero, programación de hasta seis comidas y un modo de alimentación lenta para gatos que comen con ansia. Suma grabación de voz y respaldo a pilas. Como todos, la tolva es de plástico y solo admite pienso seco, y las pilas se compran aparte. Para automatizar a un gato sin gastar de más, es una compra muy sensata.",
     datePublished: "2026-08-20",
-    updatedAt: "2026-09-21T00:00:00.000Z",
+    updatedAt: "2026-12-27T00:00:00.000Z",
   }),
   P({
     id: "anykuu-4l-comedero-acero",
@@ -141,7 +141,7 @@ export const comederosProducts = [
     color: "Blanco",
     amazonUrl: "https://amzn.to/4ip0xKz",
     tags: [T.STAINLESS_STEEL],
-    bestFor: "Alternativa de acero muy bien valorada, con salida antiatasco y carga USB-C.",
+    bestFor: "Quien quiere cuenco de acero, salida antiatasco y alimentación por USB-C, sin app.",
     specs: {
       material: "Cuerpo ABS + cuenco de acero inoxidable",
       capacity: "4 L de pienso seco",
@@ -152,7 +152,7 @@ export const comederosProducts = [
     },
     highlights: {
       pros: [
-        "De las mejor valoradas de su tipo (4,4 con más de 1.700 reseñas)",
+
         "Salida antibloqueo y tapa hermética con desecante: dispensa sin atascos y mantiene el pienso seco",
         "Cuenco de acero inoxidable y carga por USB-C",
       ],
@@ -168,9 +168,9 @@ export const comederosProducts = [
       "Cuenco de acero inoxidable y alimentación dual (USB-C + pilas de respaldo)",
     ],
     dynamicReview:
-      "Una de las alternativas de acero más redondas por debajo de los 35 €: se nota en su valoración (4,4 con miles de reseñas). Acierta en lo práctico —salida antibloqueo para que no se quede a medias, tapa hermética con desecante y cuenco de acero— y moderniza con carga USB-C. No trae app, así que se programa desde los botones, y como el resto es solo para pienso seco y con tolva de plástico. Si no necesitas el móvil de por medio, es tan buena opción como cualquiera.",
+      "Acierta en lo práctico: salida antibloqueo para que no se quede a medias, tapa hermética con desecante y cuenco de acero. Se alimenta por USB-C. No trae app, así que se programa desde los botones, y como el resto es solo para pienso seco y con tolva de plástico. Si no necesitas el móvil de por medio, es tan buena opción como cualquiera.",
     datePublished: "2026-08-20",
-    updatedAt: "2026-09-21T00:00:00.000Z",
+    updatedAt: "2026-12-27T00:00:00.000Z",
   }),
 
   // ── MULTIGATO ───────────────────────────────────────────────────────────────
@@ -204,8 +204,8 @@ export const comederosProducts = [
     },
     highlights: {
       pros: [
-        "Dos cuencos de acero: alimenta a dos gatos a la vez sin que uno robe la ración del otro",
-        "Divisor giratorio que reparte la comida con precisión entre ambos",
+        "Dos cuencos de acero: alimenta a dos gatos a la vez",
+        "Divisor giratorio que reparte la comida entre ambos",
         "Grabación de voz, respaldo a pilas y 2 años de garantía (poco habitual)",
       ],
       cons: [
@@ -220,9 +220,9 @@ export const comederosProducts = [
       "Alimentación dual (adaptador + pilas) y 2 años de garantía",
     ],
     dynamicReview:
-      "La solución más sensata para dos gatos: en vez de comprar dos comederos, este reparte la misma tolva en dos cuencos de acero mediante un divisor giratorio, así que cada uno tiene lo suyo y no hay peleas ni robos de ración. Suma voz, respaldo a pilas y una garantía de dos años que tranquiliza. A cambio, ocupa más y, como el resto, la tolva es de plástico y solo va con seco. Para hogares multigato, es de lo más práctico del catálogo.",
+      "La solución más sensata para dos gatos: en vez de comprar dos comederos, este reparte la misma tolva en dos cuencos de acero mediante un divisor giratorio, así que cada uno tiene su plato. Los cuencos están juntos: si uno come más deprisa, puede pasarse al del otro. Suma voz, respaldo a pilas y una garantía de dos años que tranquiliza. A cambio, ocupa más y, como el resto, la tolva es de plástico y solo va con seco. Para hogares multigato, es de lo más práctico del catálogo.",
     datePublished: "2026-08-20",
-    updatedAt: "2026-09-21T00:00:00.000Z",
+    updatedAt: "2026-12-27T00:00:00.000Z",
   }),
 
   // ── GRAN CAPACIDAD / AUSENCIAS LARGAS ───────────────────────────────────────
@@ -233,7 +233,7 @@ export const comederosProducts = [
     bestseller: true,
     subcategory: "comederos-automaticos",
     brand: "Faroro",
-    name: "Faroro 7L Comedero automático de gran capacidad (hasta 3 semanas)",
+    name: "Faroro 7L Comedero automático de gran capacidad",
     metaTitle: "Comedero automático Faroro 7L gran capacidad para gatos",
     price: "39,99",
     originalPrice: "39,99",
@@ -245,7 +245,7 @@ export const comederosProducts = [
     color: "Gris",
     amazonUrl: "https://amzn.to/4wOmM01",
     tags: [T.LARGE_CAPACITY],
-    bestFor: "Ausencias largas o varios gatos: 7 L de autonomía (15-21 días) con hélices para raciones grandes o pequeñas.",
+    bestFor: "Rellenar pocas veces o dar de comer a varios gatos: 7 L y dos hélices para raciones grandes o pequeñas.",
     specs: {
       material: "Plástico ABS (sin cuenco de acero)",
       capacity: "7 L (~15-21 días de autonomía)",
@@ -255,7 +255,7 @@ export const comederosProducts = [
     },
     highlights: {
       pros: [
-        "7 L: la mayor autonomía del catálogo, ideal para vacaciones o fines de semana largos",
+        "7 L: la mayor capacidad del catálogo, rellenas menos a menudo",
         "Dos hélices intercambiables (S y L) para adaptar el tamaño de la ración",
         "Tapa hermética antihumedad y respaldo a pilas",
       ],
@@ -271,9 +271,9 @@ export const comederosProducts = [
       "Alimentación dual (adaptador/USB + pilas de respaldo)",
     ],
     dynamicReview:
-      "Cuando lo que necesitas es autonomía, este es el que más aguanta: 7 L dan para dos o tres semanas, así que es el típico para irte de vacaciones sin depender de nadie. Las hélices intercambiables (S y L) permiten ajustar la ración según el tamaño de tu mascota, y la tapa hermética protege el pienso de la humedad. El pero honesto: es todo de plástico —no trae cuenco de acero— y abulta lo suyo. Para ausencias largas, difícil de superar en relación capacidad/precio.",
+      "Es el de más capacidad: con 7 L, la marca habla de dos a tres semanas de pienso. Eso te ahorra rellenos, pero no sustituye a una persona: si te vas más de un día, alguien tiene que pasar a ver al gato, cambiarle el agua y limpiarle el arenero. Las hélices intercambiables (S y L) permiten ajustar la ración según el tamaño de tu mascota, y la tapa hermética protege el pienso de la humedad. Es todo de plástico, sin cuenco de acero, y abulta.",
     datePublished: "2026-08-20",
-    updatedAt: "2026-09-21T00:00:00.000Z",
+    updatedAt: "2026-12-27T00:00:00.000Z",
   }),
 
   // ── SIN ELECTRICIDAD / 2 EN 1 / BARATO ──────────────────────────────────────
@@ -294,7 +294,7 @@ export const comederosProducts = [
     color: "Blanco y gris",
     amazonUrl: "https://amzn.to/4xYyciZ",
     tags: [T.ACTIVATED_CARBON, T.LARGE_CAPACITY],
-    bestFor: "Quien quiere comida y agua disponibles sin electricidad ni programación, para ausencias cortas y a bajo precio.",
+    bestFor: "Quien quiere comida y agua disponibles sin electricidad ni programación, y tiene un gato que se regula solo.",
     specs: {
       material: "Plástico PP desmontable",
       capacity: "2,2 L de comida + 1 L de agua",
@@ -311,8 +311,8 @@ export const comederosProducts = [
       ],
       cons: [
         "Por gravedad: NO controla raciones (el gato come a discreción, mal para dietas)",
-        "El agua queda estancada: menos apetecible que una fuente con bomba",
-        "Plástico y valoración más baja (3,8) que los comederos programables",
+        "El agua queda junto a la comida y hay que cambiarla a diario",
+        "Todo de plástico, que se raya con el uso",
       ],
     },
     features: [
@@ -321,8 +321,8 @@ export const comederosProducts = [
       "Totalmente desmontable, sin electricidad, con base antideslizante",
     ],
     dynamicReview:
-      "No es un comedero programable, es un dispensador por gravedad, y conviene tenerlo claro. Su gracia es resolver comida y agua a la vez, sin cables, por muy poco dinero: perfecto para una ausencia corta o para quien no quiere complicarse. Ahora, seamos honestos con sus límites, que son importantes: no controla raciones (el gato come lo que quiere, así que no sirve para dietas), el agua queda estancada —menos atractiva que una fuente con bomba— y su valoración es más floja (3,8). Como apaño barato para vacaciones puntuales, cumple; como solución diaria, mejor un programable.",
+      "Es un dispensador por gravedad, no un comedero programable. Resuelve comida y agua a la vez, sin cables y por poco dinero. Sus límites pesan: no controla raciones, así que no sirve para dietas, y pone el agua pegada a la comida, justo lo contrario de lo que aconseja International Cat Care. Para el día a día, mejor un programable y el agua aparte.",
     datePublished: "2026-08-20",
-    updatedAt: "2026-09-21T00:00:00.000Z",
+    updatedAt: "2026-12-27T00:00:00.000Z",
   }),
 ];

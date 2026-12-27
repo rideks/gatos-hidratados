@@ -20,22 +20,23 @@ const breadcrumbs = [
 
 const fuentes = [
   {
-    authors: "WSAVA Global Nutrition Committee",
-    title: "Global Nutrition Guidelines",
-    source: "wsava.org",
-    url: "https://wsava.org/global-guidelines/global-nutrition-guidelines/",
+    authors: "Cornell Feline Health Center",
+    title: "How often should you feed your cat?",
+    source: "vet.cornell.edu",
+    url: "https://www.vet.cornell.edu/departments-centers-and-institutes/cornell-feline-health-center/health-information/feline-health-topics/how-often-should-you-feed-your-cat",
   },
   {
-    authors: "Association for Pet Obesity Prevention",
-    title: "Pet Obesity Prevalence Survey",
-    source: "petobesityprevention.org",
-    url: "https://www.petobesityprevention.org/",
+    authors: "Sadek T, Hamper B, Horwitz D, et al.",
+    year: 2018,
+    title: "Feline feeding programs: Addressing behavioural needs to improve feline health and wellbeing",
+    source: "J Feline Med Surg 20:1049-1055",
+    url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC11343346/",
   },
   {
     authors: "International Cat Care (ISFM)",
-    title: "Consejos sobre alimentación y peso del gato",
+    title: "Feeding your cat or kitten",
     source: "icatcare.org",
-    url: "https://icatcare.org/advice/",
+    url: "https://icatcare.org/articles/feeding-your-cat-or-kitten",
   },
 ];
 
@@ -63,6 +64,7 @@ const faqs = [
   seo={seo}
   breadcrumbs={breadcrumbs}
   datePublished="2026-08-29"
+  dateModified="2026-12-27"
   faqs={faqs}
   fuentes={fuentes}
   section="Alimentación"
@@ -81,9 +83,9 @@ const faqs = [
   <KeyFacts
     title="En resumen"
     items={[
-      "<strong>Programable</strong>: reparte raciones exactas a horas fijas. Ideal si tu gato come sin freno, hace <strong>dieta</strong> o tenéis <strong>varios gatos</strong>.",
+      "<strong>Programable</strong>: reparte raciones medidas a horas fijas. Ideal si tu gato come sin freno, hace <strong>dieta</strong> o tenéis <strong>varios gatos</strong>.",
       "<strong>Por gravedad</strong>: va soltando pienso a demanda, sin electricidad ni programación. Barato y sencillo, pero <strong>sin control de cantidad</strong>.",
-      "El punto clave para la salud es la <strong>ración</strong>: el sobrepeso es el problema nutricional más común en gatos de interior.",
+      "El punto clave para la salud es la <strong>ración</strong>: con comida siempre puesta, algunos gatos comen de más y engordan.",
       "Casi todos, de un tipo u otro, son <strong>solo para pienso seco</strong>.",
     ]}
   />
@@ -91,8 +93,7 @@ const faqs = [
   <h2>Cómo funciona cada uno</h2>
   <p>
     Un <strong>comedero automático programable</strong> tiene un motor y un temporizador
-    (o una app): tú fijas cuántas comidas al día y de qué tamaño, y el aparato deja
-    caer esa cantidad exacta a la hora marcada. Es el que ves en nuestra <a
+    (o una app): tú fijas cuántas comidas al día y de qué tamaño, y el aparato deja caer esa cantidad a la hora marcada. Es el que ves en nuestra <a
       href="/mejores-comederos-automaticos-gatos/"
       >comparativa de comederos automáticos</a
     >.
@@ -109,11 +110,9 @@ const faqs = [
   <p>
     Aquí se separan de verdad. El programable <strong
       >controla cuánto come tu gato</strong
-    >; el de gravedad, no. Y eso pesa en la salud: el <strong>sobrepeso</strong>{" "}
-    es el problema nutricional más frecuente en gatos de interior, y la palanca principal
-    para prevenirlo es <strong>ajustar la cantidad diaria</strong>. Si tu gato
-    es de los que se termina el cuenco en cuanto lo ve, un dispensador por
-    gravedad le da barra libre; un programable le reparte lo justo.
+    >; el de gravedad, no. Y eso pesa en la salud: para
+    evitar el <strong>sobrepeso</strong> hay que <strong>saber cuánto come al día</strong>. Si tu gato
+    es de los que se termina el cuenco en cuanto lo ve, con un dispensador por gravedad comerá lo que quiera; con un programable decides tú cuánto.
   </p>
   <p>
     Hay un segundo motivo: los gatos que <strong>comen demasiado rápido</strong>{" "}
@@ -133,17 +132,16 @@ const faqs = [
     llevan horas al descubierto. En cuanto a <strong>higiene del cuenco</strong
     >, lo que manda es el material: el <a href="/acne-felino-cuencos-plastico/"
       >acero inoxidable</a
-    > es más fácil de limpiar y mejor contra el acné felino que el plástico, y lo
-    encuentras en varios programables.
+    > se raya menos que el plástico y se limpia con menos esfuerzo, y lo encuentras en
+    varios programables.
   </p>
   <p>
     Ojo con un malentendido habitual: algunos comederos por gravedad son <strong
       >2 en 1</strong
-    > e incluyen depósito de agua. Ese agua queda <strong>estancada</strong>,
-    que es justo lo que menos anima a beber a un gato. Si te preocupa la
-    hidratación, el agua es mejor servirla en una <a
-      href="/fuentes-de-agua-para-gatos/">fuente con bomba</a
-    >, no en el depósito del comedero.
+    > e incluyen depósito de agua. Queda pegada a la comida, y lo que
+    aconseja International Cat Care es lo contrario: agua y comida separadas. Mejor un <a
+      href="/fuente-de-agua-vs-cuenco-gatos/">cuenco limpio o una fuente</a
+    > en otro sitio, con agua cambiada a diario.
   </p>
 
   <h2>Electricidad, pilas y averías</h2>
@@ -158,18 +156,16 @@ const faqs = [
 
   <h2>Precio</h2>
   <p>
-    Los de <strong>gravedad</strong> son los más baratos (rondan los 20-25 €). Un{" "}
-    <strong>programable</strong> con cuenco de acero se mueve sobre los 35 €, y los
-    que suman <strong>app y WiFi</strong> suben de ahí. No es tirar el dinero: pagas
-    por el control de la ración y por la comodidad de programar, que es exactamente
-    lo que un gravedad no hace.
+    Los de <strong>gravedad</strong> son los más baratos. Después van los <strong
+      >programables</strong
+    > de botones y, por encima, los que suman <strong>app y WiFi</strong>. Lo que pagas de más es poder medir la ración
+    y programarla.
   </p>
 
   <h2>Cuál elegir según tu caso</h2>
   <ul>
     <li>
-      <strong>Tu gato engorda o hace dieta:</strong> programable, sin duda —es la
-      única forma de controlar la cantidad. Empieza por la <a
+      <strong>Tu gato engorda o hace dieta:</strong> programable, porque te deja medir la cantidad. Empieza por la <a
         href="/mejores-comederos-automaticos-gatos/">comparativa</a
       >.
     </li>
@@ -182,7 +178,7 @@ const faqs = [
       >.
     </li>
     <li>
-      <strong>Buen precio con cuenco de acero:</strong> el <a
+      <strong>Cuenco de acero, sin app:</strong> el <a
         href="/productos/faroro-4l-comedero-acero/">Faroro 4L</a
       >, programable y con modo de alimentación lenta.
     </li>
@@ -191,9 +187,8 @@ const faqs = [
       y el más rápido gana.
     </li>
     <li>
-      <strong>Ausencia corta, gato que autorregula, sin complicarte:</strong> un{" "}
-      <a href="/productos/nobleza-2en1-comedero-bebedero/">gravedad 2 en 1</a> cumple
-      por poco dinero —recordando que no controla raciones y que el agua queda estancada.
+      <strong>Gato que se regula solo y no quieres complicarte:</strong> un{" "}
+      <a href="/productos/nobleza-2en1-comedero-bebedero/">gravedad 2 en 1</a> cumple por poco dinero. Recuerda que no controla raciones y que el agua hay que cambiarla a diario.
     </li>
   </ul>
 
@@ -205,5 +200,5 @@ const faqs = [
 
   <VetDisclaimer />
 
-  <Sources items={fuentes} reviewed="septiembre de 2026" />
+  <Sources items={fuentes} reviewed="diciembre de 2026" />
 </GuideLayout>

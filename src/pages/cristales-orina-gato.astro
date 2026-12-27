@@ -54,10 +54,17 @@ const fuentes = [
     url: "https://doi.org/10.1017/S0007114511001875",
   },
   {
-    authors: "American Veterinary Medical Association (AVMA)",
-    title: "Feline lower urinary tract disease",
-    source: "avma.org",
-    url: "https://www.avma.org/resources-tools/pet-owners/petcare/feline-lower-urinary-tract-disease",
+    authors: "Taylor S, Boysen S, Buffington T, et al.",
+    year: 2025,
+    title: "iCatCare consensus guidelines on the diagnosis and management of lower urinary tract diseases in cats",
+    source: "J Feline Med Surg 27(2)",
+    url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC11816079/",
+  },
+  {
+    authors: "Minnesota Urolith Center, Universidad de Minnesota",
+    title: "Dissolving feline struvite stones",
+    source: "vetmed.umn.edu",
+    url: "https://vetmed.umn.edu/urolith-center/advice-and-facts/dissolving-feline-struvite-stones",
   },
 ];
 
@@ -68,11 +75,11 @@ const faqs = [
   },
   {
     q: "¿Qué diferencia hay entre estruvita y oxalato cálcico?",
-    a: "Son los dos tipos más frecuentes. La estruvita se forma en orina más alcalina y muchas veces se disuelve con una dieta veterinaria específica, sin cirugía. El oxalato cálcico se forma en orina más ácida, es más común en gatos mayores y no se disuelve con dieta: si forma piedras que obstruyen, hay que retirarlas. Solo un análisis de orina dice cuál tiene tu gato.",
+    a: "Son los dos tipos más frecuentes. La estruvita se forma en orina más alcalina y muchas veces se disuelve con una dieta veterinaria específica, sin cirugía. El oxalato cálcico se forma en orina más ácida, aparece de media hacia los siete años y no se disuelve con dieta: si forma piedras que obstruyen, hay que retirarlas. Solo un análisis de orina dice cuál tiene tu gato.",
   },
   {
     q: "¿Cuánto tarda en disolverse la estruvita con la dieta?",
-    a: "Con una dieta veterinaria disolvente y bajo control, los cristales y cálculos de estruvita suelen reducirse en el plazo de unas semanas (a menudo entre 2 y 6, según el caso). Es el veterinario quien confirma con controles que van desapareciendo. El oxalato cálcico, en cambio, no se disuelve por dieta: solo se previene o se retira.",
+    a: "Con una dieta veterinaria específica, normalmente entre una y tres semanas. Es el plazo que dan el Centro de Urolitos de Minnesota y las guías veterinarias de 2025, que aconsejan comprobarlo con una radiografía o ecografía cada dos o tres semanas. Si no baja, puede que la piedra sea de otro tipo o que haya una infección, y toca replanteárselo con el veterinario. El oxalato cálcico, en cambio, no se disuelve por dieta: solo se previene o se retira.",
   },
   {
     q: "¿Cómo se eliminan los cristales de oxalato cálcico?",
@@ -93,7 +100,7 @@ const faqs = [
   seo={seo}
   breadcrumbs={breadcrumbs}
   datePublished="2026-09-16"
-  dateModified="2026-12-26"
+  dateModified="2026-12-27"
   faqs={faqs}
   fuentes={fuentes}
   section="Hidratación"
@@ -118,7 +125,7 @@ const faqs = [
 
   <EmergencyCallout title="Urgencia: si ves esto, ve al veterinario ya">
     <p>
-      Tu gato, sobre todo si es macho, <strong>va al arenero e intenta orinar sin que salga nada</strong>. Puede quejarse, lamerse mucho la zona, vomitar o estar decaído. Una uretra obstruida puede matarlo en cuestión de horas. No esperes a mañana.
+      Tu gato, sobre todo si es macho, <strong>va al arenero e intenta orinar sin que salga nada</strong>. Puede quejarse, lamerse mucho la zona, vomitar o estar decaído. Una uretra obstruida puede matarlo en dos o tres días, y en las primeras 24-48 horas ya se le acumulan toxinas en la sangre. No esperes a mañana.
     </p>
   </EmergencyCallout>
 
@@ -145,13 +152,13 @@ const faqs = [
       </tr>
       <tr>
         <td><strong>Si forma piedras</strong></td>
-        <td data-label="Estruvita">Dieta veterinaria y controles durante semanas</td>
+        <td data-label="Estruvita">Dieta veterinaria de una a tres semanas, con controles</td>
         <td data-label="Oxalato cálcico">Se retiran si dan problemas</td>
       </tr>
       <tr>
         <td><strong>Más habitual en</strong></td>
-        <td data-label="Estruvita">Gatos de cualquier edad</td>
-        <td data-label="Oxalato cálcico">Gatos mayores</td>
+        <td data-label="Estruvita">Hembras y gatos de interior</td>
+        <td data-label="Oxalato cálcico">Hacia los siete años de media, y en razas como la persa o la británica</td>
       </tr>
     </tbody>
   </table>
@@ -184,7 +191,7 @@ const faqs = [
   <ul>
     <li>
       <strong>Estruvita:</strong> una dieta veterinaria específica que acidifica la orina y aporta menos de
-      sus componentes. Suele tardar unas semanas y se comprueba con controles.
+      sus componentes. Suele tardar entre una y tres semanas y se comprueba con controles.
     </li>
     <li>
       <strong>Oxalato cálcico:</strong> las piedras que dan problemas se retiran con cirugía u otra técnica.
@@ -208,7 +215,7 @@ const faqs = [
       cargada de oxalato cálcico. Con la estruvita la diferencia no fue clara. Consulta antes si ya come una dieta veterinaria.
     </li>
     <li>
-      <strong>Pon agua limpia en varios sitios.</strong> Una <a href="/fuentes-de-agua-para-gatos/">fuente</a> ayuda si a tu
+      <strong>Pon agua limpia en varios sitios.</strong> Es lo que aconsejan las guías veterinarias. Una <a href="/fuentes-de-agua-para-gatos/">fuente</a> ayuda si a tu
       gato le gusta el agua en movimiento. De media, en los estudios <a href="/fuente-de-agua-vs-cuenco-gatos/">no ha
       diluido la orina</a> por sí sola.
     </li>

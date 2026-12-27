@@ -15,7 +15,7 @@ const parejas = getBySubcategory("fuentes-agua")
   .map((f) => ({ f, r: getRecommendedFilter(f) }))
   .filter((x) => x.r)
   .sort((x, y) => x.f.brand.localeCompare(y.f.brand, "es") || x.f.name.localeCompare(y.f.name, "es"))
-  .map(({ f, r }) => ({ fuente: f, filtro: r, pack: getPackInfo(r.slug)?.units }));
+  .map(({ f, r }) => ({ fuente: f, filtro: r, pack: getPackInfo(r.slug) }));
 
 const seo = {
   title: "Filtros de recambio para fuentes de gatos: compatibilidad",
@@ -33,7 +33,7 @@ const breadcrumbs = [
 const faqs = [
   {
     q: "¿Cada cuánto se cambia el filtro?",
-    a: "Entre 2 y 4 semanas, y antes si tienes varios gatos o el agua se enturbia. Hay marcas que piden cada 2 semanas y otras aguantan hasta 60 días en modo inteligente: mira la de tu modelo.",
+    a: "Entre 2 y 4 semanas, y antes si tienes varios gatos o el agua se enturbia. GIOTOHUN y Nenozi piden cada 2 semanas; PETKIT admite hasta 60 días con el filtro 3.0 en modo inteligente. Mira la de tu modelo.",
   },
   {
     q: "¿Carbón o espuma? ¿Cuál necesito?",
@@ -71,22 +71,28 @@ const faqs = [
 
     <h2 id="que-filtro-necesito">¿Qué filtro necesita tu fuente?</h2>
     <table class="tabla-tarjetas tabla-compacta">
-      <thead><tr><th>Tu fuente</th><th>Su recambio</th><th>Filtros por pack</th></tr></thead>
+      <thead><tr><th>Tu fuente</th><th>Su recambio</th><th>Filtros por pack</th><th>Packs al año</th></tr></thead>
       <tbody>
         {parejas.map((x) => (
           <tr>
             <td><a href={`/productos/${x.fuente.slug}/`}><strong>{shortName(x.fuente)}</strong></a></td>
             <td data-label="Su recambio"><a href={`/productos/${x.filtro.slug}/`}>{shortName(x.filtro)}</a></td>
-            <td data-label="Filtros por pack">{x.pack}</td>
+            <td data-label="Filtros por pack">{x.pack?.units}</td>
+            <td data-label="Packs al año">{x.pack?.packs}</td>
           </tr>
         ))}
       </tbody>
     </table>
     <p>
-      Dos confusiones que se repiten. La primera, en <strong>PETKIT</strong>: las
-      Eversweet Max y Max 2 usan un cartucho rectangular propio, no el filtro 3.0 del resto. La
+      Los packs al año salen del plazo que da cada marca: el número bajo, con un gato; el alto, con
+      varios o con agua dura.
+    </p>
+    <p>
+      Dos confusiones que se repiten. La primera, en <strong>PETKIT</strong>: la
+      Eversweet Max sin cable usa un cartucho rectangular propio, no el filtro 3.0 del resto. Para la Max 2 es el
+      que dan por bueno su anuncio y varias tiendas, pero la web de PETKIT solo nombra la Max: mide el tuyo antes. La
       segunda, en <strong>GIOTOHUN</strong>: la fuente de acero y la de plástico llevan
-      filtros distintos, aunque por fuera se parezcan.
+      filtros distintos.
     </p>
 
     <h2>Los dos tipos de filtro (hacen cosas distintas)</h2>

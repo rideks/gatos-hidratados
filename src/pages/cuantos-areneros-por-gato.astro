@@ -20,30 +20,36 @@ const breadcrumbs = [
 
 const fuentes = [
   {
-    authors: "Ellis SLH, Rodan I, Carney HC, et al. (AAFP & ISFM)",
-    year: 2013,
-    title: "AAFP and ISFM Feline Environmental Needs Guidelines",
-    source: "J Feline Med Surg 15(3):219-230 · catvets.com",
-    url: "https://catvets.com/guidelines/practice-guidelines",
+    authors: "Taylor S, Boysen S, Buffington T, et al.",
+    year: 2025,
+    title: "iCatCare consensus guidelines on the diagnosis and management of lower urinary tract diseases in cats",
+    source: "J Feline Med Surg 27(2)",
+    url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC11816079/",
   },
   {
     authors: "International Cat Care (ISFM)",
-    title: "El arenero: número, tipo y ubicación",
+    title: "Choosing a litter tray for your cat",
     source: "icatcare.org",
-    url: "https://icatcare.org/advice/",
+    url: "https://icatcare.org/articles/choosing-a-litter-tray-for-your-cat",
+  },
+  {
+    authors: "International Cat Care (ISFM)",
+    title: "Soiling indoors",
+    source: "icatcare.org",
+    url: "https://icatcare.org/articles/soiling-indoors",
   },
   {
     authors: "Cornell Feline Health Center",
     title: "Feline behavior problems: house soiling",
     source: "vet.cornell.edu",
-    url: "https://www.vet.cornell.edu/departments-centers-and-institutes/cornell-feline-health-center",
+    url: "https://www.vet.cornell.edu/departments-centers-and-institutes/cornell-feline-health-center/health-information/feline-health-topics/feline-behavior-problems-house-soiling",
   },
 ];
 
 const faqs = [
   {
     q: "¿Cuántos areneros necesito para dos gatos?",
-    a: "Tres. La regla veterinaria de referencia es 'un arenero por gato más uno' (n+1): con dos gatos, tres areneros, colocados en sitios distintos de la casa. No vale ponerlos los tres juntos: para el gato, dos cajas pegadas cuentan casi como una.",
+    a: "Tres. La regla veterinaria de referencia es 'un arenero por gato más uno' (n+1): con dos gatos, tres areneros, colocados en sitios distintos de la casa. No vale ponerlos los tres juntos: si están pegados, otro gato puede bloquear los tres a la vez.",
   },
   {
     q: "¿Por qué uno más que gatos?",
@@ -51,7 +57,7 @@ const faqs = [
   },
   {
     q: "¿Tener pocos areneros puede causar problemas de salud?",
-    a: "De forma indirecta, sí. Si el gato evita un arenero sucio o disputado, tiende a aguantar y a orinar menos veces, y eso se asocia a cistitis y a problemas de vías urinarias bajas. Además, con pocas cajas es más difícil que detectes a tiempo cambios en la orina de un gato concreto.",
+    a: "Puede influir. International Cat Care relaciona la falta de areneros adecuados con que hagan sus necesidades fuera y con la cistitis idiopática, que está muy ligada al estrés. Por eso las guías veterinarias piden suficientes areneros, limpios y repartidos, para los gatos con problemas urinarios.",
   },
   {
     q: "¿Y en un piso pequeño de un solo gato?",
@@ -64,13 +70,13 @@ const faqs = [
   seo={seo}
   breadcrumbs={breadcrumbs}
   datePublished="2026-09-13"
+  dateModified="2026-12-27"
   faqs={faqs}
   fuentes={fuentes}
   section="Higiene"
   noindex={!SILOS.higiene.active}
 >
   <p>
-    Es de las preguntas que más se hacen mal y que más problemas evita acertar.
     La respuesta corta, y con respaldo veterinario: <strong
       >un arenero por gato, más uno</strong
     > — la famosa <strong>regla n+1</strong>. Un gato, dos areneros; dos gatos,
@@ -84,7 +90,7 @@ const faqs = [
     items={[
       "Regla <strong>n+1</strong>: nº de areneros = nº de gatos + 1.",
       "<strong>1 gato → 2 areneros · 2 gatos → 3 · 3 gatos → 4.</strong>",
-      "En <strong>sitios distintos</strong>: dos cajas juntas cuentan casi como una.",
+      "En <strong>sitios distintos</strong>: si están juntas, otro gato puede bloquearlas todas.",
       "Pocos o mal colocados = accidentes fuera y más riesgo de <strong>problemas urinarios</strong>.",
     ]}
   />
@@ -93,9 +99,8 @@ const faqs = [
   <p>
     El número recomendado de areneros es el <strong
       >número de gatos más uno</strong
-    >. No es una manía: viene de las guías de necesidades ambientales del gato
-    de la{" "}
-    <strong>AAFP e ISFM</strong> y responde a cómo funcionan socialmente los gatos.
+    >. Lo recomiendan International Cat Care, el centro felino de la Universidad de Cornell y las guías
+    veterinarias de 2025, que añaden al menos uno por planta de la casa.
   </p>
   <ul>
     <li><strong>1 gato:</strong> 2 areneros</li>
@@ -117,9 +122,8 @@ const faqs = [
 
   <h2>Dónde colocarlos (tan importante como cuántos)</h2>
   <p>
-    De nada sirve cumplir el número si los pones todos en el mismo rincón: para
-    el gato, <strong>dos areneros pegados cuentan casi como uno</strong>.
-    Reparte:
+    De nada sirve cumplir el número si los pones todos en el mismo rincón: <strong>otro gato puede
+    cortar el paso a todos a la vez</strong>. Reparte:
   </p>
   <ul>
     <li>
@@ -142,15 +146,12 @@ const faqs = [
 
   <h2>La conexión con la salud urinaria</h2>
   <p>
-    Aquí está el motivo de peso, no solo la comodidad. Si un gato encuentra el
-    arenero <strong>sucio, escaso o disputado</strong>, tiende a <strong
-      >aguantar</strong
-    > y a orinar menos veces. Esa retención se asocia a la <a
-      href="/agua-problemas-urinarios-gatos/"
-      >cistitis y a los problemas de vías urinarias bajas</a
-    > — y en machos, el riesgo de obstrucción es una urgencia. Suficientes areneros,
-    limpios y bien puestos, no son un lujo: son parte del cuidado de las vías urinarias,
-    junto con una buena <a href="/hidratacion-felina/">hidratación</a>.
+    Si un gato encuentra el
+    arenero <strong>sucio, escaso o disputado</strong>, puede acabar haciéndolo
+    fuera. Es además una fuente de estrés, y el estrés tiene mucho que ver con la <a
+      href="/agua-problemas-urinarios-gatos/">cistitis idiopática</a
+    >. Por eso los areneros suficientes, limpios y bien puestos forman parte del manejo de los gatos con
+    problemas urinarios, junto con una buena <a href="/hidratacion-felina/">hidratación</a>.
   </p>
   <p>
     Un beneficio extra de tener las cajas repartidas y de usar una <a
@@ -162,13 +163,13 @@ const faqs = [
   <h2>Limpieza: el otro factor que decide</h2>
   <p>
     Aunque tengas los areneros justos, si están sucios el gato los evita igual.
-    Lo mínimo razonable: <strong>retirar sólidos y orina a diario</strong> y hacer
-    un <strong>lavado completo</strong> cada 1-2 semanas (más a menudo con varios
-    gatos). El olfato del gato es muy fino: un arenero que a ti te parece aceptable
-    a él puede resultarle inaceptable.
+    International Cat Care aconseja <strong>retirar sólidos y orina dos veces al día</strong> y hacer
+    un <strong>lavado completo</strong> cada semana, o cada dos a cuatro si usas arena aglomerante. Lávalo con agua
+    caliente y detergente suave, y evita los desinfectantes que enturbian el agua: suelen llevar fenoles, que son
+    tóxicos para los gatos.
   </p>
 
   <VetDisclaimer />
 
-  <Sources items={fuentes} reviewed="septiembre de 2026" />
+  <Sources items={fuentes} reviewed="diciembre de 2026" />
 </GuideLayout>

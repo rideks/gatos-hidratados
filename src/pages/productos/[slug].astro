@@ -143,6 +143,12 @@ const newerAmazon = !newerInternal && (product.newerModel?.url || product.newerM
   : null;
 const faqs = getProductFaqs(product);
 const esFiltro = product.subcategory === "filtros-fuente";
+const pack = esFiltro ? getPackInfo(product.slug) : null;
+const packsAlAno = !pack
+  ? "Son varios packs pequeños al año"
+  : pack.packsMin === pack.packsMax
+    ? `Son unos ${pack.packsMax} packs pequeños al año`
+    : `Son entre ${pack.packsMin} y ${pack.packsMax} packs pequeños al año`;
 
 // Alternativas de una fuente: las del mismo tipo (con cable / sin cable) con la
 // nota más parecida. Se muestran en tabla, con esta ficha como primera fila.
@@ -175,7 +181,7 @@ const filaTabla = (p) => {
     capacidad: corto(p.specs?.capacity || p.capacity),
     ruido: p.specs?.noise?.match(/[<≤]\s?\d+\s?dB/)?.[0] || "No declarado",
     alimentacion: inalambrica(p) ? "Batería y USB" : "Cable USB",
-    packs: pack ? `${pack.packsYear} packs de ${pack.units}` : "—",
+    packs: pack ? `${pack.packs} packs de ${pack.units}` : "—",
   };
 };
 const tabla = alternativas.length ? [product, ...alternativas].map(filaTabla) : [];
@@ -351,12 +357,12 @@ const schema = graph(
           <section class="mt-14" id="ficha-tecnica">
             <h2 class="t-apartado mb-4">Ficha técnica</h2>
             <SpecTable specs={product.specs} tipo={esFiltro ? "filtro" : "fuente"} />
-            <DatosContrastados slug={product.slug} />
+            <DatosContrastados slug={product.slug} tipo={esFiltro ? "filtro" : "fuente"} />
             {
               esFiltro && guia && (
                 <p class="mt-4 text-ink-700">
-                  <strong class="font-semibold text-ink">{product.specs?.cats?.split(" · ")[0] || "Cada 2-4 semanas"}</strong>, según la marca. Con
-                  varios gatos, quédate con el plazo corto. Más en <a
+                  <strong class="font-semibold text-ink">{packsAlAno}</strong>, con los plazos de arriba.
+                  {" "}{pack && pack.packsMin !== pack.packsMax && "Con varios gatos, cuenta con el máximo. "}Más en <a
                     href={guia.path}
                     class="font-semibold text-brand-700 underline decoration-brand-300 underline-offset-3"
                     >cada cuánto cambiar el filtro de la fuente</a
@@ -386,7 +392,7 @@ const schema = graph(
               Las más parecidas de las que tenemos analizadas, por tipo ({
                 inalambrica(product) ? "sin cable" : "con cable"
               }) y por nota. El ruido es el que declara cada fabricante. Los filtros al
-              año, contando un cambio al mes.
+              año, con el plazo de cambio que da cada marca: el número bajo, para un gato; el alto, para varios.
             </p>
             <div class="prose max-w-none overflow-x-auto" tabindex="0" role="region" aria-label="Tabla de alternativas">
               <table class="tabla-tarjetas tabla-compacta !my-0">

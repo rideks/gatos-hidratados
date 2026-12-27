@@ -24,31 +24,38 @@ const fuentes = [
     year: 2013,
     title: "Litter box preference in domestic cats: covered versus uncovered",
     source: "J Feline Med Surg 15(4):280-284",
-    url: "https://journals.sagepub.com/doi/10.1177/1098612X12465606",
+    url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC10816757/",
   },
   {
     authors: "Ellis SLH, Rodan I, Carney HC, et al. (AAFP & ISFM)",
     year: 2013,
     title: "AAFP and ISFM Feline Environmental Needs Guidelines",
-    source: "J Feline Med Surg 15(3):219-230 · catvets.com",
-    url: "https://catvets.com/guidelines/practice-guidelines",
+    source: "J Feline Med Surg 15(3):219-230",
+    url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC11383066/",
   },
   {
     authors: "International Cat Care (ISFM)",
-    title: "El arenero: tipo, tamaño y ubicación",
+    title: "Choosing a litter tray for your cat",
     source: "icatcare.org",
-    url: "https://icatcare.org/advice/",
+    url: "https://icatcare.org/articles/choosing-a-litter-tray-for-your-cat",
+  },
+  {
+    authors: "Taylor S, Boysen S, Buffington T, et al.",
+    year: 2025,
+    title: "iCatCare consensus guidelines on the diagnosis and management of lower urinary tract diseases in cats",
+    source: "J Feline Med Surg 27(2)",
+    url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC11816079/",
   },
 ];
 
 const faqs = [
   {
     q: "¿Qué prefieren los gatos, abierto o cerrado?",
-    a: "En promedio, la evidencia no encuentra una preferencia fuerte por uno u otro cuando ambos se mantienen igual de limpios: lo que más pesa es la limpieza y el tamaño. Dicho esto, cada gato es un mundo; algunos rechazan claramente el cerrado por sentirse atrapados. Lo más honesto: prueba y observa a tu gato.",
+    a: "De media, ninguno. En un estudio de 2013, 28 gatos tuvieron los dos en casa durante dos semanas, limpiados a diario: no hubo diferencia en el conjunto. Ocho sí tenían un favorito, cuatro el abierto y cuatro el cerrado. Lo que puedes hacer es ofrecerle los dos y ver cuál usa.",
   },
   {
     q: "¿El arenero cerrado huele menos?",
-    a: "Para ti, sí: la tapa retiene el olor hacia fuera. Pero eso mismo concentra el amoníaco dentro, y si no lo limpias a diario el ambiente interior se vuelve desagradable para el gato (su olfato es mucho más fino). Un cerrado sucio es peor que un abierto limpio.",
+    a: "Para ti, sí. Dentro es otra cosa: la tapa retiene el olor donde está el gato y además te enteras más tarde de que toca limpiarlo. International Cat Care avisa de ese problema y aconseja quitarle la puerta si la lleva.",
   },
   {
     q: "¿El cerrado es mejor para gatos que escarban mucho?",
@@ -56,7 +63,7 @@ const faqs = [
   },
   {
     q: "¿Y para gatos mayores o con problemas urinarios?",
-    a: "Suele ir mejor un arenero abierto o de entrada baja: es más fácil de acceder para un gato con artrosis y le da varias vías de salida, lo que reduce el estrés en gatos con historial de cistitis. Un espacio amplio y sin sensación de encierro les ayuda a usarlo con más frecuencia.",
+    a: "Suele ir mejor un arenero abierto o de entrada baja: es más fácil de acceder para un gato con artrosis y le deja ver y salir por varios lados. En gatos con historial de cistitis, las guías veterinarias dejan la elección a lo que prefiera cada gato e insisten más en que haya suficientes, grandes y limpios.",
   },
 ];
 ---
@@ -65,6 +72,7 @@ const faqs = [
   seo={seo}
   breadcrumbs={breadcrumbs}
   datePublished="2026-09-16"
+  dateModified="2026-12-27"
   faqs={faqs}
   fuentes={fuentes}
   section="Higiene"
@@ -72,18 +80,17 @@ const faqs = [
 >
   <p>
     Es la duda clásica al comprar arenero: <strong>¿abierto o cerrado?</strong>{" "}
-    La respuesta honesta no es "uno es mejor", sino que cada uno resuelve cosas distintas
-    — y que hay un factor que pesa más que la tapa: el <strong>tamaño</strong> y la{" "}
-    <strong>limpieza</strong>. Vamos a compararlos sin mitos, con lo que dice la
-    evidencia.
+    De media, a los gatos les da igual. Cada uno tiene sus ventajas para
+    ti y para él, y hay dos cosas que cuentan más que la tapa: el <strong>tamaño</strong> y la{" "}
+    <strong>limpieza</strong>.
   </p>
 
   <KeyFacts
     title="En resumen"
     items={[
-      "En promedio, los gatos <strong>no prefieren claramente</strong> uno u otro si están igual de limpios.",
-      "<strong>Cerrado:</strong> menos olor para ti y menos arena fuera; pero concentra amoníaco dentro si no limpias a diario.",
-      "<strong>Abierto:</strong> mejor aire y varias salidas (menos estrés); a cambio, más olor y arena alrededor.",
+      "En promedio, los gatos <strong>no prefieren</strong> uno u otro si están igual de limpios.",
+      "<strong>Cerrado:</strong> menos olor para ti y menos arena fuera, pero el olor se queda dentro si no limpias a diario.",
+      "<strong>Abierto:</strong> varias salidas y más sitio para moverse; a cambio, más olor y arena alrededor.",
       "Manda más el <strong>tamaño</strong> (grande) y la <strong>limpieza diaria</strong> que la tapa.",
     ]}
   />
@@ -91,15 +98,11 @@ const faqs = [
   <h2>Arenero cerrado (con tapa)</h2>
   <p>
     <strong>A favor:</strong> retiene el olor hacia fuera, contiene la arena que el
-    gato lanza al escarbar y da intimidad. Encaja bien si el arenero está en una zona
-    de paso y quieres discreción, o si tu gato escarba como una excavadora.
+    gato lanza al escarbar y da intimidad. Encaja bien si tu gato escarba con ganas y siembra la arena por el suelo.
   </p>
   <p>
-    <strong>En contra:</strong> esa misma tapa <strong
-      >concentra el amoníaco</strong
-    >{" "}
-    dentro; si no lo limpias a diario, el aire interior se vuelve desagradable para
-    un olfato tan fino como el del gato. Además, muchos modelos cerrados se quedan{" "}
+    <strong>En contra:</strong> esa misma tapa <strong>retiene el olor dentro</strong>, así que si no lo limpias a
+    diario se vuelve desagradable para el gato. Además, muchos modelos cerrados se quedan{" "}
     <strong>pequeños</strong>, y a algunos gatos les incomoda tener <strong
       >una sola salida</strong
     > (sensación de estar atrapados, sobre todo en multigato, donde otro gato puede
@@ -108,10 +111,8 @@ const faqs = [
 
   <h2>Arenero abierto (sin tapa)</h2>
   <p>
-    <strong>A favor:</strong> mejor <strong>ventilación</strong> (no acumula gases),{" "}
-    <strong>varias vías de escape</strong> —clave para gatos nerviosos o con historial
-    urinario— y suele ser más fácil de limpiar y más espacioso. Es la opción más segura
-    si dudas.
+    <strong>A favor:</strong> tiene <strong>varias salidas</strong>, el gato ve quién se
+    acerca, suele ser más espacioso y tú ves de un vistazo si toca limpiarlo. Es la opción más segura si dudas.
   </p>
   <p>
     <strong>En contra:</strong> huele más en la habitación y se escapa algo de arena
@@ -124,12 +125,11 @@ const faqs = [
   <ul>
     <li>
       <strong>Tamaño:</strong> que el gato quepa girando y escarbando con holgura
-      (referencia: 1,5 veces el largo del gato). Un arenero pequeño se rechaza, tenga
-      tapa o no.
+      (International Cat Care recomienda una vez y media su largo, del hocico al nacimiento de
+      la cola). Muchos de los que se venden se quedan cortos, con tapa o sin ella.
     </li>
     <li>
-      <strong>Limpieza diaria:</strong> retira sólidos y orina cada día. Es lo que
-      más influye en que el gato lo use, muy por encima del tipo.
+      <strong>Limpieza:</strong> retira sólidos y orina una o dos veces al día. Los gatos no suelen querer usar una arena sucia, sea cual sea la caja.
     </li>
     <li>
       <strong>Número y ubicación:</strong> aplica la <a
@@ -148,7 +148,7 @@ const faqs = [
     </li>
     <li>
       <strong>Gato mayor, con artrosis o historial urinario:</strong> abierto o de
-      entrada baja, por accesibilidad y menos estrés.
+      entrada baja, para que entre y salga sin esfuerzo.
     </li>
     <li>
       <strong>Varios gatos:</strong> mejor abiertos (varias salidas, sin emboscadas),
@@ -170,5 +170,5 @@ const faqs = [
 
   <VetDisclaimer />
 
-  <Sources items={fuentes} reviewed="septiembre de 2026" />
+  <Sources items={fuentes} reviewed="diciembre de 2026" />
 </GuideLayout>

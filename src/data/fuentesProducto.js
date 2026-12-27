@@ -99,30 +99,58 @@ const DATOS = {
   // ── Filtros ────────────────────────────────────────────────────────────────
   "filtros-petkit-30": {
     fuentes: [{ t: "ficha del filtro 3.0", url: `${PETKIT}/products/filter` }],
-    dudas: ["Cada cuánto cambiarlo: la misma página dice 30 o 60 días, según el modo, y también cada dos a cuatro semanas."],
+    dudas: [
+      "Cada cuánto cambiarlo: la misma página dice 30 o 60 días, según el modo, y también cada dos a cuatro semanas.",
+      "Compatibilidad con modelos antiguos (2, 2S, 3 y CYBERTAIL): sale del anuncio de Amazon; la web de PETKIT ya no los nombra.",
+    ],
   },
   "filtros-petkit-max": {
     fuentes: [{ t: "ficha del cartucho RECT", url: `${PETKIT}/products/petkit-filter-unit-rect` }],
-    dudas: [],
+    dudas: [
+      "Si vale para la Max 2: la web de PETKIT solo nombra la Max. El anuncio de Amazon Italia y varias tiendas nombran las dos.",
+    ],
   },
   "filtros-feelneedy-ypd-c004": {
     fuentes: [{ t: "ficha de estos filtros", url: `${FEELNEEDY}/feelneedy-10-pack-filter-replacement-for-4l-wilreless-cat-water-fountain` }],
-    dudas: ["Capas: cinco en Amazon y cuatro en la web de la marca. Los materiales son los mismos."],
+    dudas: [
+      "Capas: cinco en Amazon y cuatro en la web de la marca. Los materiales son los mismos.",
+      "Esponjas: la web cuenta seis de bomba en cada pack; en Amazon Francia, el de 6 añade otras seis de prefiltro.",
+    ],
   },
   "filtros-feelneedy-w22": {
     fuentes: [{ t: "ficha de estos filtros", url: `${FEELNEEDY}/feelneedy-6-pack-replacement-filters-6-pump-sponges-for-feelneedy-cat-water-fountain-fn-w22-99oz-2-8l-pet-water-fountain-filters` }],
-    dudas: [],
+    dudas: ["Cada cuánto cambiarlo: de dos a cuatro semanas en la ficha del filtro y de dos a tres en la de la fuente."],
   },
-  "filtros-feelneedy-w17": { dudas: [] },
-  "filtros-nenozi": { dudas: [] },
+  "filtros-feelneedy-w17": {
+    fuentes: [{ t: "ficha de la fuente FN-W17S, en alemán", url: `${FEELNEEDY}/feelneedy-de-fn-w17s-katzenbrunnen-kabellos-3-2l-trinkbrunnen-fur-katze-edelstahl-4000mah-akku-wasserbrunnen-fur-katzen-mit-bewegungsmelder-spulmaschinenfester` }],
+    dudas: ["Cada cuánto cambiarlo: dos semanas en la ficha de la fuente y de dos a cuatro en la del filtro."],
+  },
+  "filtros-nenozi": {
+    dudas: ["Cada cuánto cambiarlo: dos semanas en el anuncio de España y de dos a cuatro en los de Francia e Italia. Usamos el plazo corto."],
+  },
   "filtros-giotohun-2l": {
-    dudas: ["Cada cuánto cambiarlo: dos semanas en unas fichas de la marca y de dos a cuatro en otras."],
+    dudas: [
+      "Cada cuánto cambiarlo: dos semanas en unas fichas de la marca y de dos a cuatro en otras. Usamos el plazo corto.",
+      "Cuántas capas tiene: la marca nombra carbón, resina y esponja, sin que las fichas coincidan en el número.",
+    ],
   },
-  "filtros-apauk": { dudas: [] },
-  "filtros-balimopet": { dudas: [] },
-  "filtros-pawpoll": { dudas: [] },
+  "filtros-apauk": {
+    dudas: ["Cada cuánto cambiarlo: no hemos encontrado un plazo de la marca. De dos a cuatro semanas es lo que piden casi todas las demás."],
+  },
+  "filtros-balimopet": {
+    dudas: ["Cada cuánto cambiar la espuma: no hemos encontrado un plazo de la marca. Enjuágala cada semana y cámbiala cuando se deforme."],
+  },
+  "filtros-pawpoll": {
+    dudas: [
+      "Si lleva resina contra la cal: en los anuncios que hemos leído, la marca habla de carbón activo y esponja.",
+      "Cada cuánto cambiar la esponja: no hemos encontrado un plazo de la marca.",
+    ],
+  },
   "filtros-giotohun-acero": {
-    dudas: ["Cuánto dura el pack de seis: de dos a seis meses, según el país del anuncio. Con varios gatos, cuenta con lo mínimo."],
+    dudas: [
+      "Cuánto dura el pack de seis: de dos a seis meses, según el país del anuncio. Con el cambio cada dos semanas que pide la ficha de la fuente, unos tres.",
+      "Cuánto hay que dejarlo en remojo: no lo hemos encontrado. Las marcas que lo detallan piden entre 3 y 10 minutos.",
+    ],
   },
 };
 
