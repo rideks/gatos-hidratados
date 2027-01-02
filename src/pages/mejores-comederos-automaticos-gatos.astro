@@ -1,4 +1,5 @@
 ---
+import { ANIO } from "../config/anio.js";
 import ComparativaPage from "../templates/ComparativaPage.astro";
 import ReviewCard from "../components/ReviewCard.astro";
 import ProsCons from "../components/ProsCons.astro";
@@ -18,7 +19,7 @@ const products = sortByScore(getBySubcategory("comederos-automaticos")).sort(
 const active = SILOS.comederos.active;
 
 const seo = {
-  title: "Mejores comederos automáticos para gatos 2026", // año SÍ
+  title: `Mejores comederos automáticos para gatos ${ANIO}`, // año SÍ
   description:
     "Comparativa de comederos automáticos para gatos: programables con app, por gravedad y con cuenco de acero. Raciones, capacidad, frescura e higiene.",
   canonical: "/mejores-comederos-automaticos-gatos/", // año NO
@@ -27,7 +28,7 @@ const seo = {
 const breadcrumbs = [
   { name: "Inicio", path: "/" },
   { name: "Comederos", path: "/comederos-para-gatos/" },
-  { name: "Mejores comederos 2026", path: seo.canonical },
+  { name: `Mejores comederos ${ANIO}`, path: seo.canonical },
 ];
 
 const faqs = [

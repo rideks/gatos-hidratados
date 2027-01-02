@@ -10,6 +10,7 @@
 // agua + filtros). "Higiene" (arena/areneros) y "Alimentación" quedan apagados
 // hasta ganar autoridad en el primer clúster.
 // ============================================================================
+import { ANIO } from "../config/anio.js";
 import { Droplets, Filter, Trash2, Utensils, UtensilsCrossed, Layers, ShoppingBag, Wrench, HeartPulse } from "lucide-react";
 
 // ── Silos ───────────────────────────────────────────────────────────────────
@@ -59,7 +60,7 @@ export const CATEGORIES = [
     icon: Droplets,
     blurb: "Cómo elegirla: sitio, número de gatos, material y filtros.",
     hub: { title: "Fuentes de agua para gatos", path: "/fuentes-de-agua-para-gatos/" },
-    comparativa: { title: "Mejores fuentes de agua para gatos 2026", path: "/mejores-fuentes-agua-para-gatos/" },
+    comparativa: { title: `Mejores fuentes de agua para gatos ${ANIO}`, path: "/mejores-fuentes-agua-para-gatos/" },
   },
   {
     id: "filtros-fuente",
@@ -78,7 +79,7 @@ export const CATEGORIES = [
     icon: UtensilsCrossed,
     blurb: "Programables, por gravedad y con app: capacidad, frescura y limpieza.",
     hub: { title: "Comederos para gatos", path: "/comederos-para-gatos/" },
-    comparativa: { title: "Mejores comederos automáticos para gatos 2026", path: "/mejores-comederos-automaticos-gatos/" },
+    comparativa: { title: `Mejores comederos automáticos para gatos ${ANIO}`, path: "/mejores-comederos-automaticos-gatos/" },
     extras: [
       { title: "Mejores comederos automáticos con app y WiFi", path: "/mejores-comederos-automaticos-app-gatos/" },
     ],
@@ -91,7 +92,7 @@ export const CATEGORIES = [
     icon: Layers,
     blurb: "Aglomerante, sílice o vegetal: cuál es más sana, menos polvo y mejor control de olor.",
     hub: { title: "Arena para gatos", path: "/arena-para-gatos/" },
-    comparativa: { title: "Mejor arena para gatos 2026", path: "/mejor-arena-para-gatos/" },
+    comparativa: { title: `Mejor arena para gatos ${ANIO}`, path: "/mejor-arena-para-gatos/" },
   },
   {
     id: "areneros",
@@ -100,7 +101,7 @@ export const CATEGORIES = [
     icon: Trash2,
     blurb: "Abierto, cerrado o autolimpiable: tamaño, número por gato y ubicación.",
     hub: { title: "Areneros para gatos", path: "/areneros-para-gatos/" },
-    comparativa: { title: "Mejor arenero para gatos 2026", path: "/mejor-arenero-para-gatos/" },
+    comparativa: { title: `Mejor arenero para gatos ${ANIO}`, path: "/mejor-arenero-para-gatos/" },
   },
 ];
 

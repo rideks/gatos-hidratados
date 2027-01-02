@@ -5,6 +5,7 @@
 // upsell honesto al acero. Usa el template ComparativaPage.
 // → src/pages/mejores-fuentes-agua-baratas-gatos.astro
 // ============================================================================
+import { ANIO } from "../config/anio.js";
 import ComparativaPage from "../templates/ComparativaPage.astro";
 import { getBySubcategory } from "../data/ProductData.js";
 
@@ -25,7 +26,7 @@ const products = getBySubcategory("fuentes-agua")
   );
 
 const seo = {
-  title: "Mejores fuentes de agua baratas para gatos 2026",
+  title: `Mejores fuentes de agua baratas para gatos ${ANIO}`,
   description:
     "Fuentes de agua baratas para gatos: qué pierdes frente a una de acero, cuánto cuestan sus filtros al año y cuál elegir para probar si tu gato la usa.",
   canonical: "/mejores-fuentes-agua-baratas-gatos/",

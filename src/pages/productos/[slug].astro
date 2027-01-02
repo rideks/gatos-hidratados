@@ -12,6 +12,7 @@ import AffiliateButton from "../../components/AffiliateButton.astro";
 import ProductCard from "../../components/ProductCard.astro";
 import SpecTable from "../../components/SpecTable.astro";
 import DatosContrastados from "../../components/DatosContrastados.astro";
+import LoQueCuentan from "../../components/LoQueCuentan.astro";
 import ProductBadges from "../../components/ProductBadges.astro";
 import ProductMedia from "../../components/react/ProductMedia.jsx";
 import BundleBox from "../../components/BundleBox.astro";
@@ -350,6 +351,9 @@ const schema = graph(
           </section>
         )
       }
+
+      <!-- Reseñas de otras personas (solo si las hay) -->
+      <LoQueCuentan slug={product.slug} />
 
       <!-- Ficha técnica -->
       {

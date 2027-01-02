@@ -1,0 +1,37 @@
+---
+// Lo que cuentan otras personas que tienen el producto, separado de nuestra
+// opinión. Los datos viven en src/data/loQueCuentan.js.
+import { getLoQueCuentan } from "../data/loQueCuentan.js";
+
+const { slug } = Astro.props;
+const d = getLoQueCuentan(slug);
+const fecha =
+  d &&
+  new Date(`${d.leido}T00:00:00Z`).toLocaleDateString("es-ES", {
+    day: "numeric", month: "long", year: "numeric", timeZone: "UTC",
+  });
+---
+
+{
+  d && (
+    <section class="mt-14" id="lo-que-cuentan">
+      <h2 class="t-apartado mb-4">{d.titulo}</h2>
+      <div class="text-ink-700 leading-relaxed">
+        <p>No son pruebas nuestras: son reseñas de blogs, en inglés, que leímos el {fecha}.</p>
+        <ul class="mt-2 list-disc pl-5 space-y-1 marker:text-ink-500">
+          {d.fuentes.map((f) => (
+            <li><a href={f.url} target="_blank" rel="noopener" class="font-medium text-brand-700 underline decoration-brand-300 underline-offset-3 hover:decoration-current">{f.t}</a>: {f.nota}.</li>
+          ))}
+        </ul>
+        <h3 class="mt-5 font-semibold text-ink">En qué coinciden y en qué no</h3>
+        <ul class="mt-2 list-disc pl-5 space-y-2 marker:text-ink-500">
+          {d.puntos.map((p) => (
+            <li><strong class="font-semibold text-ink">{p.k}:</strong>{" "}{p.v}</li>
+          ))}
+        </ul>
+        <p class="mt-4">{d.ojo}</p>
+        <p class="mt-3 text-[0.9375rem]">{d.interes}</p>
+      </div>
+    </section>
+  )
+}

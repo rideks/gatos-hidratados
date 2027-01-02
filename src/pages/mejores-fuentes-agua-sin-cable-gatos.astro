@@ -5,6 +5,7 @@
 // (BestPick + isla ProductComparison + FAQ) y filtra las fuentes inalámbricas.
 // → src/pages/mejores-fuentes-agua-sin-cable-gatos.astro
 // ============================================================================
+import { ANIO } from "../config/anio.js";
 import ComparativaPage from "../templates/ComparativaPage.astro";
 import { getBySubcategory } from "../data/ProductData.js";
 import { PRODUCT_TAGS as T } from "../data/productTags.js";
@@ -19,7 +20,7 @@ const products = getBySubcategory("fuentes-agua")
   );
 
 const seo = {
-  title: "Mejores fuentes de agua sin cable para gatos 2026",
+  title: `Mejores fuentes de agua sin cable para gatos ${ANIO}`,
   description:
     "Fuentes de agua sin cable para gatos: cuántos días anuncia cada marca, por qué con batería el agua sale a ratos y cuándo compensan. Analizadas y puntuadas.",
   canonical: "/mejores-fuentes-agua-sin-cable-gatos/",

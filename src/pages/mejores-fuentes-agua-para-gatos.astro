@@ -7,6 +7,7 @@
 // capacidad, coste de filtros, errores) va en el slot "fichas", DESPUÉS de la
 // tabla, para no retrasar la comparativa.
 // ============================================================================
+import { ANIO } from "../config/anio.js";
 import ComparativaPage from "../templates/ComparativaPage.astro";
 import { getBySubcategory, getRecommendedFilter } from "../data/ProductData.js";
 import { getPackInfo } from "../data/filterPacks.js";
@@ -66,7 +67,7 @@ const CAPACIDAD = [
 ];
 
 const seo = {
-  title: "Mejores fuentes de agua para gatos 2026", // ← año SÍ
+  title: `Mejores fuentes de agua para gatos ${ANIO}`, // ← año SÍ
   description: `Comparamos ${products.length} fuentes de agua para gatos (acero, plástico, sin cable y gravedad): cuál elegir según tu caso, ruido, capacidad y coste de filtros.`,
   canonical: "/mejores-fuentes-agua-para-gatos/", // ← año NO
 };
@@ -75,12 +76,12 @@ const breadcrumbs = [
   { name: "Inicio", path: "/" },
   { name: "Hidratación", path: "/hidratacion-felina/" },
   { name: "Fuentes de agua para gatos", path: "/fuentes-de-agua-para-gatos/" },
-  { name: "Mejores fuentes 2026", path: seo.canonical },
+  { name: `Mejores fuentes ${ANIO}`, path: seo.canonical },
 ];
 
 const faqs = [
   {
-    q: "¿Cuál es la mejor fuente de agua para gatos en 2026?",
+    q: `¿Cuál es la mejor fuente de agua para gatos en ${ANIO}?`,
     a: "No hay una única 'mejor': depende de tu caso. La nota más alta es la de la PETKIT Eversweet Max 2 (4,6), pero cuesta mucho más que el resto y solo compensa si quieres batería y app. Para un gato con un enchufe cerca elegiríamos la GIOTOHUN de acero de 2,2 L; para dos, la APAUK de acero de 3,2 L; sin enchufe, la FEELNEEDY sin cable de 3,2 L; y para probar gastando poco, una de plástico.",
   },
   {
