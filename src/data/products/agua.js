@@ -619,7 +619,7 @@ export const aguaProducts = [
     conBateria:
       "No. Con batería sale cuando el gato se acerca o 15 segundos cada cuarto de hora. El chorro continuo pide tenerla enchufada, según el anuncio de la marca.",
     datePublished: "2026-08-11",
-    updatedAt: "2026-12-27T00:00:00.000Z",
+    updatedAt: "2027-01-02T00:00:00.000Z",
   }),
   P({
     id: "petkit-eversweet-max-2",

@@ -1,4 +1,5 @@
 ---
+import { ANIO } from "../config/anio.js";
 import Layout from "../layouts/Layout.astro";
 import HeaderApp from "../components/HeaderApp.astro";
 import FooterApp from "../components/FooterApp.astro";
@@ -194,7 +195,7 @@ const schema = graph(
         <p>
           ¿Ya lo tienes claro? Pasa a nuestra{" "}
           <a href="/mejores-fuentes-agua-para-gatos/"
-            >comparativa de las mejores fuentes 2026</a
+            >comparativa de las mejores fuentes {ANIO}</a
           >, con la nota de cada una.
         </p>
       </section>
